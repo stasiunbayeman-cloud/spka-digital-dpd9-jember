@@ -3,9 +3,31 @@ import { createServerClient } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
 
 export async function middleware(request: NextRequest) {
-  let response = NextResponse.next({
-    request,
-  });
+  let response = NextResponse.next({ request });
+
+  const path = request.nextUrl.pathname;
+
+  const protectedRoutes = [
+    '/dashboard',
+    '/data-anggota',
+    '/input-anggota',
+    '/mutasi-wilayah',
+    '/administrasi',
+    '/kartu-anggota',
+    '/laporan',
+    '/pengaturan-admin',
+  ];
+
+  const isProtected = protectedRoutes.some(
+    (route) => path === route || path.startsWith(`${route}/`)
+  );
+
+  // Halaman publik dapat dibuka tanpa login.
+  // Supabase hanya perlu diperiksa untuk halaman yang dilindungi
+  // atau halaman login.
+  if (!isProtected && path !== '/login') {
+    return response;
+  }
 
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -15,7 +37,6 @@ export async function middleware(request: NextRequest) {
         getAll() {
           return request.cookies.getAll();
         },
-
         setAll(
           cookiesToSet: {
             name: string;
@@ -27,9 +48,7 @@ export async function middleware(request: NextRequest) {
             request.cookies.set(name, value);
           });
 
-          response = NextResponse.next({
-            request,
-          });
+          response = NextResponse.next({ request });
 
           cookiesToSet.forEach(({ name, value, options }) => {
             response.cookies.set(name, value, options);
@@ -43,21 +62,15 @@ export async function middleware(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser();
 
-  const path = request.nextUrl.pathname;
-
-  // Pengguna yang belum login diarahkan ke halaman login.
-  if (!user && path !== '/login') {
+  if (!user && isProtected) {
     const url = request.nextUrl.clone();
     url.pathname = '/login';
-
     return NextResponse.redirect(url);
   }
 
-  // Pengguna yang sudah login tidak perlu kembali ke halaman login.
   if (user && path === '/login') {
     const url = request.nextUrl.clone();
     url.pathname = '/dashboard';
-
     return NextResponse.redirect(url);
   }
 
