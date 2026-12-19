@@ -33,19 +33,21 @@ export default function Home() {
       {/* HEADER */}
       <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
-          <Link href="/" className="flex items-center gap-3">
-            <div className="grid h-12 w-12 place-items-center rounded-xl bg-[#123653] text-[#e2bd68]">
-              <TrainFront size={28} />
-            </div>
-            <div>
-              <div className="text-lg font-black tracking-wide text-[#123653]">
-                SPKA
-              </div>
-              <div className="text-[10px] font-bold tracking-[2px] text-slate-500">
-                DPD 9 JEMBER
-              </div>
-            </div>
-          </Link>
+         <Link href="/" className="flex items-center gap-3">
+  <img
+    src="/logo-spka.png"
+    alt="Logo Serikat Pekerja Kereta Api"
+    className="h-14 w-20 object-contain"
+  />
+  <div>
+    <div className="text-lg font-black tracking-wide text-[#00AFEF]">
+      SPKA
+    </div>
+    <div className="text-[10px] font-bold tracking-[2px] text-slate-600">
+      DPD 9 JEMBER
+    </div>
+  </div>
+</Link>
 
           <nav className="hidden items-center gap-7 text-sm font-semibold text-slate-600 lg:flex">
             <Link href="#beranda" className="text-[#17618a]">Beranda</Link>
