@@ -5,8 +5,8 @@ export default function OrganizationSchema() {
     '@type': 'Organization',
     name: 'Serikat Pekerja Kereta Api DPD 9 Jember',
     alternateName: 'SPKA DPD 9 Jember',
-    url: 'https://spka9jember.id',
-    logo: 'https://spka9jember.id/logo-spka.png',
+    url: 'https://www.spka9jember.id',
+    logo: 'https://www.spka9jember.id/logo-spka.png',
     description:
       'Website resmi SPKA DPD 9 Jember, Serikat Pekerja Kereta Api.',
     areaServed: {
