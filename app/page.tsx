@@ -106,7 +106,7 @@ export default function Home() {
 
         <Link
           href="/profil"
-          className="inline-flex min-h-12 items-center justify-center rounded-xl bg-[#F58634] px-6 py-3 text-sm font-bold text-white shadow-lg transition hover:bg-[#E87522] sm:text-base"
+          className="inline-flex min-h-12 items-center justify-center rounded-xl bg-[#F58634] px-6 py-3 text-sm font-bold text-white shadow-lg transition-all duration-300 ease-out hover:-translate-y-1 hover:bg-[#E87522] hover:shadow-xl sm:text-base"
         >
           Mengenal SPKA
           <ArrowRight size={18} className="ml-2" />
@@ -114,7 +114,7 @@ export default function Home() {
 
         <Link
           href="#berita"
-          className="inline-flex min-h-12 items-center justify-center rounded-xl border border-white/70 bg-white/5 px-6 py-3 text-sm font-bold text-white backdrop-blur-sm transition hover:bg-white/15 sm:text-base"
+         className="inline-flex min-h-12 items-center justify-center rounded-xl border border-white/70 bg-white/5 px-6 py-3 text-sm font-bold text-white backdrop-blur-sm transition-all duration-300 ease-out hover:-translate-y-1 hover:bg-white/20 hover:shadow-lg sm:text-base"
         >
           Informasi Terbaru
         </Link>
@@ -222,12 +222,11 @@ export default function Home() {
           </p>
 
           <Link
-            href="#kontak"
-            className="mt-8 inline-flex items-center font-bold text-[#008FC5] hover:text-[#F58634]"
-          >
-            Hubungi organisasi
-            <ArrowRight size={18} className="ml-2" />
-          </Link>
+  href="#kontak"
+  className="group mt-8 inline-flex items-center font-bold text-[#008FC5] transition-all duration-300 hover:translate-x-1 hover:text-[#F58634]"
+  Hubungi organisasi
+  <ArrowRight size={18} className="ml-2 transition-transform duration-300 group-hover:translate-x-1" />
+</Link>
         </div>
 
         <div className="relative">
@@ -369,10 +368,10 @@ export default function Home() {
     <div className="space-y-3 sm:space-y-4">
 
       {announcements.map((title, index) => (
-        <div
-          key={title}
-          className="group flex items-center gap-3 rounded-2xl border border-sky-100 bg-sky-50/50 p-4 transition duration-300 hover:border-[#00AFEF] hover:bg-white hover:shadow-lg sm:gap-4 sm:p-5"
-        >
+       <div
+  key={title}
+  className="group flex items-center gap-3 rounded-2xl border border-sky-100 bg-sky-50/50 p-4 transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#00AFEF] hover:bg-white hover:shadow-xl sm:gap-4 sm:p-5"
+>
 
           {/* NOMOR DAN IKON */}
           <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white text-[#008FC5] shadow-sm transition group-hover:bg-[#00AFEF] group-hover:text-white sm:h-14 sm:w-14">
@@ -442,10 +441,10 @@ export default function Home() {
           <div className="mt-7 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-5 lg:grid-cols-3">
 
             {/* FOTO HARI BELA NEGARA */}
-            <Link
-              href="/berita/hari-bela-negara"
-              className="group relative col-span-2 aspect-[16/9] overflow-hidden rounded-2xl border border-white/15 bg-white/10 lg:col-span-2 lg:aspect-[16/9]"
-            >
+          <Link
+  href="/berita/hari-bela-negara"
+  className="group relative col-span-2 aspect-[16/9] overflow-hidden rounded-2xl border border-white/15 bg-white/10 transition-all duration-500 hover:-translate-y-1 hover:border-white/40 hover:shadow-2xl lg:col-span-2 lg:aspect-[16/9]"
+>
               <img
                 src="/berita-hari-bela-negara-2.JPG"
                 alt="Pengurus SPKA DPD 9 Jember mengikuti upacara Hari Bela Negara"
@@ -470,7 +469,7 @@ export default function Home() {
             {/* FOTO KUNJUNGAN PAK ENCIK */}
             <Link
               href="/berita/kunjungan-pak-encik"
-              className="group relative aspect-[4/5] overflow-hidden rounded-2xl border border-white/15 bg-white/10"
+              className="group relative aspect-[4/5] overflow-hidden rounded-2xl border border-white/15 bg-white/10 transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl"
             >
               <img
                 src="/kunjungan-pak-encik-4.JPG.JPG"
@@ -493,7 +492,7 @@ export default function Home() {
             {/* FOTO KEGIATAN INDRa */}
             <Link
               href="/berita/indra-dwi-kusuma"
-              className="group relative aspect-[4/5] overflow-hidden rounded-2xl border border-white/15 bg-white/10"
+              className="group relative aspect-[4/5] overflow-hidden rounded-2xl border border-white/15 bg-white/10 transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl"
             >
               <img
                 src="/berita-indra-dwi-kusuma.webp"
@@ -516,7 +515,7 @@ export default function Home() {
             {/* FOTO KETIGA HARI BELA NEGARA */}
             <Link
               href="/berita/hari-bela-negara"
-              className="group relative col-span-2 aspect-[16/9] overflow-hidden rounded-2xl border border-white/15 bg-white/10 lg:col-span-1 lg:aspect-[4/5]"
+             className="group relative col-span-2 aspect-[16/9] overflow-hidden rounded-2xl border border-white/15 bg-white/10 transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl lg:col-span-1 lg:aspect-[4/5]"
             >
               <img
                 src="/berita-hari-bela-negara-1.JPG"
@@ -541,10 +540,10 @@ export default function Home() {
           <div className="mt-6 text-center sm:mt-8">
             <Link
               href="/berita/hari-bela-negara"
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/40 px-5 py-3 text-xs font-bold text-white transition hover:bg-white hover:text-[#007EAD] sm:text-sm"
+            className="group inline-flex items-center justify-center gap-2 rounded-xl border border-white/40 px-5 py-3 text-xs font-bold text-white transition-all duration-300 ease-out hover:-translate-y-1 hover:border-white hover:bg-white hover:text-[#007EAD] hover:shadow-xl sm:text-sm"
             >
               Lihat Dokumentasi Kegiatan
-              <ArrowRight size={17} />
+              <ArrowRight size={17} className="transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
           </div>
 
@@ -649,13 +648,13 @@ export default function Home() {
             </div>
 
             {/* LOGIN */}
-            <Link
-              href="/login"
-              className="inline-flex w-fit items-center gap-2 rounded-lg border border-white/30 px-4 py-2.5 text-xs font-bold text-[#FFD0A8] transition hover:bg-white hover:text-[#007EAD] sm:text-sm"
-            >
-              Login Anggota
-              <ArrowRight size={16} />
-            </Link>
+           <Link
+  href="/login"
+  className="group inline-flex w-fit items-center gap-2 rounded-lg border border-white/30 px-4 py-2.5 text-xs font-bold text-[#FFD0A8] transition-all duration-300 ease-out hover:-translate-y-1 hover:border-white hover:bg-white hover:text-[#007EAD] hover:shadow-lg sm:text-sm"
+>
+  Login Anggota
+  <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
+</Link>
 
           </div>
 
