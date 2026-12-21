@@ -15,13 +15,14 @@ import {
 } from 'lucide-react';
 
 const news = [
-  {
-    category: 'KEGIATAN ORGANISASI',
-    title: 'Memperkuat Solidaritas dan Kebersamaan Pekerja Kereta Api',
-    date: 'Informasi kegiatan',
-    image:
-      'https://images.unsplash.com/photo-1474487548417-781cb71495f3?w=900&q=85',
-  },
+ 
+{
+  category: 'BERITA ORGANISASI',
+  title: 'Indra Dwi Kusuma Terpilih sebagai Ketua SPKA DPD 9 Jember Periode 2026–2029',
+  date: '7 Desember 2026',
+  image: '/berita-indra-dwi-kusuma.webp',
+},
+
   {
     category: 'INFORMASI SPKA',
     title: 'Membangun Organisasi yang Solid, Profesional, dan Berintegritas',
