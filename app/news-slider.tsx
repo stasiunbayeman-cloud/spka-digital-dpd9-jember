@@ -9,6 +9,16 @@ const slides = [
   {
     category: 'KEGIATAN ORGANISASI',
     title:
+      'Pengurus SPKA DPD 9 Jember Mengikuti Upacara Peringatan Hari Bela Negara ke-78 Tahun 2026',
+    date: '19 Desember 2026',
+    description:
+      'Partisipasi pengurus SPKA DPD 9 Jember dalam upacara peringatan Hari Bela Negara di Kantor Daop 9 Jember.',
+    image: '/berita-hari-bela-negara-2.JPG',
+    href: '/berita/hari-bela-negara',
+  },
+  {
+    category: 'KEGIATAN ORGANISASI',
+    title:
       'SPKA DPD 9 Jember Tunjukkan Kepedulian, Jenguk Pak Encik di Jember Klinik',
     date: 'Kegiatan kepedulian SPKA',
     description:
