@@ -5,7 +5,7 @@ import type { ReactNode } from 'react';
 import OrganizationSchema from './organization-schema';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://spka9jember.id'),
+  metadataBase: new URL('https://www.spka9jember.id'),
 
   title: {
     default: 'SPKA DPD 9 Jember | Serikat Pekerja Kereta Api',
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     title: 'SPKA DPD 9 Jember | Serikat Pekerja Kereta Api',
     description:
       'Portal informasi resmi SPKA DPD 9 Jember. Mengenal organisasi, berita kegiatan, pengumuman, dan dokumentasi Serikat Pekerja Kereta Api.',
-    url: 'https://spka9jember.id',
+    url: 'https://www.spka9jember.id',
     siteName: 'SPKA DPD 9 Jember',
     locale: 'id_ID',
     type: 'website',
