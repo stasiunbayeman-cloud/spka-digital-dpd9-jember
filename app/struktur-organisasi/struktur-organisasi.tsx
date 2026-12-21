@@ -324,32 +324,44 @@ export default function StrukturOrganisasi() {
           </div>
         </div>
 
-        {/* GARIS KE TIGA KETUA */}
+        {/* GARIS MENUJU TIGA KETUA */}
         <div className="mx-auto h-8 w-0.5 bg-[#00AFEF]" />
-        <div className="mx-auto hidden h-0.5 w-2/3 bg-[#00AFEF] md:block" />
 
         {/* TIGA KETUA */}
-        <div className="grid gap-4 md:grid-cols-3">
-          {leaders.slice(1).map((person) => (
-            <div key={person.role} className="relative">
-              <div className="mx-auto hidden h-6 w-0.5 bg-[#00AFEF] md:block" />
-              <div className="rounded-2xl border border-sky-100 bg-white p-5 text-center shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#00AFEF]/50 hover:shadow-lg">
-                <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-[#E8F7FC] text-[#008FC5]">
-                  <Users size={22} />
+        <div className="relative mx-auto max-w-5xl">
+          {/* GARIS CABANG KHUSUS DESKTOP */}
+          <div className="absolute left-[16.666%] right-[16.666%] top-0 hidden h-0.5 bg-[#00AFEF] lg:block" />
+
+          <div className="grid grid-cols-1 gap-0 lg:grid-cols-3 lg:gap-5">
+            {leaders.slice(1).map((person) => (
+              <div key={person.role} className="relative">
+                {/* GARIS VERTIKAL */}
+                <div className="mx-auto h-7 w-0.5 bg-[#00AFEF]" />
+
+                <div className="rounded-2xl border border-sky-100 bg-white p-5 text-center shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#00AFEF]/50 hover:shadow-lg">
+                  <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-[#E8F7FC] text-[#008FC5]">
+                    <Users size={22} />
+                  </div>
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#F58634]">
+                    {person.role}
+                  </p>
+                  <h3 className="mt-2 font-extrabold text-[#0B2948]">
+                    {person.name}
+                  </h3>
                 </div>
-                <p className="text-xs font-bold uppercase tracking-wider text-[#F58634]">
-                  {person.role}
-                </p>
-                <h3 className="mt-2 font-extrabold text-[#0B2948]">
-                  {person.name}
-                </h3>
+
+                {/* PEMISAH ANTAR KETUA DI HP */}
+                <div className="mx-auto h-6 w-0.5 bg-[#00AFEF] lg:hidden" />
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
 
+        {/* GARIS MENUJU UNSUR PENDUKUNG */}
+        <div className="mx-auto h-8 w-0.5 bg-[#00AFEF]" />
+
         {/* UNSUR PENDUKUNG */}
-        <div className="mx-auto mt-12 mb-6 max-w-2xl text-center">
+        <div className="mx-auto mt-2 mb-6 max-w-2xl text-center">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#F58634]">
             Unsur pendukung organisasi
           </p>
@@ -358,12 +370,16 @@ export default function StrukturOrganisasi() {
           </h3>
         </div>
 
-        <div className="grid gap-4 md:grid-cols-2">
+        {/* KESEKRETARIATAN DAN BENDAHARA */}
+        <div className="mx-auto grid max-w-5xl grid-cols-1 gap-5 lg:grid-cols-2">
           <div className="rounded-2xl border border-sky-100 bg-[#E8F7FC] p-5 shadow-sm">
             <div className="mb-4 flex items-center gap-3 text-[#008FC5]">
               <BriefcaseBusiness size={24} />
-              <h3 className="font-black text-[#0B2948]">Kesekretariatan</h3>
+              <h3 className="font-black text-[#0B2948]">
+                Kesekretariatan
+              </h3>
             </div>
+
             <div className="space-y-3">
               {secretariat.map((person) => (
                 <div
@@ -384,8 +400,11 @@ export default function StrukturOrganisasi() {
           <div className="rounded-2xl border border-orange-100 bg-orange-50 p-5 shadow-sm">
             <div className="mb-4 flex items-center gap-3 text-[#F58634]">
               <Network size={24} />
-              <h3 className="font-black text-[#0B2948]">Bendahara</h3>
+              <h3 className="font-black text-[#0B2948]">
+                Bendahara
+              </h3>
             </div>
+
             <div className="space-y-3">
               {treasurers.map((person) => (
                 <div
@@ -403,9 +422,7 @@ export default function StrukturOrganisasi() {
             </div>
           </div>
         </div>
-
-      
-     </section>
+</section>
 
 
       {/* DETAIL PERSONALIA BIDANG */}
