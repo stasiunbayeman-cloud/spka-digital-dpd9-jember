@@ -3,11 +3,11 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { Menu, X, ChevronRight } from 'lucide-react';
+import { Menu, X, ChevronRight, ArrowRight } from 'lucide-react';
 
 const menuItems = [
   { label: 'Beranda', href: '/' },
-  { label: 'Profil Organisasi', href: '/profil' },
+  { label: 'Profil', href: '/profil' },
   { label: 'Struktur Organisasi', href: '/struktur-organisasi' },
   { label: 'Berita', href: '/#berita' },
   { label: 'Pengumuman', href: '/#pengumuman' },
@@ -20,16 +20,12 @@ export default function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-sky-100 bg-white/95 shadow-sm backdrop-blur">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3 lg:px-8">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 lg:px-8">
 
-        <Link
-          href="/"
-          className="flex items-center gap-3"
-          onClick={() => setIsOpen(false)}
-        >
+        <Link href="/" className="flex shrink-0 items-center gap-3">
           <img
             src="/logo-spka.png"
-            alt="Logo Serikat Pekerja Kereta Api"
+            alt="Logo SPKA"
             className="h-14 w-20 object-contain"
           />
           <div>
@@ -42,12 +38,25 @@ export default function SiteHeader() {
           </div>
         </Link>
 
-        <div className="flex items-center gap-3">
+        <nav className="hidden items-center gap-4 text-xs font-semibold text-slate-600 lg:flex xl:gap-5 xl:text-sm">
+          {menuItems.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="whitespace-nowrap transition hover:text-[#008FC5]"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="flex shrink-0 items-center gap-3">
           <Link
             href="/login"
             className="hidden rounded-lg bg-[#00AFEF] px-4 py-3 text-sm font-bold text-white transition hover:bg-[#008FC5] sm:inline-flex"
           >
             Login Pengurus
+            <ArrowRight size={16} className="ml-2" />
           </Link>
 
           <button
@@ -94,16 +103,6 @@ export default function SiteHeader() {
                 </Link>
               ))}
             </nav>
-
-            <div className="border-t border-sky-100 p-3 sm:hidden">
-              <Link
-                href="/login"
-                onClick={() => setIsOpen(false)}
-                className="block rounded-lg bg-[#00AFEF] px-4 py-3 text-center text-sm font-bold text-white"
-              >
-                Login Pengurus
-              </Link>
-            </div>
           </div>
         </>
       )}
