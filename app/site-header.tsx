@@ -64,7 +64,7 @@ export default function SiteHeader() {
             href="/login"
             className="hidden rounded-lg bg-[#00AFEF] px-4 py-3 text-sm font-bold text-white transition hover:bg-[#008FC5] sm:inline-flex"
           >
-            Login Pengurus
+            Login Anggota
             <ArrowRight size={16} className="ml-2" />
           </Link>
 
