@@ -308,7 +308,7 @@ export default function StrukturOrganisasi() {
       
         {/* KETUA DPD */}
         <div className="mx-auto max-w-md">
-          <div className="relative overflow-hidden rounded-2xl border border-[#00AFEF]/30 bg-gradient-to-br from-[#0B2948] to-[#075078] p-6 text-center text-white shadow-xl">
+          <div className="relative overflow-hidden rounded-2xl border border-[#00AFEF]/30 bg-[#0B2948] p-6 text-center text-white shadow-xl">
             <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-[#00AFEF]/20 blur-2xl" />
 
             <div className="relative mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-white/10 text-[#FFD0A8]">
