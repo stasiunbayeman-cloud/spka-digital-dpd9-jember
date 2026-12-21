@@ -17,7 +17,13 @@ import {
 
 
 const news = [
-  
+  {
+    category: 'KEGIATAN ORGANISASI',
+    title: 'Pengurus SPKA DPD 9 Jember Mengikuti Upacara Peringatan Hari Bela Negara ke-78 Tahun 2026',
+    date: '19 Desember 2026',
+    image: '/berita-hari-bela-negara-2.JPG',
+    href: '/berita/hari-bela-negara',
+  },
   {
     category: 'KEGIATAN ORGANISASI',
     title: 'SPKA DPD 9 Jember Tunjukkan Kepedulian, Jenguk Pak Encik di Jember Klinik',
@@ -25,29 +31,12 @@ const news = [
     image: '/kunjungan-pak-encik-4.JPG.JPG',
     href: '/berita/kunjungan-pak-encik',
   },
-
   {
     category: 'BERITA ORGANISASI',
     title: 'Indra Dwi Kusuma Terpilih sebagai Ketua SPKA DPD 9 Jember Periode 2026–2029',
     date: '7 Desember 2026',
     image: '/berita-indra-dwi-kusuma.webp',
     href: '/berita/indra-dwi-kusuma',
-  },
-  {
-    category: 'INFORMASI SPKA',
-    title: 'Membangun Organisasi yang Solid, Profesional, dan Berintegritas',
-    date: 'Informasi organisasi',
-    image:
-      'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=900&q=85',
-    href: '/profil',
-  },
-  {
-    category: 'DUNIA PERKERETAAPIAN',
-    title: 'Dedikasi Pekerja dalam Mendukung Layanan Perkeretaapian',
-    date: 'Informasi perkeretaapian',
-    image:
-      'https://images.unsplash.com/photo-1519681393784-d120267933ba?w=900&q=85',
-    href: '/profil',
   },
 ];
 
