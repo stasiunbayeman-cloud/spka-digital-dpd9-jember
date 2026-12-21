@@ -253,8 +253,8 @@ export default function Home() {
 
 
 {/* BERITA */}
+<ScrollReveal>
 <section id="berita" className="bg-sky-50 py-14 sm:py-20 lg:py-24">
-  <div className="mx-auto max-w-7xl px-4 sm:px-5 lg:px-8">
 
     {/* JUDUL */}
     <div className="flex flex-wrap items-end justify-between gap-4">
@@ -331,6 +331,7 @@ export default function Home() {
 
   </div>
 </section>
+      </ScrollReveal>
 
 
 
