@@ -249,78 +249,87 @@ export default function Home() {
         </div>
       </section>
 
-      {/* BERITA */}
-      <section id="berita" className="bg-sky-50 py-24">
-        <div className="mx-auto max-w-7xl px-5 lg:px-8">
 
-          <div className="flex flex-wrap items-end justify-between gap-5">
-            <div>
-              <div className="text-xs font-black tracking-[3px] text-[#F58634]">
-                KABAR ORGANISASI
-              </div>
+{/* BERITA */}
+<section id="berita" className="bg-sky-50 py-14 sm:py-20 lg:py-24">
+  <div className="mx-auto max-w-7xl px-4 sm:px-5 lg:px-8">
 
-              <h2 className="mt-3 text-3xl font-black text-[#007EAD] sm:text-4xl">
-                Berita & Informasi
-              </h2>
-
-              <p className="mt-3 text-slate-500">
-                Informasi dan perkembangan seputar organisasi.
-              </p>
-            </div>
-
-            <div className="flex items-center gap-2 font-bold text-[#008FC5]">
-              <Newspaper size={20} />
-              Portal Informasi SPKA
-            </div>
-          </div>
-
-          <div className="mt-12 grid gap-7 md:grid-cols-3">
-            {news.map((item) => (
-              <article
-                key={item.title}
-                className="group overflow-hidden rounded-2xl border border-sky-100 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
-              >
-                <div className="overflow-hidden">
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                    className="h-56 w-full object-cover transition duration-500 group-hover:scale-105"
-                  />
-                </div>
-
-                <div className="p-6">
-                  <div className="text-[10px] font-black tracking-[2px] text-[#F58634]">
-                    {item.category}
-                  </div>
-
-                  <h3 className="mt-3 text-lg font-extrabold leading-7 text-[#007EAD]">
-                    {item.title}
-                  </h3>
-
-                  <p className="mt-3 text-xs text-slate-400">
-                    {item.date}
-                  </p>
-
-                
-<Link
-  href={item.href || '#'}
-  className="mt-5 inline-flex items-center text-sm font-bold text-[#008FC5] transition hover:text-[#F58634]"
->
-  Baca Selengkapnya
-  <ChevronRight size={17} className="ml-1" />
-</Link>
-
-                </div>
-              </article>
-            ))}
-          </div>
-
-          <p className="mt-6 text-xs text-slate-400">
-            Kartu di atas merupakan contoh tampilan. Ganti dengan berita
-            dan foto resmi sebelum dipublikasikan sebagai berita organisasi.
-          </p>
+    {/* JUDUL */}
+    <div className="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <div className="text-[10px] font-black tracking-[3px] text-[#F58634] sm:text-xs">
+          KABAR ORGANISASI
         </div>
-      </section>
+
+        <h2 className="mt-2 text-2xl font-black text-[#007EAD] sm:mt-3 sm:text-4xl">
+          Berita & Informasi
+        </h2>
+
+        <p className="mt-2 text-sm text-slate-500 sm:mt-3 sm:text-base">
+          Informasi dan perkembangan seputar organisasi.
+        </p>
+      </div>
+
+      <div className="hidden items-center gap-2 rounded-full border border-sky-100 bg-white px-4 py-2 text-xs font-bold text-[#008FC5] sm:flex">
+        <Newspaper size={17} />
+        Portal Informasi SPKA
+      </div>
+    </div>
+
+    {/* KARTU BERITA */}
+    <div className="mt-7 grid grid-cols-1 gap-5 sm:mt-10 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 lg:gap-7">
+
+      {news.map((item) => (
+        <article
+          key={item.title}
+          className="group flex h-full flex-col overflow-hidden rounded-2xl border border-sky-100 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+        >
+          {/* FOTO */}
+          <Link
+            href={item.href || '#'}
+            className="relative block aspect-[16/9] overflow-hidden bg-sky-100"
+          >
+            <img
+              src={item.image}
+              alt={item.title}
+              className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+            />
+
+            <div className="absolute bottom-3 left-3 rounded-md bg-[#F58634] px-3 py-1.5 text-[9px] font-black tracking-wider text-white shadow sm:text-[10px]">
+              {item.category}
+            </div>
+          </Link>
+
+          {/* ISI BERITA */}
+          <div className="flex flex-1 flex-col p-4 sm:p-5 lg:p-6">
+
+            <p className="text-[11px] font-medium text-slate-400">
+              {item.date}
+            </p>
+
+            <h3 className="mt-2 text-base font-extrabold leading-6 text-[#007EAD] transition group-hover:text-[#008FC5] sm:text-lg sm:leading-7">
+              {item.title}
+            </h3>
+
+            <div className="mt-auto pt-5">
+              <Link
+                href={item.href || '#'}
+                className="inline-flex items-center text-xs font-bold text-[#008FC5] transition hover:text-[#F58634] sm:text-sm"
+              >
+                Baca Selengkapnya
+                <ChevronRight size={17} className="ml-1 transition group-hover:translate-x-1" />
+              </Link>
+            </div>
+
+          </div>
+        </article>
+      ))}
+
+    </div>
+
+  </div>
+</section>
+
 
       {/* PENGUMUMAN */}
       <section
