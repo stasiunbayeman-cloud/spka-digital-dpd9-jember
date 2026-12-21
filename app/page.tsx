@@ -71,9 +71,9 @@ export default function Home() {
             <Link href="#beranda" className="text-[#008FC5] hover:text-[#F58634]">
               Beranda
             </Link>
-            <Link href="#profil" className="hover:text-[#008FC5]">
-              Profil
-            </Link>
+            <Link href="/profil" className="hover:text-[#008FC5]">
+  Profil
+</Link>
             <Link href="#berita" className="hover:text-[#008FC5]">
               Berita
             </Link>
@@ -140,7 +140,7 @@ export default function Home() {
 
             <div className="mt-9 flex flex-wrap gap-4">
               <Link
-                href="#profil"
+                href="/profil"
                 className="inline-flex items-center rounded-lg bg-[#F58634] px-6 py-4 font-bold text-white shadow-lg transition hover:bg-[#E87522]"
               >
                 Mengenal SPKA
