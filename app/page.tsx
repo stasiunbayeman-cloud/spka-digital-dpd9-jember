@@ -222,11 +222,15 @@ export default function Home() {
             serta kesejahteraan pekerja.
           </p>
 
-          <Link
+        <Link
   href="#kontak"
   className="group mt-8 inline-flex items-center font-bold text-[#008FC5] transition-all duration-300 hover:translate-x-1 hover:text-[#F58634]"
+>
   Hubungi organisasi
-  <ArrowRight size={18} className="ml-2 transition-transform duration-300 group-hover:translate-x-1" />
+  <ArrowRight
+    size={18}
+    className="ml-2 transition-transform duration-300 group-hover:translate-x-1"
+  />
 </Link>
         </div>
 
