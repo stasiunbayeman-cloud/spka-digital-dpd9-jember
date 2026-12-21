@@ -149,7 +149,7 @@ const zones = [
 
 function CountUp({
   end,
-  duration = 1800,
+  duration = 800,
 }: {
   end: number;
   duration?: number;
