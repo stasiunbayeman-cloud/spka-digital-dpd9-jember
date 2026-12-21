@@ -122,7 +122,7 @@ export default function SiteHeader() {
                 onClick={() => setIsOpen(false)}
                 className="flex items-center justify-center gap-2 rounded-xl bg-[#00AFEF] px-4 py-3 text-sm font-bold text-white"
               >
-                Login Pengurus
+                Login Anggota
                 <ArrowRight size={16} />
               </Link>
             </div>
