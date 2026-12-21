@@ -56,94 +56,106 @@ export default function Home() {
       {/* BERITA UTAMA */}
 <NewsSlider />
 
-      {/* HERO */}
-      <section
-        id="beranda"
-        className="relative isolate overflow-hidden bg-[#008FC5]"
-      >
-        <div
-          className="absolute inset-0 -z-20 bg-cover bg-center"
-          style={{
-            backgroundImage:
-              "url('https://images.unsplash.com/photo-1474487548417-781cb71495f3?w=2000&q=90')",
-          }}
+
+{/* HERO */}
+<section
+  id="beranda"
+  className="relative isolate overflow-hidden bg-[#008FC5]"
+>
+  {/* BACKGROUND */}
+  <div
+    className="absolute inset-0 -z-20 bg-cover bg-center lg:bg-[center_55%]"
+    style={{
+      backgroundImage:
+        "url('https://images.unsplash.com/photo-1474487548417-781cb71495f3?w=2000&q=90')",
+    }}
+  />
+
+  {/* OVERLAY */}
+  <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[#003D5C]/75 via-[#007EAD]/85 to-[#008FC5]/95 lg:bg-gradient-to-r lg:from-[#007EAD]/95 lg:via-[#008FC5]/85 lg:to-[#00AFEF]/55" />
+
+  <div className="mx-auto grid min-h-[500px] max-w-7xl items-center px-5 py-16 sm:min-h-[540px] sm:py-20 lg:min-h-[590px] lg:grid-cols-2 lg:px-8 lg:py-24">
+
+    {/* KONTEN UTAMA */}
+    <div className="max-w-2xl">
+
+      <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/10 px-3 py-2 text-[10px] font-bold tracking-[2px] text-white backdrop-blur-sm sm:mb-7 sm:px-4 sm:text-xs">
+        <span className="h-2 w-2 rounded-full bg-[#F58634]" />
+        SERIKAT PEKERJA KERETA API
+      </div>
+
+      <h1 className="text-[36px] font-black leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-6xl">
+        Bersatu dalam
+        <span className="block text-[#FFD0A8]">
+          Solidaritas.
+        </span>
+        Bergerak untuk
+        <span className="block">
+          Kesejahteraan.
+        </span>
+      </h1>
+
+      <p className="mt-5 max-w-xl text-sm leading-7 text-white/90 sm:mt-7 sm:text-base sm:leading-8 lg:text-lg">
+        Membangun organisasi yang kuat, mempererat persaudaraan,
+        serta memperjuangkan martabat dan kesejahteraan pekerja
+        perkeretaapian di wilayah DPD 9 Jember.
+      </p>
+
+      {/* TOMBOL */}
+      <div className="mt-7 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:gap-4">
+
+        <Link
+          href="/profil"
+          className="inline-flex min-h-12 items-center justify-center rounded-xl bg-[#F58634] px-6 py-3 text-sm font-bold text-white shadow-lg transition hover:bg-[#E87522] sm:text-base"
+        >
+          Mengenal SPKA
+          <ArrowRight size={18} className="ml-2" />
+        </Link>
+
+        <Link
+          href="#berita"
+          className="inline-flex min-h-12 items-center justify-center rounded-xl border border-white/70 bg-white/5 px-6 py-3 text-sm font-bold text-white backdrop-blur-sm transition hover:bg-white/15 sm:text-base"
+        >
+          Informasi Terbaru
+        </Link>
+
+      </div>
+    </div>
+
+    {/* KARTU IDENTITAS DESKTOP */}
+    <div className="hidden lg:flex lg:justify-end">
+      <div className="max-w-xs rounded-2xl border border-white/30 bg-white/15 p-7 text-white shadow-2xl backdrop-blur-md">
+
+        <img
+          src="/logo-spka.png"
+          alt="Logo SPKA"
+          className="mb-5 w-52 rounded-lg bg-white p-2"
         />
 
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#007EAD]/95 via-[#008FC5]/85 to-[#00AFEF]/55" />
-
-        <div className="mx-auto grid min-h-[590px] max-w-7xl items-center px-5 py-24 lg:grid-cols-2 lg:px-8">
-          <div className="max-w-2xl">
-
-            <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-white/50 bg-white/15 px-4 py-2 text-xs font-bold tracking-[2px] text-white">
-              <span className="h-2 w-2 rounded-full bg-[#F58634]" />
-              SERIKAT PEKERJA KERETA API
-            </div>
-
-            <h1 className="text-4xl font-black leading-[1.15] tracking-tight text-white sm:text-5xl lg:text-6xl">
-              Bersatu dalam
-              <span className="block text-[#FFD0A8]">
-                Solidaritas.
-              </span>
-              Bergerak untuk
-              <span className="block">
-                Kesejahteraan.
-              </span>
-            </h1>
-
-            <p className="mt-7 max-w-xl text-base leading-8 text-white/90 sm:text-lg">
-              Membangun organisasi yang kuat, mempererat persaudaraan,
-              serta memperjuangkan martabat dan kesejahteraan pekerja
-              perkeretaapian di wilayah DPD 9 Jember.
-            </p>
-
-            <div className="mt-9 flex flex-wrap gap-4">
-              <Link
-                href="/profil"
-                className="inline-flex items-center rounded-lg bg-[#F58634] px-6 py-4 font-bold text-white shadow-lg transition hover:bg-[#E87522]"
-              >
-                Mengenal SPKA
-                <ArrowRight size={18} className="ml-2" />
-              </Link>
-
-              <Link
-                href="#berita"
-                className="inline-flex items-center rounded-lg border border-white/70 px-6 py-4 font-bold text-white transition hover:bg-white/15"
-              >
-                Informasi Terbaru
-              </Link>
-            </div>
-          </div>
-
-          <div className="hidden lg:flex lg:justify-end">
-            <div className="max-w-xs rounded-2xl border border-white/30 bg-white/15 p-7 text-white shadow-2xl backdrop-blur-md">
-              <img
-                src="/logo-spka.png"
-                alt="Logo SPKA"
-                className="mb-5 w-52 rounded-lg bg-white p-2"
-              />
-
-              <div className="text-xs font-bold tracking-[3px] text-[#FFD0A8]">
-                SERIKAT PEKERJA KERETA API
-              </div>
-
-              <div className="mt-3 text-2xl font-black">
-                DPD 9 JEMBER
-              </div>
-
-              <p className="mt-3 text-sm leading-6 text-white/90">
-                Satu organisasi, satu semangat, satu perjuangan untuk
-                pekerja perkeretaapian.
-              </p>
-
-              <div className="mt-6 h-1 rounded-full bg-[#F58634]" />
-
-              <div className="mt-4 text-xs tracking-widest text-white/90">
-                SOLIDARITAS • PROFESIONALITAS • KESEJAHTERAAN
-              </div>
-            </div>
-          </div>
+        <div className="text-xs font-bold tracking-[3px] text-[#FFD0A8]">
+          SERIKAT PEKERJA KERETA API
         </div>
-      </section>
+
+        <div className="mt-3 text-2xl font-black">
+          DPD 9 JEMBER
+        </div>
+
+        <p className="mt-3 text-sm leading-6 text-white/90">
+          Satu organisasi, satu semangat, satu perjuangan untuk
+          pekerja perkeretaapian.
+        </p>
+
+        <div className="mt-6 h-1 rounded-full bg-[#F58634]" />
+
+        <div className="mt-4 text-xs tracking-widest text-white/90">
+          SOLIDARITAS • PROFESIONALITAS • KESEJAHTERAAN
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
 
       {/* IDENTITAS ORGANISASI */}
       <section className="bg-[#00AFEF]">
