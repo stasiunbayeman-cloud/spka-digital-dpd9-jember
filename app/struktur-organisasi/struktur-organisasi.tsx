@@ -258,24 +258,57 @@ export default function StrukturOrganisasi() {
 
       <section className="mx-auto max-w-7xl px-5 py-12 md:px-8">
         <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-         {[
-  [8, 'Pengurus Harian'],
-  [7, 'Koordinator Bidang'],
-  [26, 'Personalia Seksi'],
-  [41, 'Total Pengurus'],
-].map(([number, label]) => (
-  <div
-    key={label}
-    className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
-  >
-    <p className="text-3xl font-black tabular-nums text-[#008FC5] md:text-4xl">
-      <CountUp end={Number(number)} />
-    </p>
-    <p className="mt-2 text-sm font-medium text-slate-500">
-      {label}
-    </p>
-  </div>
-))}
+        {[
+  {
+    number: 8,
+    label: 'Pengurus Harian',
+    icon: Users,
+  },
+  {
+    number: 7,
+    label: 'Koordinator Bidang',
+    icon: Network,
+  },
+  {
+    number: 26,
+    label: 'Personalia Seksi',
+    icon: BriefcaseBusiness,
+  },
+  {
+    number: 41,
+    label: 'Total Pengurus',
+    icon: ShieldCheck,
+  },
+].map((item) => {
+  const Icon = item.icon;
+
+  return (
+    <div
+      key={item.label}
+      className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:border-[#00AFEF]/40 hover:shadow-xl"
+    >
+      <div className="flex items-center justify-between">
+        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#E8F7FC] text-[#008FC5] transition-all duration-300 group-hover:bg-[#008FC5] group-hover:text-white">
+          <Icon size={24} />
+        </div>
+
+        <span className="text-xs font-bold tracking-widest text-slate-300">
+          SPKA
+        </span>
+      </div>
+
+      <p className="mt-5 text-3xl font-black tabular-nums text-[#008FC5] md:text-4xl">
+        <CountUp end={item.number} />
+      </p>
+
+      <p className="mt-2 text-sm font-semibold text-slate-500">
+        {item.label}
+      </p>
+
+      <div className="absolute bottom-0 left-0 h-1 w-0 bg-[#F58634] transition-all duration-500 group-hover:w-full" />
+    </div>
+  );
+})}
         </div>
       </section>
 
