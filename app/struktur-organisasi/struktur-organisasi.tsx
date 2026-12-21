@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import {
   ArrowLeft,
@@ -163,7 +163,42 @@ function PersonCard({
     </div>
   );
 }
+function CountUp({
+  end,
+  duration = 1800,
+}: {
+  end: number;
+  duration?: number;
+}) {
+  const [count, setCount] = useState(0);
 
+  useEffect(() => {
+    let startTime: number | null = null;
+    let animationFrame: number;
+
+    const animate = (timestamp: number) => {
+      if (startTime === null) startTime = timestamp;
+
+      const progress = Math.min(
+        (timestamp - startTime) / duration,
+        1
+      );
+
+      const current = Math.floor(progress * end);
+      setCount(current);
+
+      if (progress < 1) {
+        animationFrame = requestAnimationFrame(animate);
+      }
+    };
+
+    animationFrame = requestAnimationFrame(animate);
+
+    return () => cancelAnimationFrame(animationFrame);
+  }, [end, duration]);
+
+  return <>{String(count).padStart(2, '0')}</>;
+}
 export default function StrukturOrganisasi() {
   const [opened, setOpened] = useState<number[]>([1]);
 
@@ -223,17 +258,24 @@ export default function StrukturOrganisasi() {
 
       <section className="mx-auto max-w-7xl px-5 py-12 md:px-8">
         <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-          {[
-            ['08', 'Pengurus Harian'],
-            ['07', 'Koordinator Bidang'],
-            ['26', 'Personalia Seksi'],
-            ['41', 'Total Pengurus'],
-          ].map(([number, label]) => (
-            <div key={label} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-              <p className="text-3xl font-black text-[#008FC5] md:text-4xl">{number}</p>
-              <p className="mt-2 text-sm font-medium text-slate-500">{label}</p>
-            </div>
-          ))}
+         {[
+  [8, 'Pengurus Harian'],
+  [7, 'Koordinator Bidang'],
+  [26, 'Personalia Seksi'],
+  [41, 'Total Pengurus'],
+].map(([number, label]) => (
+  <div
+    key={label}
+    className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+  >
+    <p className="text-3xl font-black tabular-nums text-[#008FC5] md:text-4xl">
+      <CountUp end={Number(number)} />
+    </p>
+    <p className="mt-2 text-sm font-medium text-slate-500">
+      {label}
+    </p>
+  </div>
+))}
         </div>
       </section>
 
