@@ -231,10 +231,10 @@ export default function Home() {
         <div className="relative">
           <div className="absolute -bottom-4 -left-4 h-2/3 w-2/3 rounded-2xl bg-[#F58634]" />
 
-      <img
-  src="/berita-hari-bela-negara-1.JPG"
-  alt="Dokumentasi kegiatan pengurus SPKA DPD 9 Jember"
-  className="relative h-[380px] w-full rounded-2xl object-cover shadow-xl"
+<img
+  src="/ketua-umum-berpidato.png"
+  alt="H. Edi Suryanto, Ketua Umum DPP SPKA, menyampaikan pidato dalam MUSDALUB SPKA DPD 9 Jember"
+  className="relative h-[380px] w-full rounded-2xl object-cover object-center shadow-xl"
 />
 
           <div className="absolute bottom-6 right-6 rounded-xl bg-[#00AFEF] p-5 text-white shadow-xl">
