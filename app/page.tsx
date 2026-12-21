@@ -62,14 +62,13 @@ export default function Home() {
   id="beranda"
   className="relative isolate overflow-hidden bg-[#008FC5]"
 >
-  {/* BACKGROUND */}
-  <div
-    className="absolute inset-0 -z-20 bg-cover bg-center lg:bg-[center_55%]"
-    style={{
-      backgroundImage:
-        "url('https://images.unsplash.com/photo-1474487548417-781cb71495f3?w=2000&q=90')",
-    }}
-  />
+{/* BACKGROUND */}
+<div
+  className="absolute inset-0 -z-20 bg-cover bg-center lg:bg-[center_45%]"
+  style={{
+    backgroundImage: "url('/hero-daop9-jember.png')",
+  }}
+/>
 
   {/* OVERLAY */}
   <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[#003D5C]/75 via-[#007EAD]/85 to-[#008FC5]/95 lg:bg-gradient-to-r lg:from-[#007EAD]/95 lg:via-[#008FC5]/85 lg:to-[#00AFEF]/55" />
