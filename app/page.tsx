@@ -331,173 +331,340 @@ export default function Home() {
 </section>
 
 
-      {/* PENGUMUMAN */}
-      <section
-        id="pengumuman"
-        className="mx-auto grid max-w-7xl gap-12 px-5 py-24 lg:grid-cols-2 lg:px-8"
-      >
-        <div>
-          <div className="text-xs font-black tracking-[3px] text-[#F58634]">
-            INFORMASI RESMI
+
+{/* PENGUMUMAN */}
+<section
+  id="pengumuman"
+  className="bg-white py-14 sm:py-20 lg:py-24"
+>
+  <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-5 lg:grid-cols-2 lg:items-center lg:gap-12 lg:px-8">
+
+    {/* JUDUL DAN DESKRIPSI */}
+    <div>
+      <div className="inline-flex items-center gap-2 rounded-full bg-orange-50 px-3 py-2 text-[10px] font-black tracking-[2px] text-[#F58634] sm:text-xs">
+        <span className="h-2 w-2 rounded-full bg-[#F58634]" />
+        INFORMASI RESMI
+      </div>
+
+      <h2 className="mt-4 text-2xl font-black leading-tight text-[#007EAD] sm:text-4xl">
+        Pengumuman Organisasi
+      </h2>
+
+      <p className="mt-3 max-w-lg text-sm leading-7 text-slate-500 sm:mt-4 sm:text-base">
+        Pusat informasi agenda, pemberitahuan, dan pengumuman resmi
+        SPKA DPD 9 Jember.
+      </p>
+
+      <div className="mt-6 hidden items-center gap-3 text-sm font-semibold text-[#008FC5] lg:flex">
+        <div className="h-1 w-10 rounded-full bg-[#F58634]" />
+        SPKA DPD 9 JEMBER
+      </div>
+    </div>
+
+    {/* DAFTAR PENGUMUMAN */}
+    <div className="space-y-3 sm:space-y-4">
+
+      {announcements.map((title, index) => (
+        <div
+          key={title}
+          className="group flex items-center gap-3 rounded-2xl border border-sky-100 bg-sky-50/50 p-4 transition duration-300 hover:border-[#00AFEF] hover:bg-white hover:shadow-lg sm:gap-4 sm:p-5"
+        >
+
+          {/* NOMOR DAN IKON */}
+          <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white text-[#008FC5] shadow-sm transition group-hover:bg-[#00AFEF] group-hover:text-white sm:h-14 sm:w-14">
+            <CalendarDays size={23} />
           </div>
 
-          <h2 className="mt-3 text-3xl font-black text-[#007EAD] sm:text-4xl">
-            Pengumuman Organisasi
-          </h2>
-
-          <p className="mt-4 leading-7 text-slate-500">
-            Pusat informasi agenda, pemberitahuan, dan pengumuman resmi
-            SPKA DPD 9 Jember.
-          </p>
-        </div>
-
-        <div className="space-y-4">
-          {announcements.map((title, index) => (
-            <div
-              key={title}
-              className="flex items-center gap-4 rounded-xl border border-sky-100 p-5 transition hover:border-[#F58634]"
-            >
-              <div className="grid h-12 w-12 shrink-0 place-items-center rounded-lg bg-sky-100 text-[#008FC5]">
-                <CalendarDays size={23} />
-              </div>
-
-              <div className="flex-1">
-                <div className="text-[10px] font-bold tracking-widest text-[#F58634]">
-                  PENGUMUMAN {String(index + 1).padStart(2, '0')}
-                </div>
-
-                <div className="mt-1 font-bold text-[#007EAD]">
-                  {title}
-                </div>
-              </div>
-
-              <ChevronRight className="text-slate-400" />
+          {/* INFORMASI */}
+          <div className="min-w-0 flex-1">
+            <div className="text-[9px] font-black tracking-[1.5px] text-[#F58634] sm:text-[10px] sm:tracking-widest">
+              PENGUMUMAN {String(index + 1).padStart(2, '0')}
             </div>
-          ))}
 
-          <p className="text-xs text-slate-400">
-            Contoh kategori pengumuman. Belum merupakan pemberitahuan resmi.
-          </p>
+            <div className="mt-1.5 text-sm font-bold leading-6 text-[#007EAD] sm:text-base">
+              {title}
+            </div>
+          </div>
+
+          <ChevronRight
+            size={19}
+            className="shrink-0 text-slate-400 transition group-hover:translate-x-1 group-hover:text-[#00AFEF]"
+          />
         </div>
-      </section>
+      ))}
 
+    </div>
+
+  </div>
+</section>
+
+
+  
       {/* GALERI */}
       <section
         id="galeri"
-        className="bg-[#007EAD] py-24 text-white"
+        className="overflow-hidden bg-[#006B96] py-14 text-white sm:py-20 lg:py-24"
       >
-        <div className="mx-auto max-w-7xl px-5 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 sm:px-5 lg:px-8">
 
+          {/* HEADER GALERI */}
           <div className="flex items-center gap-3 text-[#FFD0A8]">
-            <Images size={23} />
-            <span className="text-xs font-black tracking-[3px]">
+            <Images size={22} />
+            <span className="text-[10px] font-black tracking-[2.5px] sm:text-xs sm:tracking-[3px]">
               DOKUMENTASI ORGANISASI
             </span>
           </div>
 
-          <h2 className="mt-4 text-3xl font-black sm:text-4xl">
-            Galeri Kegiatan
-          </h2>
+          <div className="mt-3 flex flex-col justify-between gap-4 sm:mt-4 lg:flex-row lg:items-end">
+            <div>
+              <h2 className="text-2xl font-black sm:text-4xl">
+                Galeri Kegiatan
+              </h2>
 
-          <p className="mt-3 max-w-xl leading-7 text-white/80">
-            Dokumentasi perjalanan, kebersamaan, dan aktivitas keluarga
-            besar SPKA DPD 9 Jember.
-          </p>
+              <p className="mt-2 max-w-xl text-sm leading-7 text-white/80 sm:mt-3 sm:text-base">
+                Dokumentasi perjalanan, kebersamaan, dan aktivitas
+                keluarga besar SPKA DPD 9 Jember.
+              </p>
+            </div>
 
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {[
-              'photo-1474487548417-781cb71495f3',
-              'photo-1500530855697-b586d89ba3ee',
-              'photo-1516321318423-f06f85e504b3',
-            ].map((photo, index) => (
-              <div
-                key={photo}
-                className="overflow-hidden rounded-xl border border-white/20"
-              >
-                <img
-                  src={`https://images.unsplash.com/${photo}?w=800&q=85`}
-                  alt={`Contoh visual galeri ${index + 1}`}
-                  className="h-64 w-full object-cover transition duration-500 hover:scale-105"
-                />
-              </div>
-            ))}
+            <div className="hidden items-center gap-2 text-xs font-bold tracking-wider text-[#FFD0A8] sm:flex">
+              SPKA DPD 9 JEMBER
+              <ArrowRight size={17} />
+            </div>
           </div>
 
-          <p className="mt-5 text-xs text-white/70">
-            Foto di atas adalah gambar ilustrasi. Nantinya gunakan
-            dokumentasi asli kegiatan SPKA DPD 9 Jember.
-          </p>
+          {/* FOTO DOKUMENTASI */}
+          <div className="mt-7 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-5 lg:grid-cols-3">
+
+            {/* FOTO HARI BELA NEGARA */}
+            <Link
+              href="/berita/hari-bela-negara"
+              className="group relative col-span-2 aspect-[16/9] overflow-hidden rounded-2xl border border-white/15 bg-white/10 lg:col-span-2 lg:aspect-[16/9]"
+            >
+              <img
+                src="/berita-hari-bela-negara-2.JPG"
+                alt="Pengurus SPKA DPD 9 Jember mengikuti upacara Hari Bela Negara"
+                className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+              />
+
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-transparent" />
+
+              <div className="absolute bottom-0 left-0 p-3 sm:p-6">
+                <span className="rounded-full bg-[#F58634] px-2.5 py-1 text-[9px] font-bold tracking-wider sm:text-[10px]">
+                  KEGIATAN ORGANISASI
+                </span>
+                <h3 className="mt-2 text-sm font-black leading-5 sm:text-xl sm:leading-7">
+                  Peringatan Hari Bela Negara ke-78
+                </h3>
+                <p className="mt-1 hidden text-xs text-white/80 sm:block">
+                  Dokumentasi kegiatan SPKA DPD 9 Jember
+                </p>
+              </div>
+            </Link>
+
+            {/* FOTO KUNJUNGAN PAK ENCIK */}
+            <Link
+              href="/berita/kunjungan-pak-encik"
+              className="group relative aspect-[4/5] overflow-hidden rounded-2xl border border-white/15 bg-white/10"
+            >
+              <img
+                src="/kunjungan-pak-encik-4.JPG.JPG"
+                alt="Kunjungan pengurus SPKA DPD 9 Jember kepada Pak Encik"
+                className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+              />
+
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-transparent" />
+
+              <div className="absolute bottom-0 left-0 p-3 sm:p-5">
+                <span className="text-[9px] font-bold tracking-wider text-[#FFD0A8]">
+                  KEGIATAN SOSIAL
+                </span>
+                <h3 className="mt-1 text-xs font-black leading-5 sm:text-base">
+                  Kepedulian dan Solidaritas SPKA
+                </h3>
+              </div>
+            </Link>
+
+            {/* FOTO KEGIATAN INDRa */}
+            <Link
+              href="/berita/indra-dwi-kusuma"
+              className="group relative aspect-[4/5] overflow-hidden rounded-2xl border border-white/15 bg-white/10"
+            >
+              <img
+                src="/berita-indra-dwi-kusuma.webp"
+                alt="Dokumentasi kegiatan organisasi SPKA DPD 9 Jember"
+                className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+              />
+
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-transparent" />
+
+              <div className="absolute bottom-0 left-0 p-3 sm:p-5">
+                <span className="text-[9px] font-bold tracking-wider text-[#FFD0A8]">
+                  BERITA ORGANISASI
+                </span>
+                <h3 className="mt-1 text-xs font-black leading-5 sm:text-base">
+                  Kepengurusan SPKA DPD 9 Jember
+                </h3>
+              </div>
+            </Link>
+
+            {/* FOTO KETIGA HARI BELA NEGARA */}
+            <Link
+              href="/berita/hari-bela-negara"
+              className="group relative col-span-2 aspect-[16/9] overflow-hidden rounded-2xl border border-white/15 bg-white/10 lg:col-span-1 lg:aspect-[4/5]"
+            >
+              <img
+                src="/berita-hari-bela-negara-1.JPG"
+                alt="Dokumentasi upacara Hari Bela Negara SPKA DPD 9 Jember"
+                className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+              />
+
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-transparent" />
+
+              <div className="absolute bottom-0 left-0 p-3 sm:p-5">
+                <span className="text-[9px] font-bold tracking-wider text-[#FFD0A8]">
+                  DOKUMENTASI
+                </span>
+                <h3 className="mt-1 text-sm font-black sm:text-base">
+                  Kebersamaan Pengurus SPKA
+                </h3>
+              </div>
+            </Link>
+
+          </div>
+
+          <div className="mt-6 text-center sm:mt-8">
+            <Link
+              href="/berita/hari-bela-negara"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/40 px-5 py-3 text-xs font-bold text-white transition hover:bg-white hover:text-[#007EAD] sm:text-sm"
+            >
+              Lihat Dokumentasi Kegiatan
+              <ArrowRight size={17} />
+            </Link>
+          </div>
+
         </div>
       </section>
 
       {/* KONTAK */}
-      <section id="kontak" className="bg-sky-50 py-20">
-        <div className="mx-auto max-w-7xl px-5 lg:px-8">
-          <div className="rounded-2xl border border-sky-100 bg-white p-8 shadow-sm md:flex md:items-center md:justify-between md:p-12">
+      <section
+        id="kontak"
+        className="bg-sky-50 py-12 sm:py-16 lg:py-20"
+      >
+        <div className="mx-auto max-w-7xl px-4 sm:px-5 lg:px-8">
 
-            <div>
-              <div className="text-xs font-black tracking-[3px] text-[#F58634]">
-                TERHUBUNG DENGAN KAMI
+          <div className="overflow-hidden rounded-2xl border border-sky-100 bg-white shadow-sm">
+
+            <div className="grid gap-7 p-5 sm:p-8 md:grid-cols-2 md:items-center md:p-10 lg:p-12">
+
+              {/* INFORMASI ORGANISASI */}
+              <div>
+                <div className="text-[10px] font-black tracking-[2.5px] text-[#F58634] sm:text-xs sm:tracking-[3px]">
+                  TERHUBUNG DENGAN KAMI
+                </div>
+
+                <h2 className="mt-3 text-2xl font-black text-[#007EAD] sm:text-3xl">
+                  SPKA DPD 9 Jember
+                </h2>
+
+                <p className="mt-3 max-w-xl text-sm leading-7 text-slate-500 sm:text-base">
+                  Portal informasi dan komunikasi organisasi
+                  Serikat Pekerja Kereta Api DPD 9 Jember.
+                  Bersama membangun solidaritas dan kesejahteraan
+                  pekerja perkeretaapian.
+                </p>
               </div>
 
-              <h2 className="mt-3 text-3xl font-black text-[#007EAD]">
-                SPKA DPD 9 Jember
-              </h2>
+              {/* INFORMASI KONTAK */}
+              <div className="space-y-4 rounded-xl bg-sky-50 p-5 sm:p-6">
 
-              <p className="mt-3 max-w-xl leading-7 text-slate-500">
-                Portal informasi dan komunikasi organisasi Serikat
-                Pekerja Kereta Api DPD 9 Jember.
-              </p>
-            </div>
+                <div className="flex items-start gap-3">
+                  <div className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-white text-[#F58634] shadow-sm">
+                    <MapPin size={19} />
+                  </div>
 
-            <div className="mt-8 space-y-3 text-sm text-slate-600 md:mt-0">
-              <div className="flex items-center gap-3">
-                <MapPin size={18} className="text-[#F58634]" />
-                Wilayah Daop 9 Jember
+                  <div>
+                    <div className="text-xs font-bold text-slate-400">
+                      WILAYAH KERJA
+                    </div>
+                    <div className="mt-1 text-sm font-bold text-[#007EAD]">
+                      Daop 9 Jember
+                    </div>
+                  </div>
+                </div>
+
+                <div className="h-px bg-sky-100" />
+
+                <div className="flex items-start gap-3">
+                  <div className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-white text-[#F58634] shadow-sm">
+                    <Mail size={19} />
+                  </div>
+
+                  <div>
+                    <div className="text-xs font-bold text-slate-400">
+                      INFORMASI
+                    </div>
+                    <div className="mt-1 text-sm font-bold text-[#007EAD]">
+                      Portal Resmi SPKA DPD 9 Jember
+                    </div>
+                  </div>
+                </div>
+
               </div>
 
-              <div className="flex items-center gap-3">
-                <Mail size={18} className="text-[#F58634]" />
-                Kontak resmi organisasi
-              </div>
             </div>
           </div>
         </div>
       </section>
 
       {/* FOOTER */}
-      <footer className="bg-[#006B96] py-10 text-white">
-        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-6 px-5 md:flex-row md:items-center lg:px-8">
+      <footer className="bg-[#005B82] py-8 text-white sm:py-10">
+        <div className="mx-auto max-w-7xl px-4 sm:px-5 lg:px-8">
 
-          <div className="flex items-center gap-3">
-            <img
-              src="/logo-spka.png"
-              alt="Logo SPKA"
-              className="h-14 w-20 rounded bg-white p-1 object-contain"
-            />
+          <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
 
-            <div>
-              <div className="font-black tracking-wider">
-                SPKA DPD 9 JEMBER
-              </div>
-              <div className="text-xs text-white/75">
-                Solidaritas • Profesionalitas • Kesejahteraan
+            {/* IDENTITAS */}
+            <div className="flex items-center gap-3">
+              <img
+                src="/logo-spka.png"
+                alt="Logo SPKA"
+                className="h-12 w-16 rounded-lg bg-white p-1 object-contain sm:h-14 sm:w-20"
+              />
+
+              <div>
+                <div className="text-sm font-black tracking-wider sm:text-base">
+                  SPKA DPD 9 JEMBER
+                </div>
+                <div className="mt-1 text-[9px] leading-4 text-white/70 sm:text-xs">
+                  Solidaritas • Profesionalitas • Kesejahteraan
+                </div>
               </div>
             </div>
+
+            {/* LOGIN */}
+            <Link
+              href="/login"
+              className="inline-flex w-fit items-center gap-2 rounded-lg border border-white/30 px-4 py-2.5 text-xs font-bold text-[#FFD0A8] transition hover:bg-white hover:text-[#007EAD] sm:text-sm"
+            >
+              Login Pengurus
+              <ArrowRight size={16} />
+            </Link>
+
           </div>
 
-          <div className="text-xs text-white/70">
-            © {new Date().getFullYear()} SPKA DPD 9 Jember.
-            Seluruh hak cipta dilindungi.
+          <div className="my-6 h-px bg-white/15" />
+
+          <div className="flex flex-col gap-2 text-[10px] leading-5 text-white/65 sm:flex-row sm:items-center sm:justify-between sm:text-xs">
+            <p>
+              © {new Date().getFullYear()} SPKA DPD 9 Jember.
+              Seluruh hak cipta dilindungi.
+            </p>
+
+            <p>
+              Solidaritas • Profesionalitas • Kesejahteraan
+            </p>
           </div>
 
-          <Link
-            href="/login"
-            className="text-sm font-bold text-[#FFD0A8] transition hover:text-white"
-          >
-            Login Pengurus
-            <ArrowRight className="ml-1 inline" size={16} />
-          </Link>
         </div>
       </footer>
     </main>
