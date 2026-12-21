@@ -231,11 +231,11 @@ export default function Home() {
         <div className="relative">
           <div className="absolute -bottom-4 -left-4 h-2/3 w-2/3 rounded-2xl bg-[#F58634]" />
 
-          <img
-            src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1000&q=85"
-            alt="Ilustrasi kegiatan dan komunikasi organisasi"
-            className="relative h-[380px] w-full rounded-2xl object-cover shadow-xl"
-          />
+      <img
+  src="/berita-hari-bela-negara-1.JPG"
+  alt="Dokumentasi kegiatan pengurus SPKA DPD 9 Jember"
+  className="relative h-[380px] w-full rounded-2xl object-cover shadow-xl"
+/>
 
           <div className="absolute bottom-6 right-6 rounded-xl bg-[#00AFEF] p-5 text-white shadow-xl">
             <div className="text-xs tracking-widest text-white/90">
