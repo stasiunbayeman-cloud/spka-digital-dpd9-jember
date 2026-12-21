@@ -336,6 +336,7 @@ export default function Home() {
 
 
 {/* PENGUMUMAN */}
+  <ScrollReveal>
 <section
   id="pengumuman"
   className="bg-white py-14 sm:py-20 lg:py-24"
@@ -400,10 +401,11 @@ export default function Home() {
 
   </div>
 </section>
-
+</ScrollReveal>
 
   
       {/* GALERI */}
+  <ScrollReveal>
       <section
         id="galeri"
         className="overflow-hidden bg-[#006B96] py-14 text-white sm:py-20 lg:py-24"
@@ -548,8 +550,10 @@ export default function Home() {
 
         </div>
       </section>
+    </ScrollReveal>
 
       {/* KONTAK */}
+  <ScrollReveal>
       <section
         id="kontak"
         className="bg-sky-50 py-12 sm:py-16 lg:py-20"
@@ -619,7 +623,7 @@ export default function Home() {
           </div>
         </div>
       </section>
-
+</ScrollReveal>
       {/* FOOTER */}
       <footer className="bg-[#005B82] py-8 text-white sm:py-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-5 lg:px-8">
