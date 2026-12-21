@@ -1,6 +1,7 @@
 
 import Link from 'next/link';
 import SiteHeader from './site-header';
+import NewsSlider from './news-slider';
 import {
   ArrowRight,
   TrainFront,
