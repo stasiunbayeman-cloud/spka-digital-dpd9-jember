@@ -17,6 +17,6 @@ export default function robots(): MetadataRoute.Robots {
         '/pengaturan',
       ],
     },
-    sitemap: 'https://spka9jember.id/sitemap.xml',
+    sitemap: 'https://www.spka9jember.id/sitemap.xml',
   };
 }
