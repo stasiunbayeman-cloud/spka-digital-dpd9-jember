@@ -16,7 +16,6 @@ export default function BeritaIndraPage() {
   return (
     <main className="min-h-screen bg-sky-50">
       <div className="mx-auto max-w-4xl px-5 py-12 lg:px-8">
-
         <Link
           href="/"
           className="mb-8 inline-flex items-center gap-2 font-semibold text-[#008FC5] hover:text-[#F58634]"
@@ -26,10 +25,11 @@ export default function BeritaIndraPage() {
         </Link>
 
         <article className="overflow-hidden rounded-2xl bg-white shadow-sm">
+          {/* FOTO UTAMA */}
           <img
             src="/berita-indra-dwi-kusuma.webp"
-            alt="Ucapan selamat kepada Indra Dwi Kusuma sebagai Ketua SPKA DPD 9 Jember"
-            className="w-full object-contain"
+            alt="Dokumentasi Indra Dwi Kusuma sebagai Ketua SPKA DPD 9 Jember"
+            className="max-h-[520px] w-full object-contain"
           />
 
           <div className="p-6 sm:p-10">
@@ -62,12 +62,38 @@ export default function BeritaIndraPage() {
                 kesejahteraan anggota.
               </p>
 
+              {/* FOTO DOKUMENTASI MUSDA LUB */}
+              <figure className="my-8">
+                <img
+                  src="/berita-indra-musdalub.webp.JPG"
+                  alt="Suasana kegiatan Musyawarah Daerah Luar Biasa SPKA DPD 9 Jember"
+                  className="w-full rounded-xl object-contain shadow-md"
+                />
+                <figcaption className="mt-3 text-center text-sm italic text-slate-500">
+                  Suasana kegiatan Musyawarah Daerah Luar Biasa (MUSDALUB)
+                  SPKA DPD 9 Jember.
+                </figcaption>
+              </figure>
+
               <p>
                 Kepemimpinan baru ini diharapkan dapat memperkuat peran
                 SPKA DPD 9 Jember dalam menampung aspirasi, memperjuangkan
                 kepentingan anggota, serta membangun komunikasi yang baik
                 di lingkungan organisasi.
               </p>
+
+              {/* FOTO DOKUMENTASI BENDERA */}
+              <figure className="my-8">
+                <img
+                  src="/berita-indra-bendera-spka.webp.JPG"
+                  alt="Dokumentasi pengibaran bendera Merah Putih dan bendera SPKA"
+                  className="w-full rounded-xl object-contain shadow-md"
+                />
+                <figcaption className="mt-3 text-center text-sm italic text-slate-500">
+                  Dokumentasi bendera Merah Putih dan bendera SPKA dalam
+                  kegiatan organisasi.
+                </figcaption>
+              </figure>
 
               <p>
                 Dengan dukungan seluruh pengurus dan anggota, SPKA DPD 9
