@@ -17,6 +17,15 @@ import {
 
 
 const news = [
+  
+  {
+    category: 'KEGIATAN ORGANISASI',
+    title: 'SPKA DPD 9 Jember Tunjukkan Kepedulian, Jenguk Pak Encik di Jember Klinik',
+    date: 'Kegiatan kepedulian SPKA',
+    image: '/kunjungan-pak-encik-4.JPG.JPG',
+    href: '/berita/kunjungan-pak-encik',
+  },
+
   {
     category: 'BERITA ORGANISASI',
     title: 'Indra Dwi Kusuma Terpilih sebagai Ketua SPKA DPD 9 Jember Periode 2026–2029',
