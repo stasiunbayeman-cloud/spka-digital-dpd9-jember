@@ -163,3 +163,295 @@ function PersonCard({
     </div>
   );
 }
+
+export default function StrukturOrganisasi() {
+  const [opened, setOpened] = useState<number[]>([1]);
+
+  function toggleDepartment(number: number) {
+    setOpened((current) =>
+      current.includes(number)
+        ? current.filter((item) => item !== number)
+        : [...current, number]
+    );
+  }
+
+  return (
+    <main className="min-h-screen bg-slate-50 text-slate-800">
+      <section className="relative overflow-hidden bg-[#0B2948] text-white">
+        <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#00AFEF]/10 blur-3xl" />
+        <div className="absolute -bottom-32 left-1/3 h-80 w-80 rounded-full bg-[#F58634]/10 blur-3xl" />
+
+        <div className="relative mx-auto max-w-7xl px-5 py-12 md:px-8 md:py-20">
+          <Link
+            href="/"
+            className="mb-12 inline-flex items-center gap-2 text-sm font-medium text-slate-300 transition hover:text-white"
+          >
+            <ArrowLeft size={17} />
+            Kembali ke Beranda
+          </Link>
+
+          <div className="max-w-3xl">
+            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold tracking-widest text-orange-300">
+              <ShieldCheck size={15} />
+              PERIODE 2026–2029
+            </div>
+
+            <h1 className="text-4xl font-black leading-tight md:text-6xl">
+              Struktur Organisasi
+              <span className="mt-2 block text-[#00AFEF]">
+                SPKA DPD 9 Jember
+              </span>
+            </h1>
+
+            <p className="mt-6 max-w-2xl text-base leading-8 text-slate-300 md:text-lg">
+              Susunan personalia pengurus, bidang koordinasi, dan pelaksana
+              organisasi dalam mengawal aspirasi serta kesejahteraan pekerja
+              kereta api di wilayah Daop 9 Jember.
+            </p>
+
+            <div className="mt-9 flex flex-wrap gap-3">
+              <a href="#bagan" className="rounded-lg bg-[#F58634] px-6 py-3 text-sm font-bold text-white transition hover:bg-orange-600">
+                Lihat Bagan Organisasi
+              </a>
+              <a href="#bidang" className="rounded-lg border border-white/30 px-6 py-3 text-sm font-bold text-white transition hover:bg-white/10">
+                Lihat 7 Bidang
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-5 py-12 md:px-8">
+        <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+          {[
+            ['08', 'Pengurus Harian'],
+            ['07', 'Koordinator Bidang'],
+            ['26', 'Personalia Seksi'],
+            ['41', 'Total Pengurus'],
+          ].map(([number, label]) => (
+            <div key={label} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+              <p className="text-3xl font-black text-[#008FC5] md:text-4xl">{number}</p>
+              <p className="mt-2 text-sm font-medium text-slate-500">{label}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="bagan" className="mx-auto max-w-7xl scroll-mt-8 px-5 py-8 md:px-8">
+        <div className="mb-8">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#F58634]">Susunan kepengurusan</p>
+          <h2 className="mt-2 text-3xl font-black text-[#0B2948] md:text-4xl">
+            Bagan Pengurus Utama
+          </h2>
+          <p className="mt-3 text-slate-500">
+            Kepemimpinan dan unsur pendukung organisasi.
+          </p>
+        </div>
+
+        <div className="mx-auto max-w-3xl">
+          <div className="mx-auto max-w-md">
+            <div className="rounded-2xl bg-[#0B2948] p-6 text-center text-white shadow-xl">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-orange-300">
+                Ketua DPD
+              </p>
+              <h3 className="mt-2 text-2xl font-black">Indra Dwi Kusuma</h3>
+              <p className="mt-2 text-sm text-slate-300">
+                Pimpinan SPKA DPD 9 Jember
+              </p>
+            </div>
+          </div>
+
+          <div className="mx-auto h-8 w-px bg-slate-300" />
+
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+            {leaders.slice(1).map((person) => (
+              <PersonCard key={person.role} {...person} />
+            ))}
+          </div>
+
+          <div className="mx-auto h-8 w-px bg-slate-300" />
+
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+              <div className="mb-4 flex items-center gap-2 text-[#008FC5]">
+                <BriefcaseBusiness size={19} />
+                <h3 className="font-bold text-[#0B2948]">Kesekretariatan</h3>
+              </div>
+              <div className="space-y-3">
+                {secretariat.map((person) => (
+                  <PersonCard key={person.role} {...person} />
+                ))}
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+              <div className="mb-4 flex items-center gap-2 text-[#F58634]">
+                <Network size={19} />
+                <h3 className="font-bold text-[#0B2948]">Bendahara</h3>
+              </div>
+              <div className="space-y-3">
+                {treasurers.map((person) => (
+                  <PersonCard key={person.role} {...person} />
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="bidang" className="mx-auto max-w-7xl scroll-mt-8 px-5 py-16 md:px-8">
+        <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#F58634]">
+              Pelaksana teknis organisasi
+            </p>
+            <h2 className="mt-2 text-3xl font-black text-[#0B2948] md:text-4xl">
+              7 Koordinator Bidang
+            </h2>
+            <p className="mt-3 max-w-2xl text-slate-500">
+              Pilih bidang untuk melihat ketua bidang dan susunan personalia seksi.
+            </p>
+          </div>
+          <div className="rounded-xl bg-[#0B2948] px-4 py-3 text-sm font-semibold text-white">
+            26 Personalia Seksi
+          </div>
+        </div>
+
+        <div className="space-y-4">
+          {departments.map((department) => {
+            const Icon = department.icon;
+            const isOpen = opened.includes(department.number);
+
+            return (
+              <article
+                key={department.number}
+                className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:shadow-md"
+              >
+                <button
+                  type="button"
+                  onClick={() => toggleDepartment(department.number)}
+                  aria-expanded={isOpen}
+                  className="flex w-full items-center gap-4 p-5 text-left md:p-6"
+                >
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#E8F7FC] text-[#008FC5]">
+                    <Icon size={23} />
+                  </div>
+
+                  <div className="min-w-0 flex-1">
+                    <p className="text-xs font-bold uppercase tracking-wider text-[#F58634]">
+                      Koordinator Bidang {department.number}
+                    </p>
+                    <h3 className="mt-1 text-base font-extrabold text-[#0B2948] md:text-lg">
+                      {department.title}
+                    </h3>
+                    <p className="mt-1 text-sm text-slate-500">
+                      Ketua Bidang:{' '}
+                      <span className="font-semibold text-slate-700">
+                        {department.leader}
+                      </span>
+                    </p>
+                  </div>
+
+                  <div className="hidden rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-500 sm:block">
+                    {department.members.length} Seksi
+                  </div>
+
+                  {isOpen ? (
+                    <ChevronUp className="shrink-0 text-[#008FC5]" />
+                  ) : (
+                    <ChevronDown className="shrink-0 text-slate-400" />
+                  )}
+                </button>
+
+                {isOpen && (
+                  <div className="border-t border-slate-100 bg-slate-50/70 p-5 md:p-6">
+                    <p className="mb-5 max-w-3xl text-sm leading-7 text-slate-600">
+                      {department.summary}
+                    </p>
+
+                    <div className="grid gap-3 md:grid-cols-2">
+                      {department.members.map(([role, name]) => (
+                        <div
+                          key={role}
+                          className="rounded-xl border border-slate-200 bg-white p-4"
+                        >
+                          <p className="text-xs font-bold uppercase tracking-wide text-[#008FC5]">
+                            {role}
+                          </p>
+                          <p className="mt-2 font-bold text-[#0B2948]">
+                            {name}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="bg-white py-16">
+        <div className="mx-auto max-w-7xl px-5 md:px-8">
+          <div className="mb-8">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#F58634]">
+              Rentang kendali geografis
+            </p>
+            <h2 className="mt-2 text-3xl font-black text-[#0B2948] md:text-4xl">
+              Pembagian Tiga Zona Wilayah
+            </h2>
+            <p className="mt-3 text-slate-500">
+              Koordinasi wilayah dari Pasuruan hingga Ketapang.
+            </p>
+          </div>
+
+          <div className="grid gap-4 md:grid-cols-3">
+            {zones.map((zone) => (
+              <div
+                key={zone.title}
+                className="rounded-2xl border border-slate-200 p-6"
+              >
+                <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-[#E8F7FC] text-[#008FC5]">
+                  <MapPin size={22} />
+                </div>
+                <p className="text-xs font-bold uppercase tracking-widest text-[#F58634]">
+                  {zone.title}
+                </p>
+                <h3 className="mt-2 text-xl font-black text-[#0B2948]">
+                  {zone.station}
+                </h3>
+                <p className="mt-3 text-sm leading-7 text-slate-500">
+                  {zone.area}
+                </p>
+                <div className="mt-5 h-1 w-16 rounded-full bg-[#00AFEF]" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-[#0B2948] px-5 py-16 text-center text-white">
+        <div className="mx-auto max-w-3xl">
+          <p className="text-xs font-bold uppercase tracking-[0.25em] text-orange-300">
+            SPKA DPD 9 Jember
+          </p>
+          <h2 className="mt-4 text-3xl font-black md:text-4xl">
+            Solid Mengawal Pekerja Daop 9
+          </h2>
+          <p className="mt-4 leading-7 text-slate-300">
+            Sinergi lintas Pasuruan hingga Ketapang untuk kesejahteraan bersama.
+          </p>
+          <Link
+            href="/"
+            className="mt-8 inline-flex items-center gap-2 rounded-lg bg-[#F58634] px-6 py-3 text-sm font-bold text-white transition hover:bg-orange-600"
+          >
+            <ArrowLeft size={17} />
+            Kembali ke Beranda
+          </Link>
+        </div>
+      </section>
+    </main>
+  );
+}
+
