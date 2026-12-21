@@ -1,5 +1,6 @@
 
 import Link from 'next/link';
+import SiteHeader from './site-header';
 import {
   ArrowRight,
   TrainFront,
@@ -47,59 +48,8 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-white text-slate-800">
 
-      {/* HEADER */}
-      <header className="sticky top-0 z-50 border-b border-sky-100 bg-white/95 shadow-sm backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3 lg:px-8">
-
-          <Link href="/" className="flex items-center gap-3">
-            <img
-              src="/logo-spka.png"
-              alt="Logo Serikat Pekerja Kereta Api"
-              className="h-14 w-20 object-contain"
-            />
-            <div>
-              <div className="text-lg font-black tracking-wide text-[#00AFEF]">
-                SPKA
-              </div>
-              <div className="text-[10px] font-bold tracking-[2px] text-slate-600">
-                DPD 9 JEMBER
-              </div>
-            </div>
-          </Link>
-
-          <nav className="hidden items-center gap-7 text-sm font-semibold text-slate-600 lg:flex">
-            <Link href="#beranda" className="text-[#008FC5] hover:text-[#F58634]">
-              Beranda
-            </Link>
-            <Link href="/profil" className="hover:text-[#008FC5]">
-  Profil
-</Link>
-            <Link href="/struktur-organisasi" className="hover:text-[#008FC5]">
-  Struktur Organisasi
-</Link>
-            <Link href="#berita" className="hover:text-[#008FC5]">
-              Berita
-            </Link>
-            <Link href="#pengumuman" className="hover:text-[#008FC5]">
-              Pengumuman
-            </Link>
-            <Link href="#galeri" className="hover:text-[#008FC5]">
-              Galeri
-            </Link>
-            <Link href="#kontak" className="hover:text-[#008FC5]">
-              Kontak
-            </Link>
-          </nav>
-
-          <Link
-            href="/login"
-            className="inline-flex items-center rounded-lg bg-[#00AFEF] px-4 py-3 text-sm font-bold text-white transition hover:bg-[#008FC5] sm:px-5"
-          >
-            Login Pengurus
-            <ArrowRight size={16} className="ml-2" />
-          </Link>
-        </div>
-      </header>
+     {/* HEADER */}
+<SiteHeader />
 
       {/* HERO */}
       <section
