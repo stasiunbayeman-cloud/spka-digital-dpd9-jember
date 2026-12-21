@@ -7,6 +7,16 @@ import { ChevronLeft, ChevronRight, ArrowRight } from 'lucide-react';
 
 const slides = [
   {
+    category: 'KEGIATAN ORGANISASI',
+    title:
+      'SPKA DPD 9 Jember Tunjukkan Kepedulian, Jenguk Pak Encik di Jember Klinik',
+    date: 'Kegiatan kepedulian SPKA',
+    description:
+      'Wujud solidaritas dan kepedulian pengurus SPKA DPD 9 Jember kepada sesama pekerja.',
+    image: '/kunjungan-pak-encik-4.JPG.JPG',
+    href: '/berita/kunjungan-pak-encik',
+  },
+  {
     category: 'BERITA ORGANISASI',
     title:
       'Indra Dwi Kusuma Terpilih sebagai Ketua SPKA DPD 9 Jember Periode 2026–2029',
@@ -22,8 +32,6 @@ export default function NewsSlider() {
   const [active, setActive] = useState(0);
 
   useEffect(() => {
-    if (slides.length <= 1) return;
-
     const timer = setInterval(() => {
       setActive((current) => (current + 1) % slides.length);
     }, 5000);
@@ -84,40 +92,38 @@ export default function NewsSlider() {
               <ArrowRight size={18} className="ml-2" />
             </Link>
 
-            {slides.length > 1 && (
-              <div className="mt-9 flex items-center gap-3">
-                <button
-                  onClick={previous}
-                  aria-label="Berita sebelumnya"
-                  className="rounded-full border border-white/40 p-2 transition hover:bg-white/20"
-                >
-                  <ChevronLeft size={20} />
-                </button>
+            <div className="mt-9 flex items-center gap-3">
+              <button
+                onClick={previous}
+                aria-label="Berita sebelumnya"
+                className="rounded-full border border-white/40 p-2 transition hover:bg-white/20"
+              >
+                <ChevronLeft size={20} />
+              </button>
 
-                <div className="flex items-center gap-2">
-                  {slides.map((slide, index) => (
-                    <button
-                      key={slide.title}
-                      onClick={() => setActive(index)}
-                      aria-label={`Tampilkan berita ${index + 1}`}
-                      className={`h-2 rounded-full transition-all ${
-                        active === index
-                          ? 'w-8 bg-[#F58634]'
-                          : 'w-2 bg-white/50'
-                      }`}
-                    />
-                  ))}
-                </div>
-
-                <button
-                  onClick={next}
-                  aria-label="Berita berikutnya"
-                  className="rounded-full border border-white/40 p-2 transition hover:bg-white/20"
-                >
-                  <ChevronRight size={20} />
-                </button>
+              <div className="flex items-center gap-2">
+                {slides.map((slide, index) => (
+                  <button
+                    key={slide.title}
+                    onClick={() => setActive(index)}
+                    aria-label={`Tampilkan berita ${index + 1}`}
+                    className={`h-2 rounded-full transition-all ${
+                      active === index
+                        ? 'w-8 bg-[#F58634]'
+                        : 'w-2 bg-white/50'
+                    }`}
+                  />
+                ))}
               </div>
-            )}
+
+              <button
+                onClick={next}
+                aria-label="Berita berikutnya"
+                className="rounded-full border border-white/40 p-2 transition hover:bg-white/20"
+              >
+                <ChevronRight size={20} />
+              </button>
+            </div>
           </div>
         </div>
       </div>
