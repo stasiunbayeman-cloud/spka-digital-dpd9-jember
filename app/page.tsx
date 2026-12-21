@@ -14,22 +14,22 @@ import {
   Mail,
 } from 'lucide-react';
 
-const news = [
- 
-{
-  category: 'BERITA ORGANISASI',
-  title: 'Indra Dwi Kusuma Terpilih sebagai Ketua SPKA DPD 9 Jember Periode 2026–2029',
-  date: '7 Desember 2026',
-  image: '/berita-indra-dwi-kusuma.webp',
-  href: '/berita/indra-dwi-kusuma',
-},
 
+const news = [
+  {
+    category: 'BERITA ORGANISASI',
+    title: 'Indra Dwi Kusuma Terpilih sebagai Ketua SPKA DPD 9 Jember Periode 2026–2029',
+    date: '7 Desember 2026',
+    image: '/berita-indra-dwi-kusuma.webp',
+    href: '/berita/indra-dwi-kusuma',
+  },
   {
     category: 'INFORMASI SPKA',
     title: 'Membangun Organisasi yang Solid, Profesional, dan Berintegritas',
     date: 'Informasi organisasi',
     image:
       'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=900&q=85',
+    href: '/profil',
   },
   {
     category: 'DUNIA PERKERETAAPIAN',
@@ -37,6 +37,7 @@ const news = [
     date: 'Informasi perkeretaapian',
     image:
       'https://images.unsplash.com/photo-1519681393784-d120267933ba?w=900&q=85',
+    href: '/profil',
   },
 ];
 
@@ -286,10 +287,15 @@ export default function Home() {
                     {item.date}
                   </p>
 
-                  <div className="mt-5 flex items-center text-sm font-bold text-[#008FC5]">
-                    Informasi
-                    <ChevronRight size={17} />
-                  </div>
+                
+<Link
+  href={item.href || '#'}
+  className="mt-5 inline-flex items-center text-sm font-bold text-[#008FC5] transition hover:text-[#F58634]"
+>
+  Baca Selengkapnya
+  <ChevronRight size={17} className="ml-1" />
+</Link>
+
                 </div>
               </article>
             ))}
