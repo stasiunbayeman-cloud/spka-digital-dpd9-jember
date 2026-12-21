@@ -65,17 +65,17 @@ export default function Home() {
 >
 {/* BACKGROUND */}
 <div
-  className="absolute inset-0 -z-20 bg-cover bg-center lg:bg-[center_45%]"
+  className="absolute inset-0 z-0 bg-cover bg-center lg:bg-[center_45%]"
   style={{
     backgroundImage: "url('/hero-daop9-jember.png')",
   }}
 />
 
-  {/* OVERLAY */}
- {/* OVERLAY */}
-<div className="absolute inset-0 -z-10 bg-gradient-to-b from-[#003D5C]/85 via-[#007EAD]/80 to-[#008FC5]/90 lg:bg-gradient-to-r lg:from-[#007EAD]/95 lg:via-[#008FC5]/85 lg:to-[#00AFEF]/55" />
 
-  <div className="mx-auto grid min-h-[500px] max-w-7xl items-center px-5 py-16 sm:min-h-[540px] sm:py-20 lg:min-h-[590px] lg:grid-cols-2 lg:px-8 lg:py-24">
+ {/* OVERLAY */}
+<div className="absolute inset-0 z-10 bg-gradient-to-b from-[#003D5C]/85 via-[#007EAD]/80 to-[#008FC5]/90 lg:bg-gradient-to-r lg:from-[#007EAD]/95 lg:via-[#008FC5]/85 lg:to-[#00AFEF]/55" />
+
+<div className="relative z-20 mx-auto grid min-h-[500px] max-w-7xl items-center px-5 py-16 sm:min-h-[540px] sm:py-20 lg:min-h-[590px] lg:grid-cols-2 lg:px-8 lg:py-24">
 
     {/* KONTEN UTAMA */}
     <div className="max-w-2xl">
