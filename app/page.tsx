@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import SiteHeader from './site-header';
 import NewsSlider from './news-slider';
+import ScrollReveal from './scroll-reveal';
 import {
   ArrowRight,
   TrainFront,
@@ -192,11 +193,12 @@ export default function Home() {
         </div>
       </section>
 
-      {/* PROFIL */}
-      <section
-        id="profil"
-        className="mx-auto grid max-w-7xl gap-12 px-5 py-24 lg:grid-cols-2 lg:items-center lg:px-8"
-      >
+{/* PROFIL */}
+<ScrollReveal>
+<section
+  id="profil"
+  className="mx-auto grid max-w-7xl gap-12 px-5 py-24 lg:grid-cols-2 lg:items-center lg:px-8"
+>
         <div>
           <div className="text-xs font-black tracking-[3px] text-[#F58634]">
             MENGENAL ORGANISASI
@@ -247,6 +249,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+  </ScrollReveal>
 
 
 {/* BERITA */}
