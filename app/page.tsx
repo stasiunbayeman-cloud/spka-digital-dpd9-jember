@@ -645,7 +645,7 @@ export default function Home() {
               href="/login"
               className="inline-flex w-fit items-center gap-2 rounded-lg border border-white/30 px-4 py-2.5 text-xs font-bold text-[#FFD0A8] transition hover:bg-white hover:text-[#007EAD] sm:text-sm"
             >
-              Login Pengurus
+              Login Anggota
               <ArrowRight size={16} />
             </Link>
 
