@@ -404,8 +404,9 @@ export default function StrukturOrganisasi() {
           </div>
         </div>
 
+      
         {/* TUJUH KOORDINATOR BIDANG */}
-        <div className="mt-14 mb-6 text-center">
+        <div className="mt-14 mb-8 text-center">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#F58634]">
             Pelaksana teknis organisasi
           </p>
@@ -418,51 +419,61 @@ export default function StrukturOrganisasi() {
           </p>
         </div>
 
-        <div className="mx-auto mb-6 h-7 w-0.5 bg-[#00AFEF]" />
-        <div className="mx-auto mb-6 hidden max-w-5xl border-t-2 border-[#00AFEF] md:block" />
+        {/* GARIS PENGHUBUNG UTAMA */}
+        <div className="mx-auto h-8 w-0.5 bg-[#00AFEF]" />
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {departments.map((department) => {
-            const Icon = department.icon;
+        {/* KARTU KOORDINATOR */}
+        <div className="relative mx-auto max-w-5xl">
+          {/* GARIS HORIZONTAL KHUSUS DESKTOP */}
+          <div className="absolute left-[16.666%] right-[16.666%] top-0 hidden h-0.5 bg-[#00AFEF] lg:block" />
 
-            return (
-              <div key={department.number} className="relative">
-                <div className="mx-auto h-5 w-0.5 bg-[#00AFEF] md:hidden" />
-                <div className="group relative h-full overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#00AFEF]/50 hover:shadow-xl">
-                  <div className="mb-4 flex items-center justify-between gap-3">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#E8F7FC] text-[#008FC5] transition-colors group-hover:bg-[#008FC5] group-hover:text-white">
-                      <Icon size={24} />
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-6 lg:gap-y-0">
+            {departments.map((department) => {
+              const Icon = department.icon;
+
+              return (
+                <div key={department.number} className="relative">
+                  {/* GARIS VERTIKAL KE KARTU */}
+                  <div className="mx-auto h-7 w-0.5 bg-[#00AFEF]" />
+
+                  <div className="group relative h-full overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#00AFEF]/50 hover:shadow-xl">
+                    <div className="mb-4 flex items-center justify-between gap-3">
+                      <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#E8F7FC] text-[#008FC5] transition-colors group-hover:bg-[#008FC5] group-hover:text-white">
+                        <Icon size={24} />
+                      </div>
+
+                      <span className="rounded-full bg-orange-50 px-3 py-1 text-[10px] font-black tracking-wider text-[#F58634]">
+                        BIDANG {String(department.number).padStart(2, '0')}
+                      </span>
                     </div>
-                    <span className="rounded-full bg-orange-50 px-3 py-1 text-[10px] font-black tracking-wider text-[#F58634]">
-                      BIDANG {String(department.number).padStart(2, '0')}
-                    </span>
+
+                    <h4 className="min-h-12 font-black leading-6 text-[#0B2948]">
+                      {department.title}
+                    </h4>
+
+                    <div className="mt-4 border-t border-slate-100 pt-3">
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                        Koordinator Bidang
+                      </p>
+                      <p className="mt-1 font-bold text-[#008FC5]">
+                        {department.leader}
+                      </p>
+                    </div>
+
+                    <div className="mt-4 flex items-center gap-2 text-xs font-semibold text-slate-500">
+                      <Users size={15} className="text-[#F58634]" />
+                      {department.members.length} Personalia Seksi
+                    </div>
+
+                    <div className="absolute bottom-0 left-0 h-1 w-0 bg-[#F58634] transition-all duration-500 group-hover:w-full" />
                   </div>
-
-                  <h4 className="min-h-12 font-black leading-6 text-[#0B2948]">
-                    {department.title}
-                  </h4>
-
-                  <div className="mt-4 border-t border-slate-100 pt-3">
-                    <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                      Koordinator Bidang
-                    </p>
-                    <p className="mt-1 font-bold text-[#008FC5]">
-                      {department.leader}
-                    </p>
-                  </div>
-
-                  <div className="mt-4 flex items-center gap-2 text-xs font-semibold text-slate-500">
-                    <Users size={15} className="text-[#F58634]" />
-                    {department.members.length} Personalia Seksi
-                  </div>
-
-                  <div className="absolute bottom-0 left-0 h-1 w-0 bg-[#F58634] transition-all duration-500 group-hover:w-full" />
                 </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
-      </section>
+</section>
+
 
       {/* DETAIL PERSONALIA BIDANG */}
       <section
