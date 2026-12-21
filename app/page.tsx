@@ -74,6 +74,9 @@ export default function Home() {
             <Link href="/profil" className="hover:text-[#008FC5]">
   Profil
 </Link>
+            <Link href="/struktur-organisasi" className="hover:text-[#008FC5]">
+  Struktur Organisasi
+</Link>
             <Link href="#berita" className="hover:text-[#008FC5]">
               Berita
             </Link>
