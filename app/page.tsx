@@ -21,6 +21,7 @@ const news = [
   title: 'Indra Dwi Kusuma Terpilih sebagai Ketua SPKA DPD 9 Jember Periode 2026–2029',
   date: '7 Desember 2026',
   image: '/berita-indra-dwi-kusuma.webp',
+  href: '/berita/indra-dwi-kusuma',
 },
 
   {
