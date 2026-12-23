@@ -116,16 +116,38 @@ export default function SiteHeader() {
               ))}
             </nav>
 
-            <div className="border-t border-slate-100 p-3 sm:hidden">
-              <Link
-                href="/login"
-                onClick={() => setIsOpen(false)}
-                className="flex items-center justify-center gap-2 rounded-xl bg-[#00AFEF] px-4 py-3 text-sm font-bold text-white"
-              >
-                Login Anggota
-                <ArrowRight size={16} />
-              </Link>
+            {/* AKSES LOGIN */}
+            <div className="border-t border-slate-100 bg-slate-50/70 p-4">
+              <p className="mb-3 px-1 text-[10px] font-bold tracking-[2px] text-slate-400">
+                AKSES PORTAL
+              </p>
+
+              <div className="space-y-2">
+                {/* LOGIN ANGGOTA */}
+                <Link
+                  href="/login"
+                  onClick={() => setIsOpen(false)}
+                  className="flex items-center justify-between rounded-xl bg-gradient-to-r from-[#008FC5] to-[#00AFEF] px-4 py-3.5 text-sm font-bold text-white shadow-md shadow-sky-500/20 transition hover:-translate-y-0.5 hover:shadow-lg"
+                >
+                  <span>Login Anggota</span>
+                  <ArrowRight size={17} />
+                </Link>
+
+                {/* LOGIN ADMIN */}
+                <Link
+                  href="/login/admin"
+                  onClick={() => setIsOpen(false)}
+                  className="flex items-center justify-between rounded-xl border border-[#0B2948] bg-[#0B2948] px-4 py-3.5 text-sm font-bold text-white transition hover:bg-[#123B60]"
+                >
+                  <span className="flex items-center gap-2">
+                    <LockKeyhole size={16} />
+                    Login Admin
+                  </span>
+                  <ArrowRight size={17} />
+                </Link>
+              </div>
             </div>
+
           </div>
         </>
       )}
