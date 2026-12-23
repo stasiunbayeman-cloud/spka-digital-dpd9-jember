@@ -77,8 +77,8 @@ export default function Login() {
         return;
       }
 
-      router.replace('/dashboard');
-      router.refresh();
+    router.replace('/anggota/dashboard');
+router.refresh();
     } catch (err) {
       setError(
         err instanceof Error
