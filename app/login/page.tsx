@@ -4,7 +4,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
-import { LockKeyhole } from 'lucide-react';
+import { LockKeyhole, ShieldCheck } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
 
 export default function Login() {
@@ -90,61 +90,88 @@ export default function Login() {
     }
   }
 
-  return (
-    <div className="flex min-h-screen items-center justify-center bg-[#10243b] p-5">
-      <div className="w-full max-w-[420px] rounded-2xl bg-white p-8 shadow-2xl">
-        <div className="mb-7 flex items-center gap-3">
-         <div className="flex h-12 w-12 shrink-0 items-center justify-center">
-  <Image
-    src="/logo-spka.png"
-    alt="Logo SPKA"
-    width={48}
-    height={48}
-    className="h-12 w-12 object-contain"
-    priority
-  />
-</div>
+
+return (
+  <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#07182B] px-5 py-12">
+
+    {/* Background decoration */}
+    <div className="pointer-events-none absolute -left-32 -top-32 h-96 w-96 rounded-full bg-[#00AFEF]/20 blur-[100px]" />
+    <div className="pointer-events-none absolute -bottom-32 -right-24 h-96 w-96 rounded-full bg-[#008FC5]/20 blur-[100px]" />
+
+    <div className="relative z-10 w-full max-w-[460px]">
+
+      {/* Brand */}
+      <div className="mb-7 text-center">
+        <p className="text-xs font-bold tracking-[0.35em] text-[#00AFEF]">
+          SPKA DIGITAL
+        </p>
+        <p className="mt-2 text-sm text-slate-400">
+          Sistem Informasi Anggota
+        </p>
+      </div>
+
+      {/* Login Card */}
+      <div className="rounded-[28px] border border-white/60 bg-white p-7 shadow-[0_25px_80px_rgba(0,0,0,0.35)] sm:p-10">
+
+        {/* Logo and identity */}
+        <div className="mb-9 flex items-center gap-4">
+          <div className="flex h-[66px] w-[66px] shrink-0 items-center justify-center rounded-2xl bg-sky-50 p-2">
+            <Image
+              src="/logo-spka.png"
+              alt="Logo SPKA"
+              width={58}
+              height={58}
+              className="h-full w-full object-contain"
+              priority
+            />
+          </div>
 
           <div>
-            <div className="font-extrabold tracking-wide">
+            <h2 className="text-xl font-black tracking-wide text-[#0B2948]">
               SPKA DIGITAL
-            </div>
-            <div className="text-xs text-slate-500">
+            </h2>
+            <p className="mt-1 text-xs font-semibold tracking-[0.18em] text-[#008FC5]">
               DPD 9 JEMBER
-            </div>
+            </p>
+            <div className="mt-2 h-1 w-12 rounded-full bg-[#00AFEF]" />
           </div>
         </div>
 
-        <h1 className="text-2xl font-bold">Login Anggota</h1>
-
-        <p className="mb-7 mt-1 text-sm text-slate-500">
-          Masuk menggunakan alamat email dan kode OTP.
-        </p>
+        {/* Heading */}
+        <div className="mb-7">
+          <h1 className="text-[28px] font-extrabold tracking-tight text-[#0B2948]">
+            Login Anggota
+          </h1>
+          <p className="mt-2 text-sm leading-relaxed text-slate-500">
+            Selamat datang kembali. Masuk menggunakan alamat email
+            dan kode OTP Anda.
+          </p>
+        </div>
 
         {!otpSent ? (
-          <form onSubmit={sendOtp} className="space-y-4">
-            <label className="block text-sm font-semibold">
+          <form onSubmit={sendOtp} className="space-y-5">
+            <label className="block text-sm font-bold text-[#0B2948]">
               Alamat Email
 
               <input
-                className="field mt-2"
+                className="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-[#00AFEF] focus:bg-white focus:ring-4 focus:ring-sky-100"
                 type="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="Masukkan email Anda"
+                placeholder="nama@email.com"
                 disabled={busy}
               />
             </label>
 
             {error && (
-              <p className="rounded-lg bg-red-50 p-3 text-sm text-red-600">
+              <p className="rounded-xl border border-red-100 bg-red-50 p-3 text-sm text-red-600">
                 {error}
               </p>
             )}
 
             {message && (
-              <p className="rounded-lg bg-green-50 p-3 text-sm text-green-700">
+              <p className="rounded-xl border border-green-100 bg-green-50 p-3 text-sm text-green-700">
                 {message}
               </p>
             )}
@@ -152,22 +179,23 @@ export default function Login() {
             <button
               type="submit"
               disabled={busy}
-              className="btn w-full disabled:cursor-not-allowed disabled:opacity-60"
+              className="w-full rounded-xl bg-gradient-to-r from-[#008FC5] to-[#00AFEF] px-5 py-4 text-sm font-bold text-white shadow-lg shadow-sky-500/20 transition duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-sky-500/30 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {busy ? 'Mengirim kode...' : 'Kirim Kode OTP'}
             </button>
           </form>
         ) : (
-          <form onSubmit={verifyOtp} className="space-y-4">
-            <div className="rounded-lg bg-sky-50 p-3 text-sm text-sky-700">
-              Kode OTP dikirim ke <strong>{email}</strong>
+          <form onSubmit={verifyOtp} className="space-y-5">
+            <div className="rounded-xl border border-sky-100 bg-sky-50 p-4 text-sm leading-relaxed text-sky-800">
+              Kode OTP telah dikirim ke:
+              <strong className="mt-1 block break-all">{email}</strong>
             </div>
 
-            <label className="block text-sm font-semibold">
+            <label className="block text-sm font-bold text-[#0B2948]">
               Kode OTP
 
               <input
-                className="field mt-2 text-center tracking-[0.4em]"
+                className="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-4 text-center text-xl font-bold tracking-[0.5em] text-[#0B2948] outline-none transition placeholder:text-slate-300 focus:border-[#00AFEF] focus:bg-white focus:ring-4 focus:ring-sky-100"
                 type="text"
                 inputMode="numeric"
                 autoComplete="one-time-code"
@@ -183,7 +211,7 @@ export default function Login() {
             </label>
 
             {error && (
-              <p className="rounded-lg bg-red-50 p-3 text-sm text-red-600">
+              <p className="rounded-xl border border-red-100 bg-red-50 p-3 text-sm text-red-600">
                 {error}
               </p>
             )}
@@ -191,7 +219,7 @@ export default function Login() {
             <button
               type="submit"
               disabled={busy || token.length !== 6}
-              className="btn w-full disabled:cursor-not-allowed disabled:opacity-60"
+              className="w-full rounded-xl bg-gradient-to-r from-[#008FC5] to-[#00AFEF] px-5 py-4 text-sm font-bold text-white shadow-lg shadow-sky-500/20 transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {busy ? 'Memverifikasi...' : 'Verifikasi dan Masuk'}
             </button>
@@ -221,11 +249,30 @@ export default function Login() {
           </form>
         )}
 
-        <div className="mt-6 flex items-center gap-2 text-xs text-slate-400">
-          <LockKeyhole size={14} />
-          Akses SPKA DIGITAL DPD 9 JEMBER
+        {/* Security notice */}
+        <div className="mt-8 flex items-center gap-3 border-t border-slate-100 pt-5">
+          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-green-50 text-green-600">
+            <ShieldCheck size={19} />
+          </div>
+          <div>
+            <p className="text-xs font-bold text-[#0B2948]">
+              Akses Aman dan Terverifikasi
+            </p>
+            <p className="mt-1 text-[11px] text-slate-400">
+              SPKA DIGITAL DPD 9 JEMBER
+            </p>
+          </div>
+          <div className="ml-auto text-slate-300">
+            <LockKeyhole size={17} />
+          </div>
         </div>
       </div>
+
+      {/* Footer */}
+      <p className="mt-7 text-center text-xs text-slate-500">
+        © 2026 SPKA DPD 9 Jember. Solidaritas dan Kesejahteraan.
+      </p>
     </div>
-  );
+  </main>
+);
 }
