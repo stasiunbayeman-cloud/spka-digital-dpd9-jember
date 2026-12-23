@@ -4,7 +4,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
-import { LockKeyhole, ShieldCheck } from 'lucide-react';
+import { LockKeyhole, ShieldCheck, LoaderCircle } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
 
 export default function Login() {
@@ -176,13 +176,31 @@ return (
               </p>
             )}
 
-            <button
-              type="submit"
-              disabled={busy}
-              className="w-full rounded-xl bg-gradient-to-r from-[#008FC5] to-[#00AFEF] px-5 py-4 text-sm font-bold text-white shadow-lg shadow-sky-500/20 transition duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-sky-500/30 disabled:cursor-not-allowed disabled:opacity-60"
-            >
-              {busy ? 'Mengirim kode...' : 'Kirim Kode OTP'}
-            </button>
+          
+<button
+  type="submit"
+  disabled={busy}
+  className={`group relative w-full overflow-hidden rounded-xl px-5 py-4 text-sm font-bold text-white transition-all duration-300 ${
+    busy
+      ? 'bg-[#006F9D] shadow-[0_0_30px_rgba(0,175,239,0.7)] ring-2 ring-sky-300/60'
+      : 'bg-gradient-to-r from-[#008FC5] to-[#00AFEF] shadow-lg shadow-sky-500/20 hover:-translate-y-0.5 hover:shadow-[0_0_25px_rgba(0,175,239,0.5)]'
+  }`}
+>
+  {busy && (
+    <span className="absolute inset-0 animate-pulse bg-gradient-to-r from-transparent via-white/30 to-transparent" />
+  )}
+  <span className="relative z-10 flex items-center justify-center gap-2">
+    {busy ? (
+      <>
+        <LoaderCircle size={20} className="animate-spin" />
+        Mengirim kode OTP...
+      </>
+    ) : (
+      'Kirim Kode OTP'
+    )}
+  </span>
+</button>
+
           </form>
         ) : (
           <form onSubmit={verifyOtp} className="space-y-5">
@@ -216,13 +234,32 @@ return (
               </p>
             )}
 
-            <button
-              type="submit"
-              disabled={busy || token.length !== 6}
-              className="w-full rounded-xl bg-gradient-to-r from-[#008FC5] to-[#00AFEF] px-5 py-4 text-sm font-bold text-white shadow-lg shadow-sky-500/20 transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60"
-            >
-              {busy ? 'Memverifikasi...' : 'Verifikasi dan Masuk'}
-            </button>
+         
+<button
+  type="submit"
+  disabled={busy || token.length !== 6}
+  className={`group relative w-full overflow-hidden rounded-xl px-5 py-4 text-sm font-bold text-white transition-all duration-300 ${
+    busy
+      ? 'bg-[#006F9D] shadow-[0_0_35px_rgba(0,175,239,0.75)] ring-2 ring-sky-300/60'
+      : token.length === 6
+        ? 'bg-gradient-to-r from-[#008FC5] to-[#00AFEF] shadow-lg shadow-sky-500/20 hover:-translate-y-0.5 hover:shadow-[0_0_25px_rgba(0,175,239,0.5)]'
+        : 'bg-slate-400'
+  }`}
+>
+  {busy && (
+    <span className="absolute inset-0 animate-pulse bg-gradient-to-r from-transparent via-white/35 to-transparent" />
+  )}
+  <span className="relative z-10 flex items-center justify-center gap-2">
+    {busy ? (
+      <>
+        <LoaderCircle size={20} className="animate-spin" />
+        Memverifikasi akses...
+      </>
+    ) : (
+      'Verifikasi dan Masuk'
+    )}
+  </span>
+</button>
 
             <button
               type="button"
