@@ -2,30 +2,49 @@
 import { createServerClient } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
 
+const ADMIN_USER_ID = '5b025cce-63ea-4da8-b60b-62bbee7f7766';
+
 export async function middleware(request: NextRequest) {
   let response = NextResponse.next({ request });
-
   const path = request.nextUrl.pathname;
 
-  const protectedRoutes = [
+  // Dashboard yang dapat diakses anggota biasa.
+  const isMemberDashboard =
+    path === '/anggota/dashboard' ||
+    path.startsWith('/anggota/dashboard/');
+
+  // Halaman yang hanya boleh diakses Admin.
+  const adminRoutes = [
     '/dashboard',
-    '/data-anggota',
-    '/input-anggota',
-    '/mutasi-wilayah',
     '/administrasi',
-    '/kartu-anggota',
+    '/anggota',
+    '/kartu',
     '/laporan',
-    '/pengaturan-admin',
+    '/mutasi',
+    '/pengaturan',
   ];
 
-  const isProtected = protectedRoutes.some(
-    (route) => path === route || path.startsWith(`${route}/`)
-  );
+  const isAdminPage = adminRoutes.some((route) => {
+    if (route === '/anggota') {
+      return (
+        (path === '/anggota' || path.startsWith('/anggota/')) &&
+        !isMemberDashboard
+      );
+    }
 
-  // Halaman publik dapat dibuka tanpa login.
-  // Supabase hanya perlu diperiksa untuk halaman yang dilindungi
-  // atau halaman login.
-  if (!isProtected && path !== '/login') {
+    return path === route || path.startsWith(`${route}/`);
+  });
+
+  const isMemberLogin = path === '/login';
+  const isAdminLogin = path === '/login/admin';
+
+  // Periksa sesi hanya pada halaman yang membutuhkan autentikasi.
+  if (
+    !isAdminPage &&
+    !isMemberDashboard &&
+    !isMemberLogin &&
+    !isAdminLogin
+  ) {
     return response;
   }
 
@@ -37,13 +56,7 @@ export async function middleware(request: NextRequest) {
         getAll() {
           return request.cookies.getAll();
         },
-        setAll(
-          cookiesToSet: {
-            name: string;
-            value: string;
-            options: any;
-          }[]
-        ) {
+        setAll(cookiesToSet) {
           cookiesToSet.forEach(({ name, value }) => {
             request.cookies.set(name, value);
           });
@@ -62,16 +75,49 @@ export async function middleware(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser();
 
-  if (!user && isProtected) {
-    const url = request.nextUrl.clone();
-    url.pathname = '/login';
-    return NextResponse.redirect(url);
+  const isAdmin = user?.id === ADMIN_USER_ID;
+
+  // Dashboard Anggota.
+  if (isMemberDashboard) {
+    if (!user) {
+      return NextResponse.redirect(
+        new URL('/login', request.url)
+      );
+    }
+
+    if (isAdmin) {
+      return NextResponse.redirect(
+        new URL('/dashboard', request.url)
+      );
+    }
+
+    return response;
   }
 
-  if (user && path === '/login') {
-    const url = request.nextUrl.clone();
-    url.pathname = '/dashboard';
-    return NextResponse.redirect(url);
+  // Halaman khusus Admin.
+  if (isAdminPage) {
+    if (!isAdmin) {
+      return NextResponse.redirect(
+        new URL('/login/admin', request.url)
+      );
+    }
+
+    return response;
+  }
+
+  // Jika pengguna sudah login lalu membuka halaman login.
+  if (isMemberLogin || isAdminLogin) {
+    if (isAdmin) {
+      return NextResponse.redirect(
+        new URL('/dashboard', request.url)
+      );
+    }
+
+    if (user) {
+      return NextResponse.redirect(
+        new URL('/anggota/dashboard', request.url)
+      );
+    }
   }
 
   return response;
