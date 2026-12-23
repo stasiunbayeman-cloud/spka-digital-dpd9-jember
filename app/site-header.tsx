@@ -3,7 +3,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { Menu, X, ChevronRight, ArrowRight } from 'lucide-react';
+import { Menu, X, ChevronRight, ArrowRight, LockKeyhole } from 'lucide-react';
 
 const menuItems = [
   { label: 'Beranda', href: '/' },
