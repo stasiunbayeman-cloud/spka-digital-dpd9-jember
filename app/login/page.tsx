@@ -3,7 +3,8 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { TrainFront, Mail, LockKeyhole } from 'lucide-react';
+import Image from 'next/image';
+import { LockKeyhole } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
 
 export default function Login() {
@@ -93,9 +94,16 @@ export default function Login() {
     <div className="flex min-h-screen items-center justify-center bg-[#10243b] p-5">
       <div className="w-full max-w-[420px] rounded-2xl bg-white p-8 shadow-2xl">
         <div className="mb-7 flex items-center gap-3">
-          <div className="grid h-12 w-12 place-items-center rounded-xl bg-[#00AFEF] text-white">
-            <TrainFront size={27} />
-          </div>
+         <div className="flex h-12 w-12 shrink-0 items-center justify-center">
+  <Image
+    src="/logo-spka.png"
+    alt="Logo SPKA"
+    width={48}
+    height={48}
+    className="h-12 w-12 object-contain"
+    priority
+  />
+</div>
 
           <div>
             <div className="font-extrabold tracking-wide">
