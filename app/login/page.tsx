@@ -266,36 +266,35 @@ return (
 <button
   type="submit"
   disabled={busy || token.length !== 6}
-  style={{
-    background: busy
-      ? 'linear-gradient(90deg, #006F9D, #00AFEF, #006F9D)'
-      : token.length === 6
-        ? 'linear-gradient(90deg, #008FC5, #00AFEF)'
-        : '#94A3B8',
-    backgroundSize: busy ? '200% 100%' : '100% 100%',
-    color: '#FFFFFF',
-  }}
-  className={`relative w-full overflow-hidden rounded-xl px-5 py-4 text-sm font-bold !text-white shadow-lg transition-all duration-300 disabled:cursor-not-allowed ${
-    busy
-      ? 'animate-pulse shadow-[0_0_12px_rgba(0,175,239,0.65),0_0_28px_rgba(0,175,239,0.35)]'
-      : 'hover:-translate-y-0.5 hover:shadow-xl'
+  className={`group relative w-full overflow-hidden rounded-xl px-5 py-4 text-sm font-extrabold tracking-wide text-white shadow-lg transition-all duration-300 disabled:cursor-not-allowed ${
+    token.length === 6
+      ? 'animate-[premiumGlow_2.5s_ease-in-out_infinite] bg-gradient-to-r from-[#006F9D] via-[#00AFEF] to-[#008FC5] hover:-translate-y-1 hover:shadow-[0_0_25px_rgba(0,175,239,0.65)] active:scale-[0.98]'
+      : 'bg-slate-400'
   }`}
 >
-  {busy && (
-    <>
-      <span className="absolute inset-0 animate-[shimmer_1.5s_linear_infinite] bg-gradient-to-r from-transparent via-white/30 to-transparent" />
-      <span className="absolute inset-0 animate-pulse bg-sky-300/10" />
-    </>
+  {/* Kilauan bergerak */}
+  {token.length === 6 && !busy && (
+    <span className="pointer-events-none absolute inset-0 -translate-x-full animate-[premiumShimmer_2.5s_ease-in-out_infinite] bg-gradient-to-r from-transparent via-white/40 to-transparent" />
   )}
 
-  <span className="relative z-10 flex items-center justify-center gap-2 !text-white">
+  {/* Cahaya saat loading */}
+  {busy && (
+    <span className="absolute inset-0 animate-pulse bg-white/20" />
+  )}
+
+  {/* Isi tombol */}
+  <span className="relative z-10 flex items-center justify-center gap-2">
     {busy ? (
       <>
         <LoaderCircle size={20} className="animate-spin" />
         Memverifikasi akses...
       </>
     ) : (
-      'Verifikasi dan Masuk'
+      <>
+        <ShieldCheck size={20} className="transition-transform duration-300 group-hover:rotate-12" />
+        Verifikasi dan Masuk
+        <ArrowLeft size={17} className="rotate-180 transition-transform duration-300 group-hover:translate-x-1" />
+      </>
     )}
   </span>
 </button>
