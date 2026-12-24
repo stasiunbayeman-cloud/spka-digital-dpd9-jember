@@ -127,22 +127,31 @@ textarea {
    PREMIUM LOGIN BUTTON ANIMATION
 ========================================= */
 
-/* Animasi kilauan bergerak */
+/* CAHAYA BERJALAN */
 @keyframes premiumShimmer {
   0% {
-    transform: translateX(-100%);
+    transform: translateX(-150%) skewX(-20deg);
   }
 
-  60%,
   100% {
-    transform: translateX(200%);
+    transform: translateX(350%) skewX(-20deg);
   }
 }
 
-/* Animasi cahaya premium */
+.animate-premium-shimmer {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 45%;
+  animation: premiumShimmer 2s ease-in-out infinite;
+  will-change: transform;
+  pointer-events: none;
+}
+
+/* CAHAYA GLOW */
 @keyframes premiumGlow {
-  0%,
-  100% {
+  0%, 100% {
     box-shadow:
       0 0 8px rgba(0, 175, 239, 0.25),
       0 0 15px rgba(0, 175, 239, 0.15);
@@ -155,12 +164,6 @@ textarea {
   }
 }
 
-/* Class animasi shimmer */
-.animate-premium-shimmer {
-  animation: premiumShimmer 2.5s ease-in-out infinite;
-}
-
-/* Class animasi glow */
 .animate-premium-glow {
   animation: premiumGlow 2.5s ease-in-out infinite;
 }
