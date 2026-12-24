@@ -104,10 +104,9 @@ router.refresh();
 
 return (
   <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#07182B] px-5 py-12">
-
-    {/* Background decoration */}
-    <div className="pointer-events-none absolute -left-32 -top-32 h-96 w-96 rounded-full bg-[#00AFEF]/20 blur-[100px]" />
-    <div className="pointer-events-none absolute -bottom-32 -right-24 h-96 w-96 rounded-full bg-[#008FC5]/20 blur-[100px]" />
+{/* Background decoration */}
+<div className="pointer-events-none absolute -left-32 -top-32 h-72 w-72 rounded-full bg-[#00AFEF]/15 blur-[60px]" />
+<div className="pointer-events-none absolute -bottom-32 -right-24 h-72 w-72 rounded-full bg-[#008FC5]/15 blur-[60px]" />
 
     <div className="relative z-10 w-full max-w-[460px]">
 
