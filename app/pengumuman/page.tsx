@@ -39,8 +39,13 @@ export default function PengumumanPage() {
       <div className="mx-auto max-w-6xl space-y-6">
 
         {/* HEADER */}
-        <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0B2948] via-[#10466D] to-[#008FC5] p-6 text-white shadow-xl sm:p-8">
-          <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-white/10 blur-3xl" />
+      <section
+  className="relative isolate overflow-hidden rounded-3xl p-6 text-white shadow-xl sm:p-8"
+  style={{
+    background: "linear-gradient(135deg, #0B2948 0%, #10466D 52%, #008FC5 100%)",
+  }}
+>
+        <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-white/10 blur-3xl" />
           <div className="absolute -bottom-20 left-1/3 h-52 w-52 rounded-full bg-sky-300/10 blur-3xl" />
 
           <div className="relative flex items-center gap-4">
