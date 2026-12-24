@@ -154,9 +154,19 @@ const roleInitial = accountName.charAt(0).toUpperCase();
   return (
     <div className="min-h-screen md:flex">
 
+         {/* OVERLAY MENU MOBILE */}
+      {open && (
+        <button
+          type="button"
+          aria-label="Tutup menu"
+          onClick={() => setOpen(false)}
+          className="fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-[2px] md:hidden"
+        />
+      )}
+
       {/* SIDEBAR */}
       <aside
-        className={`sidebar fixed inset-y-0 left-0 z-40 w-[258px] p-5 transition-transform duration-300 md:translate-x-0 ${
+      className={`sidebar fixed inset-y-0 left-0 z-[60] w-[258px] p-5 transition-transform duration-300 md:translate-x-0 ${
           open ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
@@ -269,7 +279,7 @@ const roleInitial = accountName.charAt(0).toUpperCase();
       <main className="min-h-screen flex-1 md:ml-[258px]">
 
         {/* HEADER */}
-        <header className="sticky top-0 z-30 flex h-[70px] items-center justify-between border-b border-slate-200 bg-white/90 px-5 backdrop-blur md:px-8">
+     <header className="sticky top-0 z-20 flex h-[70px] items-center justify-between border-b border-slate-200 bg-white/90 px-5 backdrop-blur md:px-8">
 
           <div className="flex items-center gap-3">
 
