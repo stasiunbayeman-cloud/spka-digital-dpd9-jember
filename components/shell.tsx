@@ -124,13 +124,24 @@ if (!user) {
     };
   }, []);
 
-  // LOGOUT
+// LOGOUT SESUAI JENIS AKUN
 async function logout() {
-  await createClient().auth.signOut();
+  const loginDestination =
+    role === 'admin' ? '/login/admin' : '/login';
+
+  setOpen(false);
+
+  const { error } = await createClient().auth.signOut();
+
+  if (error) {
+    console.error('Gagal logout:', error.message);
+    return;
+  }
+
   setRole(null);
   setAccountName('Anggota SPKA');
-  router.push('/login');
-  router.refresh();
+
+  window.location.replace(loginDestination);
 }
  // PEMISAHAN MENU BERDASARKAN HALAMAN
 const isMemberArea =
