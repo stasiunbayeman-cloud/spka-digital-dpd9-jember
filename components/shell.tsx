@@ -1,8 +1,285 @@
+
 'use client';
+
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { LayoutDashboard, Users, UserPlus, ArrowLeftRight, FolderCheck, IdCard, ChartNoAxesCombined, Settings, LogOut, TrainFront, Menu, X } from 'lucide-react';
-import { useState } from 'react';
+import {
+  LayoutDashboard,
+  Users,
+  UserPlus,
+  ArrowLeftRight,
+  FolderCheck,
+  IdCard,
+  ChartNoAxesCombined,
+  Settings,
+  LogOut,
+  Menu,
+  X,
+} from 'lucide-react';
+import { useEffect, useState } from 'react';
+import type { ReactNode } from 'react';
 import { createClient } from '@/lib/supabase/client';
-const nav=[['/dashboard','Dashboard',LayoutDashboard],['/anggota','Data Anggota',Users],['/anggota/baru','Input Anggota',UserPlus],['/mutasi','Mutasi Wilayah',ArrowLeftRight],['/administrasi','Administrasi',FolderCheck],['/kartu','Kartu Anggota',IdCard],['/laporan','Laporan',ChartNoAxesCombined],['/pengaturan','Pengaturan Admin',Settings]] as const;
-export function Shell({children}:{children:React.ReactNode}) { const path=usePathname(); const router=useRouter(); const [open,setOpen]=useState(false); async function logout(){await createClient().auth.signOut();router.push('/login');router.refresh()} return <div className="min-h-screen md:flex"><aside className={`sidebar fixed inset-y-0 left-0 z-40 w-[258px] p-5 transition-transform md:translate-x-0 ${open?'translate-x-0':'-translate-x-full'}`}><div className="flex items-center gap-3 border-b border-white/10 pb-5"><div className="grid h-11 w-11 place-items-center rounded-xl bg-[#d7a94b] text-[#10243b]"><TrainFront size={24}/></div><div><div className="font-bold tracking-wide">SPKA DIGITAL</div><div className="text-xs text-slate-300">DPD 9 JEMBER</div></div></div><div className="mb-3 mt-7 text-[10px] font-bold uppercase tracking-[.18em] text-slate-400">Menu utama</div><nav className="space-y-1">{nav.map(([href,label,Icon])=><Link onClick={()=>setOpen(false)} key={href} href={href} className={`navlink ${path===href?'active':''}`}><Icon size={17}/>{label}</Link>)}</nav><div className="absolute bottom-5 left-5 right-5 border-t border-white/10 pt-4"><div className="mb-3 rounded-xl bg-white/5 p-3"><div className="text-sm font-semibold">Panel Pengurus</div><div className="text-xs text-slate-400">Akses internal organisasi</div></div><button onClick={logout} className="navlink w-full"><LogOut size={17}/>Keluar</button></div></aside><main className="min-h-screen flex-1 md:ml-[258px]"><header className="sticky top-0 z-30 flex h-[70px] items-center justify-between border-b border-slate-200 bg-white/90 px-5 backdrop-blur md:px-8"><div className="flex items-center gap-3"><button className="md:hidden" onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button><div><div className="text-sm font-bold">Sistem Informasi Keanggotaan</div><div className="text-xs text-slate-500">SPKA · Daerah Operasi 9 Jember</div></div></div><div className="flex items-center gap-3"><span className="hidden text-xs text-slate-500 sm:inline">Administrator</span><div className="grid h-9 w-9 place-items-center rounded-full bg-[#e9eef4] text-sm font-bold text-[#10243b]">A</div></div></header><div className="p-5 md:p-8">{children}</div></main></div> }
+
+const ADMIN_UID = '5b025cce-63ea-4da8-b60b-62bbee7f7766';
+
+// MENU KHUSUS ADMIN
+const adminNav = [
+  ['/dashboard', 'Dashboard', LayoutDashboard],
+  ['/anggota', 'Data Anggota', Users],
+  ['/anggota/baru', 'Input Anggota', UserPlus],
+  ['/mutasi', 'Mutasi Wilayah', ArrowLeftRight],
+  ['/administrasi', 'Administrasi', FolderCheck],
+  ['/kartu', 'Kartu Anggota', IdCard],
+  ['/laporan', 'Laporan', ChartNoAxesCombined],
+  ['/pengaturan', 'Pengaturan Admin', Settings],
+] as const;
+
+// MENU KHUSUS ANGGOTA
+const memberNav = [
+  ['/anggota/dashboard', 'Dashboard Anggota', LayoutDashboard],
+  ['/kartu', 'Kartu Anggota', IdCard],
+] as const;
+
+export function Shell({ children }: { children: ReactNode }) {
+  const path = usePathname();
+  const router = useRouter();
+
+  const [open, setOpen] = useState(false);
+  const [role, setRole] = useState<'admin' | 'member' | null>(null);
+
+  // PEMERIKSAAN ROLE PENGGUNA
+  useEffect(() => {
+    const supabase = createClient();
+    let mounted = true;
+
+    async function checkRole() {
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+
+      if (!mounted) return;
+
+      if (!user) {
+        setRole(null);
+        return;
+      }
+
+      setRole(user.id === ADMIN_UID ? 'admin' : 'member');
+    }
+
+    checkRole();
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (!mounted) return;
+
+      const user = session?.user;
+
+      if (!user) {
+        setRole(null);
+      } else {
+        setRole(user.id === ADMIN_UID ? 'admin' : 'member');
+      }
+    });
+
+    return () => {
+      mounted = false;
+      subscription.unsubscribe();
+    };
+  }, []);
+
+  // LOGOUT
+  async function logout() {
+    await createClient().auth.signOut();
+    setRole(null);
+    router.push('/login');
+    router.refresh();
+  }
+
+  // PEMISAHAN MENU
+  const navigation =
+    role === 'admin' ? adminNav : memberNav;
+
+  const roleLabel =
+    role === 'admin'
+      ? 'Administrator'
+      : 'Anggota SPKA';
+
+  const roleDescription =
+    role === 'admin'
+      ? 'Akses penuh pengelolaan organisasi'
+      : 'Akses informasi keanggotaan pribadi';
+
+  const roleInitial =
+    role === 'admin' ? 'A' : 'M';
+
+  return (
+    <div className="min-h-screen md:flex">
+
+      {/* SIDEBAR */}
+      <aside
+        className={`sidebar fixed inset-y-0 left-0 z-40 w-[258px] p-5 transition-transform duration-300 md:translate-x-0 ${
+          open ? 'translate-x-0' : '-translate-x-full'
+        }`}
+      >
+
+        {/* LOGO DAN IDENTITAS SPKA */}
+        <div className="flex items-center gap-3 border-b border-white/10 pb-5">
+
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white p-1.5 shadow-md">
+            <img
+              src="/logo-spka.png"
+              alt="Logo Resmi SPKA"
+              className="h-full w-full object-contain"
+            />
+          </div>
+
+          <div>
+            <div className="font-bold tracking-wide text-white">
+              SPKA DIGITAL
+            </div>
+            <div className="text-xs text-slate-300">
+              DPD 9 JEMBER
+            </div>
+          </div>
+
+        </div>
+
+        {/* NAVIGASI */}
+        <div className="mb-3 mt-7 text-[10px] font-bold uppercase tracking-[.18em] text-slate-400">
+          {role === null
+            ? 'Memuat menu'
+            : role === 'admin'
+              ? 'Menu Administrator'
+              : 'Menu Anggota'}
+        </div>
+
+        <nav className="space-y-1">
+
+          {role === null ? (
+            <div className="px-3 py-4 text-xs text-slate-400">
+              Memuat informasi akun...
+            </div>
+          ) : (
+            navigation.map(([href, label, Icon]) => {
+              const isActive =
+                path === href ||
+                (href !== '/anggota' && path.startsWith(`${href}/`));
+
+              return (
+                <Link
+                  key={href}
+                  href={href}
+                  onClick={() => setOpen(false)}
+                  className={`navlink ${
+                    isActive ? 'active' : ''
+                  }`}
+                >
+                  <Icon size={17} />
+                  <span>{label}</span>
+                </Link>
+              );
+            })
+          )}
+
+        </nav>
+
+        {/* INFORMASI AKUN DAN LOGOUT */}
+        <div className="absolute bottom-5 left-5 right-5 border-t border-white/10 pt-4">
+
+          <div className="mb-3 rounded-xl bg-white/5 p-3">
+
+            <div className="flex items-center gap-2">
+              <div className="grid h-8 w-8 place-items-center rounded-lg bg-white/10 text-xs font-bold text-white">
+                {roleInitial}
+              </div>
+
+              <div>
+                <div className="text-sm font-semibold text-white">
+                  {role === null ? 'Memuat akun...' : roleLabel}
+                </div>
+
+                <div className="text-xs text-slate-400">
+                  {role === null ? 'Memeriksa akses' : 'SPKA DPD 9 Jember'}
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-3 text-[11px] leading-5 text-slate-400">
+              {roleDescription}
+            </div>
+
+          </div>
+
+          <button
+            onClick={logout}
+            className="navlink w-full"
+          >
+            <LogOut size={17} />
+            Keluar
+          </button>
+
+        </div>
+
+      </aside>
+
+      {/* AREA KONTEN */}
+      <main className="min-h-screen flex-1 md:ml-[258px]">
+
+        {/* HEADER */}
+        <header className="sticky top-0 z-30 flex h-[70px] items-center justify-between border-b border-slate-200 bg-white/90 px-5 backdrop-blur md:px-8">
+
+          <div className="flex items-center gap-3">
+
+            <button
+              className="rounded-lg p-1 text-[#0B2948] hover:bg-slate-100 md:hidden"
+              onClick={() => setOpen(!open)}
+              aria-label={open ? 'Tutup menu' : 'Buka menu'}
+            >
+              {open ? <X size={22} /> : <Menu size={22} />}
+            </button>
+
+            <div>
+              <div className="text-sm font-bold text-[#0B2948]">
+                Sistem Informasi Keanggotaan
+              </div>
+
+              <div className="text-xs text-slate-500">
+                SPKA · Daerah Operasi 9 Jember
+              </div>
+            </div>
+
+          </div>
+
+          {/* IDENTITAS PENGGUNA */}
+          <div className="flex items-center gap-3">
+
+            <div className="hidden text-right sm:block">
+              <div className="text-xs font-bold text-[#0B2948]">
+                {role === null ? 'Memuat akun...' : roleLabel}
+              </div>
+
+              <div className="text-[10px] text-slate-400">
+                SPKA DIGITAL
+              </div>
+            </div>
+
+            <div className="grid h-10 w-10 place-items-center rounded-full border border-sky-100 bg-sky-50 text-sm font-extrabold text-[#008FC5]">
+              {roleInitial}
+            </div>
+
+          </div>
+
+        </header>
+
+        {/* KONTEN HALAMAN */}
+        <div className="p-5 md:p-8">
+          {children}
+        </div>
+
+      </main>
+
+    </div>
+  );
+}
