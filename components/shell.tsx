@@ -49,6 +49,7 @@ const adminNav = [
   ['/aspirasi-admin', 'Aspirasi Anggota', MessageSquareText],
   ['/laporan', 'Laporan', ChartNoAxesCombined],
   ['/pengaturan', 'Pengaturan Admin', Settings],
+  ['/agenda-admin', 'Kelola Agenda', CalendarDays],
 ] as const;
 
 
