@@ -1,15 +1,16 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { LockKeyhole, ShieldCheck, LoaderCircle } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
 
 export default function Login() {
-  const [email, setEmail] = useState('');
-  const [token, setToken] = useState('');
+ const [email, setEmail] = useState('');
+const emailRef = useRef<HTMLInputElement>(null);
+const [token, setToken] = useState('');
   const [otpSent, setOtpSent] = useState(false);
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
@@ -17,42 +18,52 @@ export default function Login() {
 
   const router = useRouter();
 
-  async function sendOtp(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
+async function sendOtp(
+  e: React.FormEvent<HTMLFormElement> | React.MouseEvent<HTMLButtonElement>
+) {
+  e.preventDefault();
 
-    if (busy) return;
+  if (busy) return;
 
-    setBusy(true);
-    setError('');
-    setMessage('');
+  const emailValue = emailRef.current?.value.trim() || email.trim();
 
-    try {
-      const supabase = createClient();
-
-      const { error } = await supabase.auth.signInWithOtp({
-        email: email.trim(),
-        options: {
-          shouldCreateUser: true,
-        },
-      });
-
-      if (error) {
-        setError(error.message);
-        return;
-      }
-
-      setOtpSent(true);
-      setMessage('Kode OTP telah dikirim. Silakan periksa inbox email Anda.');
-    } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : 'Terjadi kesalahan saat mengirim kode OTP.'
-      );
-    } finally {
-      setBusy(false);
-    }
+  if (!emailValue) {
+    setError('Silakan masukkan alamat email terlebih dahulu.');
+    return;
   }
+
+  setEmail(emailValue);
+  setBusy(true);
+  setError('');
+  setMessage('');
+
+  try {
+    const supabase = createClient();
+
+    const { error } = await supabase.auth.signInWithOtp({
+      email: emailValue,
+      options: {
+        shouldCreateUser: true,
+      },
+    });
+
+    if (error) {
+      setError(error.message);
+      return;
+    }
+
+    setOtpSent(true);
+    setMessage('Kode OTP telah dikirim. Silakan periksa inbox email Anda.');
+  } catch (err) {
+    setError(
+      err instanceof Error
+        ? err.message
+        : 'Terjadi kesalahan saat mengirim kode OTP.'
+    );
+  } finally {
+    setBusy(false);
+  }
+}
 
   async function verifyOtp(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -152,16 +163,19 @@ return (
           <form onSubmit={sendOtp} className="space-y-5">
             <label className="block text-sm font-bold text-[#0B2948]">
               Alamat Email
-
-              <input
-                className="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-[#00AFEF] focus:bg-white focus:ring-4 focus:ring-sky-100"
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="nama@email.com"
-                disabled={busy}
-              />
+<input
+  ref={emailRef}
+  className="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-sm text-slate-800 outline-none placeholder:text-slate-400 focus:border-[#00AFEF] focus:bg-white focus:ring-4 focus:ring-sky-100"
+  type="email"
+  name="email"
+  autoComplete="email"
+  inputMode="email"
+  autoCapitalize="none"
+  spellCheck={false}
+  required
+  placeholder="nama@email.com"
+  disabled={busy}
+/>
             </label>
 
             {error && (
@@ -176,20 +190,22 @@ return (
               </p>
             )}
 
-          
 <button
   type="submit"
   disabled={busy}
-  className={`group relative w-full overflow-hidden rounded-xl px-5 py-4 text-sm font-bold text-white transition-all duration-300 ${
-    busy
-      ? 'bg-[#006F9D] shadow-[0_0_30px_rgba(0,175,239,0.7)] ring-2 ring-sky-300/60'
-      : 'bg-gradient-to-r from-[#008FC5] to-[#00AFEF] shadow-lg shadow-sky-500/20 hover:-translate-y-0.5 hover:shadow-[0_0_25px_rgba(0,175,239,0.5)]'
-  }`}
+  style={{
+    background: busy
+      ? '#006F9D'
+      : 'linear-gradient(90deg, #008FC5, #00AFEF)',
+    color: '#FFFFFF',
+  }}
+  className="relative w-full overflow-hidden rounded-xl px-5 py-4 text-sm font-bold !text-white shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl disabled:cursor-not-allowed"
 >
   {busy && (
-    <span className="absolute inset-0 animate-pulse bg-gradient-to-r from-transparent via-white/30 to-transparent" />
+    <span className="absolute inset-0 animate-pulse bg-white/20" />
   )}
-  <span className="relative z-10 flex items-center justify-center gap-2">
+
+  <span className="relative z-10 flex items-center justify-center gap-2 !text-white">
     {busy ? (
       <>
         <LoaderCircle size={20} className="animate-spin" />
@@ -238,18 +254,20 @@ return (
 <button
   type="submit"
   disabled={busy || token.length !== 6}
-  className={`group relative w-full overflow-hidden rounded-xl px-5 py-4 text-sm font-bold text-white transition-all duration-300 ${
-    busy
-      ? 'bg-[#006F9D] shadow-[0_0_35px_rgba(0,175,239,0.75)] ring-2 ring-sky-300/60'
-      : token.length === 6
-        ? 'bg-gradient-to-r from-[#008FC5] to-[#00AFEF] shadow-lg shadow-sky-500/20 hover:-translate-y-0.5 hover:shadow-[0_0_25px_rgba(0,175,239,0.5)]'
-        : 'bg-slate-400'
-  }`}
+  style={{
+    background:
+      busy || token.length === 6
+        ? 'linear-gradient(90deg, #008FC5, #00AFEF)'
+        : '#94A3B8',
+    color: '#FFFFFF',
+  }}
+  className="relative w-full overflow-hidden rounded-xl px-5 py-4 text-sm font-bold !text-white shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl disabled:cursor-not-allowed"
 >
   {busy && (
-    <span className="absolute inset-0 animate-pulse bg-gradient-to-r from-transparent via-white/35 to-transparent" />
+    <span className="absolute inset-0 animate-pulse bg-white/20" />
   )}
-  <span className="relative z-10 flex items-center justify-center gap-2">
+
+  <span className="relative z-10 flex items-center justify-center gap-2 !text-white">
     {busy ? (
       <>
         <LoaderCircle size={20} className="animate-spin" />
@@ -278,7 +296,7 @@ return (
             <button
               type="button"
               disabled={busy}
-              onClick={sendOtp as unknown as React.MouseEventHandler<HTMLButtonElement>}
+              onClick={sendOtp}
               className="w-full text-sm text-slate-500 hover:underline"
             >
               Kirim ulang kode OTP
