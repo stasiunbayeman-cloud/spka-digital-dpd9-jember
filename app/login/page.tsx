@@ -267,38 +267,40 @@ return (
   type="submit"
   disabled={busy || token.length !== 6}
   style={{
-    backgroundColor: '#008FC5',
-    backgroundImage: token.length === 6
+    background: token.length === 6
       ? 'linear-gradient(110deg, #005B8E 0%, #008FC5 50%, #00AFEF 100%)'
-      : 'none',
+      : '#64748B',
+    backgroundColor: token.length === 6 ? '#008FC5' : '#64748B',
     color: '#FFFFFF',
     WebkitTextFillColor: '#FFFFFF',
     border: '1px solid #00AFEF',
     opacity: token.length === 6 ? 1 : 0.65,
-    boxShadow: token.length === 6
-      ? '0 0 12px rgba(0,175,239,0.45), 0 0 28px rgba(0,175,239,0.25)'
-      : 'none',
+    boxShadow: busy
+      ? '0 0 18px rgba(0,175,239,0.75), 0 0 38px rgba(0,175,239,0.45)'
+      : token.length === 6
+        ? '0 0 12px rgba(0,175,239,0.45), 0 0 28px rgba(0,175,239,0.25)'
+        : 'none',
     WebkitAppearance: 'none',
     appearance: 'none',
   }}
   className="group relative !block !w-full overflow-hidden rounded-xl px-5 py-4 text-sm font-extrabold tracking-wide !text-white transition-all duration-300 hover:-translate-y-1 active:scale-[0.98] disabled:cursor-not-allowed"
 >
- {/* KILAUAN PREMIUM BERJALAN */}
-{token.length === 6 && !busy && (
-  <span
-    className="pointer-events-none absolute inset-y-0 left-0 z-[1] w-[45%] animate-premium-shimmer"
-    style={{
-      background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.65), transparent)',
-      transform: 'translateX(-150%) skewX(-20deg)',
-    }}
-  />
-)}
-  {/* LOADING */}
-  {busy && (
-    <span className="pointer-events-none absolute inset-0 animate-pulse bg-white/20" />
+  {/* CAHAYA BERJALAN */}
+  {token.length === 6 && (
+    <span
+      className="pointer-events-none absolute inset-y-0 left-0 z-[1] w-[45%] animate-premium-shimmer"
+      style={{
+        background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.70), transparent)',
+      }}
+    />
   )}
 
-  {/* TEKS TOMBOL */}
+  {/* EFEK GLOW LOADING */}
+  {busy && (
+    <span className="pointer-events-none absolute inset-0 z-[2] animate-pulse bg-white/15" />
+  )}
+
+  {/* TEKS DAN IKON */}
   <span
     className="relative z-10 flex items-center justify-center gap-2"
     style={{
@@ -308,8 +310,8 @@ return (
   >
     {busy ? (
       <>
-        <LoaderCircle size={20} className="animate-spin" />
-        Memverifikasi akses...
+        <LoaderCircle size={21} className="animate-spin" />
+        Memproses Login...
       </>
     ) : (
       <>
