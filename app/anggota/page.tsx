@@ -516,11 +516,21 @@ const [
             </form>
           </div>
 
-          {error ? (
-            <div className="p-10 text-center text-sm text-red-600">
-              Gagal mengambil data anggota. Periksa struktur kolom database Supabase.
-            </div>
-          ) : (
+         {error ? (
+  <div className="m-5 rounded-xl border border-red-200 bg-red-50 p-5">
+    <div className="font-bold text-red-700">
+      Gagal Mengambil Data Anggota
+    </div>
+
+    <p className="mt-2 text-sm text-red-600">
+      Pesan Supabase:
+    </p>
+
+    <pre className="mt-2 overflow-x-auto whitespace-pre-wrap rounded-lg bg-white p-3 text-xs text-red-700">
+      {JSON.stringify(error, null, 2)}
+    </pre>
+  </div>
+) : (
             <div className="overflow-x-auto">
               <table className="w-full min-w-[850px] text-left text-sm">
                 <thead className="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500">
