@@ -45,7 +45,6 @@ const adminNav = [
   ['/anggota/baru', 'Input Anggota', UserPlus],
   ['/mutasi', 'Mutasi Wilayah', ArrowLeftRight],
   ['/administrasi', 'Administrasi', FolderCheck],
-  ['/kartu', 'Kartu Anggota', IdCard],
   ['/aspirasi-admin', 'Aspirasi Anggota', MessageSquareText],
   ['/laporan', 'Laporan', ChartNoAxesCombined],
   ['/pengaturan', 'Pengaturan Admin', Settings],
@@ -137,8 +136,12 @@ async function logout() {
 const isMemberArea =
   mode === 'member' ||
   (mode !== 'admin' &&
-    (path === '/anggota/dashboard' ||
-      path.startsWith('/anggota/dashboard/')));
+    (
+      path === '/anggota/dashboard' ||
+      path.startsWith('/anggota/dashboard/') ||
+      path === '/kartu' ||
+      path.startsWith('/kartu/')
+    ));
 
 const navigation = isMemberArea
   ? memberNav
