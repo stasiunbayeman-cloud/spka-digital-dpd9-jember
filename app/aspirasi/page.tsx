@@ -9,6 +9,7 @@ import {
   FileText,
   ArrowLeft,
   UserRound,
+  ShieldCheck,
 } from 'lucide-react';
 
 import { createClient } from '@/lib/supabase/server';
@@ -135,39 +136,56 @@ export default async function AspirasiPage({
     <Shell mode="member">
       <div className="mx-auto max-w-6xl space-y-6">
 
-        {/* HEADER HALAMAN */}
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <div className="mb-2 flex items-center gap-2 text-sm text-slate-500">
-              <Link
-                href="/anggota/dashboard"
-                className="hover:text-sky-600"
-              >
-                Dashboard Anggota
-              </Link>
-              <span>/</span>
-              <span className="font-medium text-[#008FC5]">
-                Aspirasi
-              </span>
-            </div>
+{/* HEADER HALAMAN */}
+<section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0B2948] via-[#10466D] to-[#008FC5] p-5 text-white shadow-[0_18px_50px_rgba(11,41,72,0.18)] sm:p-8">
+  <div className="absolute -right-16 -top-20 h-64 w-64 rounded-full bg-white/10 blur-3xl" />
+  <div className="absolute -bottom-24 left-1/3 h-56 w-56 rounded-full bg-sky-300/10 blur-3xl" />
 
-            <h1 className="text-2xl font-extrabold text-[#0B2948]">
-              Aspirasi Anggota
-            </h1>
+  <div className="relative">
+    <div className="text-[10px] font-bold tracking-[0.22em] text-sky-200 sm:text-xs">
+      SPKA DIGITAL • DPD 9 JEMBER
+    </div>
 
-            <p className="mt-1 text-sm text-slate-500">
-              Sampaikan aspirasi, kritik, dan saran untuk kemajuan organisasi.
-            </p>
-          </div>
+    <div className="mt-4 flex items-center justify-between gap-4">
+      <div>
+        <h1 className="text-2xl font-black tracking-tight text-white sm:text-4xl">
+          Aspirasi Anggota
+        </h1>
 
-          <Link
-            href="/anggota/dashboard"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-slate-500 hover:text-[#008FC5]"
-          >
-            <ArrowLeft size={16} />
-            Kembali ke Dashboard
-          </Link>
-        </div>
+        <p className="mt-2 max-w-lg text-xs leading-6 text-blue-100 sm:text-sm">
+          Sampaikan aspirasi, kritik, dan saran untuk kemajuan
+          organisasi dan kesejahteraan seluruh anggota SPKA.
+        </p>
+      </div>
+
+      <div className="hidden rounded-2xl border border-white/20 bg-white/10 p-4 backdrop-blur-sm sm:block">
+        <MessageSquareText size={36} className="text-white" />
+      </div>
+    </div>
+
+    <div className="mt-6 border-t border-white/20 pt-4">
+      <div className="inline-flex items-center gap-2.5 rounded-xl border border-white/20 bg-white/10 px-4 py-3 shadow-sm backdrop-blur-sm">
+        <ShieldCheck
+          size={18}
+          className="shrink-0 text-[#FFD08A]"
+        />
+        <span className="text-xs font-semibold tracking-wide text-white sm:text-sm">
+          Kanal Aspirasi Resmi Anggota SPKA
+        </span>
+      </div>
+    </div>
+
+    <div className="mt-4">
+      <Link
+        href="/anggota/dashboard"
+        className="inline-flex items-center gap-2 text-xs font-semibold text-sky-100 transition hover:text-white"
+      >
+        <ArrowLeft size={15} />
+        Kembali ke Dashboard
+      </Link>
+    </div>
+  </div>
+</section>
 
         {/* NOTIFIKASI */}
         {params.terkirim === '1' && (
