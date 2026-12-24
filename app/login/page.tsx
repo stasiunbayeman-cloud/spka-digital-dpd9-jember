@@ -266,11 +266,11 @@ return (
 <button
   type="submit"
   disabled={busy || token.length !== 6}
-  className={`group relative w-full overflow-hidden rounded-xl px-5 py-4 text-sm font-extrabold tracking-wide text-white shadow-lg transition-all duration-300 disabled:cursor-not-allowed ${
-    token.length === 6
-      ? 'animate-[premiumGlow_2.5s_ease-in-out_infinite] bg-gradient-to-r from-[#006F9D] via-[#00AFEF] to-[#008FC5] hover:-translate-y-1 hover:shadow-[0_0_25px_rgba(0,175,239,0.65)] active:scale-[0.98]'
-      : 'bg-slate-400'
-  }`}
+className={`group relative w-full overflow-hidden rounded-xl border border-[#008FC5] px-5 py-4 text-sm font-extrabold tracking-wide !text-white transition-all duration-300 disabled:cursor-not-allowed ${
+  token.length === 6
+    ? 'animate-premium-glow !bg-gradient-to-r !from-[#005B8E] !via-[#008FC5] !to-[#00AFEF] shadow-[0_5px_20px_rgba(0,143,197,0.40)] hover:-translate-y-1 hover:shadow-[0_8px_30px_rgba(0,143,197,0.60)] active:scale-[0.98]'
+    : '!bg-[#64748B] !text-white'
+}`}
 >
   {/* Kilauan bergerak */}
   {token.length === 6 && !busy && (
