@@ -124,8 +124,8 @@ export default function Home() {
     </div>
 
     {/* KARTU IDENTITAS DESKTOP */}
-    <div className="hidden lg:flex lg:justify-end">
-      <div className="max-w-xs rounded-2xl border border-white/30 bg-white/15 p-7 text-white shadow-2xl backdrop-blur-md">
+    <div className="mt-10 flex justify-center lg:mt-0 lg:justify-end">
+     <div className="w-full max-w-[320px] rounded-2xl border border-white/30 bg-white/15 p-5 text-white shadow-2xl backdrop-blur-md sm:max-w-xs sm:p-7">
 
         <img
           src="/logo-spka.png"
