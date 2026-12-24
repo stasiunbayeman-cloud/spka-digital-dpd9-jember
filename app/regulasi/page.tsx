@@ -1,7 +1,7 @@
 
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import Shell from "@/components/shell";
+import { Shell } from "@/components/shell";
 import RegulasiList from "@/components/regulasi-list";
 
 export const dynamic = "force-dynamic";
