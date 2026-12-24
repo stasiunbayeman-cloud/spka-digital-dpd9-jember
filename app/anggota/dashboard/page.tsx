@@ -69,10 +69,9 @@ export default async function AnggotaDashboard() {
               PORTAL ANGGOTA
             </p>
 
-           <h1 className="mt-4 text-3xl font-extrabold md:text-4xl">
-  DASHBOARD ANGGOTA VERSI BARU
+<h1 className="mt-4 text-3xl font-extrabold md:text-4xl">
+  Selamat Datang!
 </h1>
-
             <p className="mt-3 text-sm leading-7 text-sky-100">
               Selamat datang di Portal Anggota SPKA DPD 9 Jember.
               Silakan gunakan portal ini untuk mengakses layanan
