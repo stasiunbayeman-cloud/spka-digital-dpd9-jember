@@ -229,9 +229,28 @@ export default async function AnggotaDashboard({
               <h2 className="text-lg font-extrabold text-[#0B2948] sm:text-xl">
                 Sebaran Anggota per DPC
               </h2>
+                         <div>
+              <div className="mb-1 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-[#008FC5]">
+                <Network size={15} />
+                Network Membership
+              </div>
+
+              <h2 className="text-lg font-extrabold text-[#0B2948] sm:text-xl">
+                Sebaran Anggota per DPC
+              </h2>
+
               <p className="mt-1 text-[11px] leading-relaxed text-slate-500 sm:text-xs">
                 Pilih wilayah untuk melihat daftar anggota.
               </p>
+            </div>
+
+            <Link
+              href="/anggota/dashboard"
+              className="inline-flex items-center gap-1 text-xs font-bold text-[#008FC5] hover:underline"
+            >
+              Lihat Semua DPC <ArrowUpRight size={15} />
+            </Link>
+          </div>
             </div>
 
           href="/anggota/dashboard"
