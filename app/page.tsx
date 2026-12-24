@@ -340,75 +340,97 @@ export default function Home() {
 
 
 
-{/* PENGUMUMAN */}
-  <ScrollReveal>
-<section
-  id="pengumuman"
-  className="bg-white px-4 py-12 sm:px-5 sm:py-20 lg:px-8 lg:py-24"
->
-  <div className="mx-auto grid max-w-7xl gap-6 sm:gap-8 lg:grid-cols-2 lg:items-center lg:gap-12">
+{/* FLYER PENGUMUMAN */}
+<ScrollReveal>
+  <section
+    id="flyer-pengumuman"
+    className="overflow-hidden bg-[#006B96] px-4 py-12 text-white sm:px-5 sm:py-20 lg:px-8 lg:py-24"
+  >
+    <div className="mx-auto max-w-7xl">
 
-    {/* JUDUL DAN DESKRIPSI */}
-    <div>
-      <div className="inline-flex items-center gap-2 rounded-full bg-orange-50 px-3 py-2 text-[10px] font-black tracking-[2px] text-[#F58634] sm:text-xs">
-        <span className="h-2 w-2 rounded-full bg-[#F58634]" />
-        INFORMASI RESMI
+      {/* HEADER */}
+      <div className="flex items-center gap-3 text-[#FFD0A8]">
+        <Images size={22} />
+        <span className="text-[10px] font-black tracking-[2.5px] sm:text-xs sm:tracking-[3px]">
+          PUBLIKASI ORGANISASI
+        </span>
       </div>
 
-      <h2 className="mt-4 text-2xl font-black leading-tight text-[#007EAD] sm:text-4xl">
-        Pengumuman Organisasi
-      </h2>
+      <div className="mt-3 flex flex-col justify-between gap-4 sm:mt-4 lg:flex-row lg:items-end">
+        <div>
+          <h2 className="text-2xl font-black sm:text-4xl">
+            Flyer Pengumuman
+          </h2>
 
-      <p className="mt-3 max-w-lg text-sm leading-7 text-slate-500 sm:mt-4 sm:text-base">
-        Pusat informasi agenda, pemberitahuan, dan pengumuman resmi
-        SPKA DPD 9 Jember.
-      </p>
-
-      <div className="mt-6 hidden items-center gap-3 text-sm font-semibold text-[#008FC5] lg:flex">
-        <div className="h-1 w-10 rounded-full bg-[#F58634]" />
-        SPKA DPD 9 JEMBER
-      </div>
-    </div>
-
-    {/* DAFTAR PENGUMUMAN */}
-    <div className="space-y-3 sm:space-y-4">
-
-      {announcements.map((title, index) => (
-       <div
-  key={title}
-  className="group flex items-center gap-3 rounded-2xl border border-sky-100 bg-sky-50/50 p-4 transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#00AFEF] hover:bg-white hover:shadow-xl sm:gap-4 sm:p-5"
->
-
-          {/* NOMOR DAN IKON */}
-          <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white text-[#008FC5] shadow-sm transition group-hover:bg-[#00AFEF] group-hover:text-white sm:h-14 sm:w-14">
-            <CalendarDays size={23} />
-          </div>
-
-          {/* INFORMASI */}
-          <div className="min-w-0 flex-1">
-            <div className="text-[9px] font-black tracking-[1.5px] text-[#F58634] sm:text-[10px] sm:tracking-widest">
-              PENGUMUMAN {String(index + 1).padStart(2, '0')}
-            </div>
-
-            <div className="mt-1.5 text-sm font-bold leading-6 text-[#007EAD] sm:text-base">
-              {title}
-            </div>
-          </div>
-
-          <ChevronRight
-            size={19}
-            className="shrink-0 text-slate-400 transition group-hover:translate-x-1 group-hover:text-[#00AFEF]"
-          />
+          <p className="mt-2 max-w-xl text-sm leading-7 text-white/80 sm:mt-3 sm:text-base">
+            Kumpulan flyer, ucapan, apresiasi, dan informasi resmi
+            keluarga besar SPKA DPD 9 Jember.
+          </p>
         </div>
-      ))}
+
+        <div className="hidden items-center gap-2 text-xs font-bold tracking-wider text-[#FFD0A8] sm:flex">
+          SPKA DPD 9 JEMBER
+          <ArrowRight size={17} />
+        </div>
+      </div>
+
+      {/* GALERI FLYER */}
+      <div className="mt-7 grid grid-cols-1 gap-4 sm:mt-10 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
+
+        {[
+          {
+            image: "/birthday-ali-alfandi.jpg",
+            title: "Selamat Ulang Tahun Ali Alfandi",
+            category: "UCAPAN ORGANISASI",
+          },
+          {
+            image: "/posko-nataru-2026-2027.jpg",
+            title: "Selamat Bertugas Posko Nataru 2026/2027",
+            category: "KEGIATAN ORGANISASI",
+          },
+          {
+            image: "/apresiasi-pt-kai.jpg",
+            title: "Terima Kasih Keluarga Besar PT KAI",
+            category: "APRESIASI ORGANISASI",
+          },
+        ].map((item) => (
+          <a
+            key={item.image}
+            href={item.image}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group overflow-hidden rounded-2xl border border-white/15 bg-white/10 transition-all duration-500 hover:-translate-y-1 hover:border-white/40 hover:shadow-2xl"
+          >
+            <div className="relative flex aspect-[4/5] items-center justify-center overflow-hidden bg-white/10">
+              <img
+                src={item.image}
+                alt={item.title}
+                className="h-full w-full object-contain transition duration-700 group-hover:scale-[1.03]"
+              />
+
+              <div className="absolute bottom-3 right-3 rounded-full bg-[#005B82]/90 px-3 py-2 text-[10px] font-bold text-white shadow-lg">
+                Klik untuk memperbesar
+              </div>
+            </div>
+
+            <div className="p-4 sm:p-5">
+              <span className="text-[9px] font-black tracking-wider text-[#FFD0A8] sm:text-[10px]">
+                {item.category}
+              </span>
+
+              <h3 className="mt-2 text-sm font-black leading-6 text-white sm:text-base">
+                {item.title}
+              </h3>
+            </div>
+          </a>
+        ))}
+
+      </div>
 
     </div>
-
-  </div>
-</section>
+  </section>
 </ScrollReveal>
 
-  
       {/* GALERI */}
   <ScrollReveal>
       <section
