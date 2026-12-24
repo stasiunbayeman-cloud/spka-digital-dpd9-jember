@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { Shell } from "@/components/shell";
+import SubmitButton from "@/components/submit-button";
 import {
   MessageSquareText,
   Clock,
@@ -253,56 +254,54 @@ export default async function AspirasiAdminPage() {
                       </p>
                     </div>
 
-                    <details className="group rounded-lg border border-sky-100">
-                      <summary className="cursor-pointer list-none px-4 py-3 text-sm font-semibold text-[#008FC5]">
-                        Berikan tanggapan / Ubah status
-                      </summary>
+                  
+<details className="group rounded-lg border border-sky-100">
+  <summary className="cursor-pointer list-none px-4 py-3 text-sm font-semibold text-[#008FC5]">
+    Berikan tanggapan / Ubah status
+  </summary>
 
-                      <form action={updateAspirasi} className="space-y-4 border-t border-sky-100 p-4">
-                        <input
-                          type="hidden"
-                          name="id"
-                          value={item.id}
-                        />
+  <form
+    action={updateAspirasi}
+    className="space-y-4 border-t border-sky-100 p-4"
+  >
+    <input
+      type="hidden"
+      name="id"
+      value={item.id}
+    />
 
-                        <div>
-                          <label className="mb-2 block text-sm font-semibold text-gray-700">
-                            Status Aspirasi
-                          </label>
-                          <select
-                            name="status"
-                            defaultValue={item.status || "Menunggu"}
-                            className="w-full rounded-lg border border-gray-200 bg-white p-3 text-sm outline-none focus:border-[#008FC5]"
-                          >
-                            <option value="Menunggu">Menunggu</option>
-                            <option value="Diproses">Diproses</option>
-                            <option value="Selesai">Selesai</option>
-                          </select>
-                        </div>
+    <div>
+      <label className="mb-2 block text-sm font-semibold text-gray-700">
+        Status Aspirasi
+      </label>
+      <select
+        name="status"
+        defaultValue={item.status || "Menunggu"}
+        className="w-full rounded-lg border border-gray-200 bg-white p-3 text-sm outline-none focus:border-[#008FC5]"
+      >
+        <option value="Menunggu">Menunggu</option>
+        <option value="Diproses">Diproses</option>
+        <option value="Selesai">Selesai</option>
+      </select>
+    </div>
 
-                        <div>
-                          <label className="mb-2 block text-sm font-semibold text-gray-700">
-                            Tanggapan Pengurus
-                          </label>
-                          <textarea
-                            name="tanggapan"
-                            rows={4}
-                            maxLength={5000}
-                            defaultValue={item.tanggapan_admin || ""}
-                            placeholder="Tuliskan tanggapan untuk anggota..."
-                            className="w-full rounded-lg border border-gray-200 p-3 text-sm outline-none focus:border-[#008FC5]"
-                          />
-                        </div>
+    <div>
+      <label className="mb-2 block text-sm font-semibold text-gray-700">
+        Tanggapan Pengurus
+      </label>
+      <textarea
+        name="tanggapan"
+        rows={4}
+        maxLength={5000}
+        defaultValue={item.tanggapan_admin || ""}
+        placeholder="Tuliskan tanggapan untuk anggota..."
+        className="w-full rounded-lg border border-gray-200 p-3 text-sm outline-none focus:border-[#008FC5]"
+      />
+    </div>
 
-                        <button
-                          type="submit"
-                          className="inline-flex items-center gap-2 rounded-lg bg-[#008FC5] px-5 py-3 text-sm font-semibold text-white hover:bg-sky-700"
-                        >
-                          <Send size={16} />
-                          Simpan Tanggapan
-                        </button>
-                      </form>
-                    </details>
+    <SubmitButton />
+  </form>
+</details>
 
                     <form
                       action={deleteAspirasi}
