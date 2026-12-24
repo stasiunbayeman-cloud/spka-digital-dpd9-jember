@@ -19,7 +19,7 @@ export default function SiteHeader() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-sky-100 bg-white/95 shadow-sm backdrop-blur-md">
+    <header className="sticky top-0 z-30 border-b border-sky-100 bg-white/95 shadow-sm backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-2 sm:px-5 sm:py-3 lg:px-8">
 
         {/* LOGO */}
@@ -91,7 +91,7 @@ export default function SiteHeader() {
           />
 
           {/* DROPDOWN */}
-          <div className="absolute right-3 top-full z-50 mt-2 w-[min(340px,calc(100vw-24px))] overflow-hidden rounded-2xl border border-sky-100 bg-white shadow-2xl sm:right-5 lg:right-8">
+        <div className="absolute right-3 top-full z-50 mt-2 w-[min(340px,calc(100vw-24px))] max-h-[calc(100dvh-90px)] overflow-y-auto overscroll-contain rounded-2xl border border-sky-100 bg-white shadow-2xl sm:right-5 lg:right-8">
 
             <div className="border-b border-sky-100 bg-gradient-to-r from-sky-50 to-white px-5 py-4">
               <p className="text-[10px] font-bold tracking-[2px] text-[#F58634]">
