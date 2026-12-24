@@ -226,7 +226,39 @@ export default async function AnggotaDashboard({
             background="bg-indigo-50"
           />
         </section>
+        {/* PENCARIAN SELURUH ANGGOTA */}
+        {!selectedDpc && (
+          <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+            <h2 className="font-extrabold text-[#0B2948]">
+              Cari Anggota SPKA
+            </h2>
 
+            <p className="mt-1 text-xs text-slate-500">
+              Cari anggota dari seluruh wilayah DPC berdasarkan nama atau NIPP.
+            </p>
+
+            <form
+              action="/anggota/dashboard#daftar-anggota"
+              method="GET"
+              className="mt-4 flex flex-col gap-2 sm:flex-row"
+            >
+              <input
+                type="search"
+                name="q"
+                defaultValue={searchQuery}
+                placeholder="Masukkan nama atau nomor anggota..."
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700 outline-none transition focus:border-[#008FC5] focus:bg-white focus:ring-2 focus:ring-sky-100"
+              />
+
+              <button
+                type="submit"
+                className="rounded-xl bg-[#008FC5] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#0076A5]"
+              >
+                Cari Anggota
+              </button>
+            </form>
+          </section>
+        )}
               {/* DPC NETWORK */}
         <section>
           <div className="mb-4 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-end">
@@ -318,53 +350,65 @@ export default async function AnggotaDashboard({
           </div>
         </section>
 {/* DAFTAR ANGGOTA PER DPC */}
-{selectedDpc && (
+{(selectedDpc || searchQuery) && (
   <section
     id="daftar-anggota"
     className="scroll-mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
   >
     <div className="border-b border-slate-100 p-4 sm:p-5">
-      <h2 className="font-extrabold text-[#0B2948]">
-        Daftar Anggota DPC {selectedDpc}
+            <h2 className="font-extrabold text-[#0B2948]">
+        {selectedDpc
+          ? `Daftar Anggota DPC ${selectedDpc}`
+          : 'Hasil Pencarian Seluruh Anggota'}
       </h2>
-      <p className="mt-1 text-[11px] text-slate-400">
-        Menampilkan {filteredMembers.length} anggota dari DPC {selectedDpc}.
+           <p className="mt-1 text-[11px] text-slate-400">
+        {selectedDpc
+          ? `Menampilkan ${filteredMembers.length} anggota dari DPC ${selectedDpc}.`
+          : `Menampilkan ${filteredMembers.length} hasil pencarian dari seluruh DPC.`}
       </p>
-      <form
-        action="/anggota/dashboard#daftar-anggota"
-        method="GET"
-        className="mt-4 flex flex-col gap-2 sm:flex-row"
-      >
-        <input
-          type="hidden"
-          name="dpc"
-          value={selectedDpc}
-        />
+   
+<form
+  action="/anggota/dashboard"
+  method="GET"
+  className="mt-4 flex flex-col gap-2 sm:flex-row"
+>
+  {selectedDpc && (
+    <input
+      type="hidden"
+      name="dpc"
+      value={selectedDpc}
+    />
+  )}
 
-        <input
-          type="search"
-          name="q"
-          defaultValue={searchQuery}
-          placeholder="Cari nama atau nomor anggota..."
-          className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700 outline-none transition focus:border-[#008FC5] focus:bg-white focus:ring-2 focus:ring-sky-100"
-        />
+  <input
+    type="search"
+    name="q"
+    defaultValue={searchQuery}
+    placeholder="Cari nama atau nomor anggota..."
+    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700 outline-none transition focus:border-[#008FC5] focus:bg-white focus:ring-2 focus:ring-sky-100"
+  />
 
-        <button
-          type="submit"
-          className="rounded-xl bg-[#008FC5] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#0076A5]"
-        >
-          Cari Anggota
-        </button>
+  <button
+    type="submit"
+    className="rounded-xl bg-[#008FC5] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#0076A5]"
+  >
+    Cari Anggota
+  </button>
 
-        {searchQuery && (
-          <Link
-            href={`/anggota/dashboard?dpc=${encodeURIComponent(selectedDpc)}#daftar-anggota`}
-            className="inline-flex items-center justify-center rounded-xl border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-500 hover:bg-slate-50"
-          >
-            Reset
-          </Link>
-        )}
-      </form>
+  {searchQuery && (
+    <Link
+      href={
+        selectedDpc
+          ? `/anggota/dashboard?dpc=${encodeURIComponent(selectedDpc)}#daftar-anggota`
+          : '/anggota/dashboard'
+      }
+      className="inline-flex items-center justify-center rounded-xl border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-500 hover:bg-slate-50"
+    >
+      Reset
+    </Link>
+  )}
+</form>
+
       <Link
         href="/anggota/dashboard"
         className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#008FC5] hover:underline"
