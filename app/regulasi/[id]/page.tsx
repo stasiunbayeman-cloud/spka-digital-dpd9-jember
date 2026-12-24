@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { ArrowLeft, Download, FileText } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
-import Shell from "@/components/shell";
+import { Shell } from "@/components/shell";
 
 export const dynamic = "force-dynamic";
 
