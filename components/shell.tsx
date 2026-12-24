@@ -15,6 +15,10 @@ import {
   LogOut,
   Menu,
   X,
+  MessageSquareText,
+  Megaphone,
+  CalendarDays,
+  Headset,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
@@ -49,7 +53,11 @@ const adminNav = [
 const memberNav = [
   ['/anggota/dashboard', 'Dashboard Anggota', LayoutDashboard],
   ['/kartu', 'Kartu Anggota', IdCard],
+  ['/aspirasi', 'Aspirasi Anggota', MessageSquareText],
+  ['/pengumuman', 'Pengumuman', Megaphone],
+  ['/agenda', 'Agenda Kegiatan', CalendarDays],
   ['/regulasi', 'Peraturan dan Regulasi', FolderCheck],
+  ['/bantuan', 'Bantuan dan Kontak Pengurus', Headset],
 ] as const;
 
 export function Shell({
