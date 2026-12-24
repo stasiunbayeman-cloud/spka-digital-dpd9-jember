@@ -38,6 +38,7 @@ function getAccountName(email?: string) {
     .replace(/\b\w/g, (char) => char.toUpperCase());
 }
 // MENU KHUSUS ADMIN
+
 const adminNav = [
   ['/dashboard', 'Dashboard', LayoutDashboard],
   ['/anggota', 'Data Anggota', Users],
@@ -45,9 +46,11 @@ const adminNav = [
   ['/mutasi', 'Mutasi Wilayah', ArrowLeftRight],
   ['/administrasi', 'Administrasi', FolderCheck],
   ['/kartu', 'Kartu Anggota', IdCard],
+  ['/aspirasi-admin', 'Aspirasi Anggota', MessageSquareText],
   ['/laporan', 'Laporan', ChartNoAxesCombined],
   ['/pengaturan', 'Pengaturan Admin', Settings],
 ] as const;
+
 
 // MENU KHUSUS ANGGOTA
 const memberNav = [
