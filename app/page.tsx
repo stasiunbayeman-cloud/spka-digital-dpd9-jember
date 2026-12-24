@@ -378,21 +378,23 @@ export default function Home() {
       <div className="mt-7 grid grid-cols-1 gap-4 sm:mt-10 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
 
         {[
-          {
-            image: "/birthday-ali-alfandi.jpg",
-            title: "Selamat Ulang Tahun Ali Alfandi",
-            category: "UCAPAN ORGANISASI",
-          },
-          {
-            image: "/posko-nataru-2026-2027.jpg",
-            title: "Selamat Bertugas Posko Nataru 2026/2027",
-            category: "KEGIATAN ORGANISASI",
-          },
-          {
-            image: "/apresiasi-pt-kai.jpg",
-            title: "Terima Kasih Keluarga Besar PT KAI",
-            category: "APRESIASI ORGANISASI",
-          },
+       
+{
+  image: "/birthday-ali-alfandi.JPG",
+  title: "Selamat Ulang Tahun Ali Alfandi",
+  category: "UCAPAN ORGANISASI",
+},
+{
+  image: "/posko-nataru-2026-2027.JPG",
+  title: "Selamat Bertugas Posko Nataru 2026/2027",
+  category: "KEGIATAN ORGANISASI",
+},
+{
+  image: "/apresiasi-pt-kai.JPG",
+  title: "Terima Kasih Keluarga Besar PT KAI",
+  category: "APRESIASI ORGANISASI",
+},
+
         ].map((item) => (
           <a
             key={item.image}
