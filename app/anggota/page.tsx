@@ -264,15 +264,15 @@ const [
               const percentage = percent(count);
 
               return (
-                <Link
-                  key={item.nama}
-                  href={`/anggota?dpc=${encodeURIComponent(item.nama)}`}
-                  className={`group relative overflow-hidden rounded-2xl border bg-white p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl ${
-                    dpc === item.nama
-                      ? 'border-[#008FC5] ring-2 ring-[#008FC5]/20'
-                      : 'border-slate-200/80'
-                  }`}
-                >
+              <Link
+  key={item.nama}
+  href={`/anggota?dpc=${encodeURIComponent(item.nama)}#daftar-anggota`}
+  className={`group relative overflow-hidden rounded-2xl border bg-white p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl ${
+    dpc === item.nama
+      ? 'border-[#008FC5] ring-2 ring-[#008FC5]/20'
+      : 'border-slate-200/80'
+  }`}
+>
                   <div
                     className="absolute left-0 top-0 h-1 w-full"
                     style={{ backgroundColor: item.warna }}
@@ -457,8 +457,11 @@ const [
           </div>
         </section>
 
-        {/* MEMBER TABLE */}
-        <section className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
+    {/* MEMBER TABLE */}
+<section
+  id="daftar-anggota"
+  className="scroll-mt-6 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm"
+>
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 p-5 md:p-6">
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#008FC5]">
