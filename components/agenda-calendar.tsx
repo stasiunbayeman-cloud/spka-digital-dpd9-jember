@@ -194,6 +194,19 @@ export default function AgendaCalendar({
                 Pantau jadwal, kegiatan, dan agenda organisasi
                 dalam satu kalender terpadu.
               </p>
+              
+<div className="mt-5 border-t border-white/20 pt-4">
+  <div className="inline-flex items-center gap-2.5 rounded-xl border border-white/20 bg-white/10 px-4 py-3 shadow-sm backdrop-blur-sm">
+    <CalendarDays
+      size={18}
+      className="shrink-0 text-[#FFD08A]"
+    />
+    <span className="text-xs font-semibold tracking-wide text-white sm:text-sm">
+      Informasi agenda resmi anggota SPKA
+    </span>
+  </div>
+</div>
+
             </div>
 
             <div className="hidden rounded-2xl border border-white/20 bg-white/10 p-4 backdrop-blur-sm sm:block">
