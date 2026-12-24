@@ -105,9 +105,16 @@ export async function middleware(request: NextRequest) {
 
     return response;
   }
-
   // Jika pengguna sudah login lalu membuka halaman login.
-  if (isMemberLogin || isAdminLogin) {
+  if (isMemberLogin) {
+    if (user) {
+      return NextResponse.redirect(
+        new URL('/anggota/dashboard', request.url)
+      );
+    }
+  }
+
+  if (isAdminLogin) {
     if (isAdmin) {
       return NextResponse.redirect(
         new URL('/dashboard', request.url)
@@ -120,10 +127,6 @@ export async function middleware(request: NextRequest) {
       );
     }
   }
-
-  return response;
-}
-
 export const config = {
   matcher: [
     '/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
