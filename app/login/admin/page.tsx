@@ -54,8 +54,19 @@ export default function AdminLogin() {
         return;
       }
 
-      router.replace('/dashboard');
-      router.refresh();
+      
+      // Membuat cookie sementara selama sesi browser berlangsung.
+      const secureFlag =
+        window.location.protocol === 'https:' ? '; Secure' : '';
+
+      document.cookie =
+        `spka_browser_session=1; Path=/; SameSite=Lax${secureFlag}`;
+
+      setError('');
+
+      // Arahkan Admin ke dashboard.
+      window.location.replace('/dashboard');
+
     } catch {
       setError('Terjadi kesalahan. Silakan coba kembali.');
     } finally {
