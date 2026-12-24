@@ -207,8 +207,14 @@ export default async function Dashboard() {
       <div className="space-y-5 pb-7 sm:space-y-7 sm:pb-10">
 
         {/* HEADER PREMIUM */}
-        <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#0B2948] via-[#07547D] to-[#008FC5] p-4 text-white shadow-xl shadow-sky-900/15 sm:rounded-3xl sm:p-8">
-          <div className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full border-[35px] border-white/5" />
+       <section
+  className="relative isolate overflow-hidden rounded-2xl p-4 text-white shadow-xl shadow-sky-900/15 sm:rounded-3xl sm:p-8"
+  style={{
+    background:
+      "linear-gradient(135deg, #0B2948 0%, #07547D 52%, #008FC5 100%)",
+  }}
+>
+        <div className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full border-[35px] border-white/5" />
           <div className="pointer-events-none absolute -bottom-24 right-32 h-64 w-64 rounded-full border-[30px] border-white/5" />
 
           <div className="relative z-10 flex flex-col justify-between gap-5 sm:flex-row sm:items-center sm:gap-6">
