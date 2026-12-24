@@ -273,13 +273,14 @@ const roleInitial = accountName.charAt(0).toUpperCase();
 
           <div className="flex items-center gap-3">
 
-            <button
-              className="rounded-lg p-1 text-[#0B2948] hover:bg-slate-100 md:hidden"
-              onClick={() => setOpen(!open)}
-              aria-label={open ? 'Tutup menu' : 'Buka menu'}
-            >
-              {open ? <X size={22} /> : <Menu size={22} />}
-            </button>
+         <button
+  type="button"
+  className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-[#0B2948] shadow-sm hover:bg-sky-50 active:bg-sky-100 md:hidden"
+  onClick={() => setOpen(!open)}
+  aria-label={open ? 'Tutup menu' : 'Buka menu'}
+>
+  {open ? <X size={23} /> : <Menu size={23} />}
+</button>
 
             <div>
               <div className="text-sm font-bold text-[#0B2948]">
