@@ -52,7 +52,13 @@ const memberNav = [
   ['/regulasi', 'Peraturan dan Regulasi', FolderCheck],
 ] as const;
 
-export function Shell({ children }: { children: ReactNode }) {
+export function Shell({
+  children,
+  mode,
+}: {
+  children: ReactNode;
+  mode?: 'admin' | 'member';
+}) {
   const path = usePathname();
   const router = useRouter();
 
@@ -117,8 +123,10 @@ async function logout() {
 }
  // PEMISAHAN MENU BERDASARKAN HALAMAN
 const isMemberArea =
-  path === '/anggota/dashboard' ||
-  path.startsWith('/anggota/dashboard/');
+  mode === 'member' ||
+  (mode !== 'admin' &&
+    (path === '/anggota/dashboard' ||
+      path.startsWith('/anggota/dashboard/')));
 
 const navigation = isMemberArea
   ? memberNav
