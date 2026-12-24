@@ -11,9 +11,10 @@ export default async function RegulasiPage() {
 
   const {
     data: { user },
+    error: authError,
   } = await supabase.auth.getUser();
 
-  if (!user) {
+  if (authError || !user) {
     redirect("/login");
   }
 
@@ -24,14 +25,26 @@ export default async function RegulasiPage() {
     .order("kategori", { ascending: true })
     .order("judul", { ascending: true });
 
-  if (error) {
-    console.error("Gagal mengambil regulasi:", error.message);
-  }
-
   return (
     <Shell mode="member">
       <div className="mx-auto w-full max-w-7xl space-y-6 p-4 md:p-6">
-        <RegulasiList documents={documents ?? []} />
+
+        {error ? (
+          <div className="rounded-xl border border-red-200 bg-red-50 p-5">
+            <h2 className="font-bold text-red-700">
+              Gagal Memuat Dokumen Regulasi
+            </h2>
+            <p className="mt-2 text-sm text-red-600">
+              {error.message}
+            </p>
+            <p className="mt-2 text-xs text-red-500">
+              Kode error: {error.code ?? "Tidak tersedia"}
+            </p>
+          </div>
+        ) : (
+          <RegulasiList documents={documents ?? []} />
+        )}
+
       </div>
     </Shell>
   );
