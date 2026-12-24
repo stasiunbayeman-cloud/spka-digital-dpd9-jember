@@ -3,7 +3,6 @@ import Link from 'next/link';
 import SiteHeader from './site-header';
 import NewsSlider from './news-slider';
 import ScrollReveal from './scroll-reveal';
-import PublicationGallery from "@/components/publication-gallery";
 import {
   ArrowRight,
   TrainFront,
@@ -254,8 +253,7 @@ export default function Home() {
         </div>
       </section>
   </ScrollReveal>
-{/* PUBLIKASI KELUARGA BESAR SPKA */}
-<PublicationGallery />
+
 
 {/* BERITA */}
 <ScrollReveal>
