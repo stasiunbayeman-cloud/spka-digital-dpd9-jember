@@ -8,9 +8,7 @@ import {
   MapPin,
   Phone,
   Mail,
-  BriefcaseBusiness,
   BadgeCheck,
-  Clock3,
   ArrowRightLeft,
   FileText,
   ShieldCheck,
@@ -58,7 +56,7 @@ export default async function AnggotaDashboard() {
     redirect('/login');
   }
 
-  // Mengambil profil anggota berdasarkan akun yang sedang login
+  // Mengambil data anggota berdasarkan akun yang login
   const { data: member } = await supabase
     .from('members')
     .select(`
@@ -78,7 +76,7 @@ export default async function AnggotaDashboard() {
     .eq('user_id', user.id)
     .maybeSingle();
 
-  // Mengambil riwayat mutasi milik anggota tersebut
+  // Mengambil riwayat mutasi anggota
   let transfers: {
     id: string;
     jenis_mutasi: string;
@@ -108,7 +106,8 @@ export default async function AnggotaDashboard() {
     transfers = data ?? [];
   }
 
-  const nama = member?.nama || user.email?.split('@')[0] || 'Anggota';
+  const nama =
+    member?.nama || user.email?.split('@')[0] || 'Anggota';
 
   return (
     <main className="min-h-screen bg-slate-50">
@@ -162,11 +161,13 @@ export default async function AnggotaDashboard() {
           <div className="absolute -bottom-24 right-32 h-48 w-48 rounded-full bg-white/5" />
         </section>
 
-        {/* STATUS ANGGOTA */}
+        {/* RINGKASAN */}
         <section className="mt-6 grid gap-4 md:grid-cols-3">
           <div className="rounded-xl border border-slate-100 bg-white p-5 shadow-sm">
             <div className="flex items-center justify-between">
-              <p className="text-sm text-slate-500">Status Keanggotaan</p>
+              <p className="text-sm text-slate-500">
+                Status Keanggotaan
+              </p>
               <BadgeCheck className="text-emerald-600" size={22} />
             </div>
             {member ? (
@@ -201,9 +202,9 @@ export default async function AnggotaDashboard() {
           </div>
         </section>
 
-        {/* PROFIL DAN INFORMASI */}
+        {/* PROFIL ANGGOTA */}
         <section className="mt-7 grid gap-6 lg:grid-cols-3">
-          <div className="lg:col-span-2 rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
+          <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm lg:col-span-2">
             <div className="flex items-center gap-3 border-b border-slate-100 pb-5">
               <div className="rounded-xl bg-sky-50 p-3 text-sky-700">
                 <UserRound size={23} />
@@ -319,7 +320,6 @@ export default async function AnggotaDashboard() {
                   {user.email}
                 </p>
               </div>
-
               <div>
                 <div className="flex items-center gap-2 text-slate-400">
                   <Phone size={16} />
@@ -329,7 +329,6 @@ export default async function AnggotaDashboard() {
                   {member?.no_hp || '-'}
                 </p>
               </div>
-
               <div>
                 <div className="flex items-center gap-2 text-slate-400">
                   <MapPin size={16} />
