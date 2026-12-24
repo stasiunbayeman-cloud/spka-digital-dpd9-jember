@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -16,6 +16,17 @@ const [token, setToken] = useState('');
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
+ const [resendCountdown, setResendCountdown] = useState(0);
+
+useEffect(() => {
+  if (resendCountdown <= 0) return;
+
+  const timer = window.setTimeout(() => {
+    setResendCountdown((current) => Math.max(current - 1, 0));
+  }, 1000);
+
+  return () => window.clearTimeout(timer);
+}, [resendCountdown]);
 
   const router = useRouter();
 
@@ -48,13 +59,25 @@ async function sendOtp(
       },
     });
 
-    if (error) {
-      setError(error.message);
-      return;
-    }
+   if (error) {
+  const errorMessage = error.message;
 
-    setOtpSent(true);
-    setMessage('Kode OTP telah dikirim. Silakan periksa inbox email Anda.');
+  if (errorMessage.toLowerCase().includes('for security purposes')) {
+    setError(
+      'Demi keamanan akun, permintaan kode OTP dibatasi. Silakan tunggu beberapa saat sebelum mencoba kembali.'
+    );
+  } else {
+    setError(
+      'Gagal mengirim kode OTP. Silakan coba kembali beberapa saat lagi.'
+    );
+  }
+
+  return;
+}
+
+  setOtpSent(true);
+setResendCountdown(60);
+setMessage('Kode OTP berhasil dikirim. Silakan periksa inbox email Anda.');
   } catch (err) {
     setError(
       err instanceof Error
@@ -334,24 +357,32 @@ return (
               type="button"
               disabled={busy}
               onClick={() => {
-                setOtpSent(false);
-                setToken('');
-                setError('');
-                setMessage('');
+               setOtpSent(false);
+setToken('');
+setError('');
+setMessage('');
+setResendCountdown(0);
               }}
               className="w-full text-sm font-semibold text-[#008FC5] hover:underline"
             >
               Ganti alamat email
             </button>
-
-            <button
-              type="button"
-              disabled={busy}
-              onClick={sendOtp}
-              className="w-full text-sm text-slate-500 hover:underline"
-            >
-              Kirim ulang kode OTP
-            </button>
+<button
+  type="button"
+  disabled={busy || resendCountdown > 0}
+  onClick={sendOtp}
+  className={`w-full text-sm font-semibold transition ${
+    busy || resendCountdown > 0
+      ? 'cursor-not-allowed text-slate-400'
+      : 'text-[#008FC5] hover:underline'
+  }`}
+>
+  {resendCountdown > 0 ? (
+    `Kirim ulang OTP dalam 00:${String(resendCountdown).padStart(2, '0')}`
+  ) : (
+    'Kirim ulang kode OTP'
+  )}
+</button>
           </form>
         )}
 
