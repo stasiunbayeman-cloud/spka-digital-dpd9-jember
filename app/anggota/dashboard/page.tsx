@@ -70,7 +70,13 @@ function StatCard({
   );
 }
 
-export default async function AnggotaDashboard() {
+export default async function AnggotaDashboard({
+  searchParams,
+}: {
+  searchParams: Promise<{ dpc?: string }>;
+}) {
+  const params = await searchParams;
+  const selectedDpc = params.dpc || '';
   const supabase = await createClient();
 
   const {
@@ -94,7 +100,13 @@ export default async function AnggotaDashboard() {
       .eq('status', 'pending'),
   ]);
 
-  const members = membersData || [];
+   const members = membersData || [];
+
+  const filteredMembers = selectedDpc
+    ? members.filter(
+        (member) => normalize(member.dpc) === normalize(selectedDpc)
+      )
+    : members;
 
   const total = members.length;
   const active = members.filter(
@@ -222,12 +234,7 @@ export default async function AnggotaDashboard() {
               </p>
             </div>
 
-            <Link
-              href="/anggota"
-              className="flex items-center gap-1 text-xs font-bold text-[#008FC5] hover:underline"
-            >
-              Lihat semua anggota <ArrowUpRight size={15} />
-            </Link>
+          href="/anggota/dashboard"
           </div>
 
           <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
@@ -237,7 +244,7 @@ export default async function AnggotaDashboard() {
               return (
                 <Link
                   key={dpc.name}
-                  href={`/anggota?dpc=${encodeURIComponent(dpc.name)}`}
+                  href={`/anggota/dashboard?dpc=${encodeURIComponent(dpc.name)}#daftar-anggota`}
                   className="group relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-3.5 shadow-[0_8px_24px_rgba(11,41,72,0.06)] transition hover:-translate-y-1 hover:shadow-lg sm:p-5"
                 >
                   <div className="absolute -right-3 -top-5 h-20 w-20 rounded-full bg-sky-50 transition group-hover:bg-sky-100" />
@@ -291,7 +298,77 @@ export default async function AnggotaDashboard() {
             })}
           </div>
         </section>
+{/* DAFTAR ANGGOTA PER DPC */}
+{selectedDpc && (
+  <section
+    id="daftar-anggota"
+    className="scroll-mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
+  >
+    <div className="border-b border-slate-100 p-4 sm:p-5">
+      <h2 className="font-extrabold text-[#0B2948]">
+        Daftar Anggota DPC {selectedDpc}
+      </h2>
+      <p className="mt-1 text-[11px] text-slate-400">
+        Menampilkan {filteredMembers.length} anggota dari DPC {selectedDpc}.
+      </p>
 
+      <Link
+        href="/anggota/dashboard"
+        className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#008FC5] hover:underline"
+      >
+        ← Kembali ke semua DPC
+      </Link>
+    </div>
+
+    <div className="overflow-x-auto">
+      <table className="w-full min-w-[560px] text-left">
+        <thead className="bg-slate-50">
+          <tr className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+            <th className="px-4 py-3">No.</th>
+            <th className="px-4 py-3">Nama Anggota</th>
+            <th className="px-4 py-3">Nomor Anggota</th>
+            <th className="px-4 py-3">Status</th>
+          </tr>
+        </thead>
+
+        <tbody className="divide-y divide-slate-100">
+          {filteredMembers.length > 0 ? (
+            filteredMembers.map((member, index) => (
+              <tr
+                key={`${member.nomor_anggota || member.nama}-${index}`}
+                className="text-xs transition hover:bg-sky-50/50"
+              >
+                <td className="px-4 py-3 text-slate-400">
+                  {index + 1}
+                </td>
+                <td className="px-4 py-3 font-bold text-[#0B2948]">
+                  {member.nama}
+                </td>
+                <td className="px-4 py-3 text-slate-500">
+                  {member.nomor_anggota || '-'}
+                </td>
+                <td className="px-4 py-3">
+                  <span className="rounded-full bg-sky-50 px-2.5 py-1 text-[10px] font-bold text-[#008FC5]">
+                    {member.status || 'Belum ada status'}
+                  </span>
+                </td>
+              </tr>
+            ))
+          ) : (
+            <tr>
+              <td
+                colSpan={4}
+                className="px-5 py-10 text-center text-xs text-slate-400"
+              >
+                Belum ada anggota pada DPC ini.
+              </td>
+            </tr>
+          )}
+        </tbody>
+      </table>
+    </div>
+  </section>
+)}
         {/* CHARTS */}
         <section className="grid gap-5 xl:grid-cols-2">
 
@@ -424,12 +501,12 @@ export default async function AnggotaDashboard() {
               </p>
             </div>
 
-            <Link
-              href="/anggota"
-              className="flex items-center gap-1 text-xs font-bold text-[#008FC5] hover:underline"
-            >
-              Lihat Semua <ArrowUpRight size={15} />
-            </Link>
+         <Link
+  href="/anggota/dashboard"
+  className="flex items-center gap-1 text-xs font-bold text-[#008FC5] hover:underline"
+>
+  Lihat Semua <ArrowUpRight size={15} />
+</Link>
           </div>
 
           <div className="overflow-x-auto">
