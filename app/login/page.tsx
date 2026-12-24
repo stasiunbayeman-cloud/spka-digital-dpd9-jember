@@ -3,8 +3,9 @@
 
 import { useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import Image from 'next/image';
-import { LockKeyhole, ShieldCheck, LoaderCircle } from 'lucide-react';
+import { LockKeyhole, ShieldCheck, LoaderCircle, ArrowLeft } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
 
 export default function Login() {
@@ -110,8 +111,19 @@ return (
 
     <div className="relative z-10 w-full max-w-[460px]">
 
-      {/* Brand */}
-      <div className="mb-7 text-center">
+ {/* KEMBALI KE BERANDA */}
+<div className="mb-5 flex justify-center">
+  <Link
+    href="/"
+    className="inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-white/70 transition hover:bg-white/10 hover:text-white"
+  >
+    <ArrowLeft size={17} />
+    Kembali ke Beranda
+  </Link>
+</div>
+
+{/* Brand */}
+<div className="mb-7 text-center">
         <p className="text-xs font-bold tracking-[0.35em] text-[#00AFEF]">
           SPKA DIGITAL
         </p>
