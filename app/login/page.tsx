@@ -204,41 +204,30 @@ return (
 
 <button
   type="submit"
-  disabled={busy || token.length !== 6}
+  disabled={busy}
   style={{
     background: busy
-      ? 'linear-gradient(90deg, #006F9D, #00AFEF, #006F9D)'
-      : token.length === 6
-        ? 'linear-gradient(90deg, #008FC5, #00AFEF)'
-        : '#94A3B8',
-    backgroundSize: busy ? '200% 100%' : '100% 100%',
+      ? '#006F9D'
+      : 'linear-gradient(90deg, #008FC5, #00AFEF)',
     color: '#FFFFFF',
   }}
-  className={`relative w-full overflow-hidden rounded-xl px-5 py-4 text-sm font-bold !text-white shadow-lg transition-all duration-300 disabled:cursor-not-allowed ${
-    busy
-      ? 'animate-pulse shadow-[0_0_12px_rgba(0,175,239,0.65),0_0_28px_rgba(0,175,239,0.35)]'
-      : 'hover:-translate-y-0.5 hover:shadow-xl'
-  }`}
+  className="relative w-full overflow-hidden rounded-xl px-5 py-4 text-sm font-bold !text-white shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl disabled:cursor-not-allowed"
 >
   {busy && (
-    <>
-      <span className="absolute inset-0 animate-[shimmer_1.5s_linear_infinite] bg-gradient-to-r from-transparent via-white/30 to-transparent" />
-      <span className="absolute inset-0 animate-pulse bg-sky-300/10" />
-    </>
+    <span className="absolute inset-0 animate-pulse bg-white/20" />
   )}
 
   <span className="relative z-10 flex items-center justify-center gap-2 !text-white">
     {busy ? (
       <>
         <LoaderCircle size={20} className="animate-spin" />
-        Memverifikasi akses...
+        Mengirim kode OTP...
       </>
     ) : (
-      'Verifikasi dan Masuk'
+      'Kirim Kode OTP'
     )}
   </span>
 </button>
-
 
           </form>
         ) : (
