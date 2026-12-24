@@ -173,13 +173,7 @@ const [
               </div>
             </div>
 
-            <Link
-              href="/anggota/baru"
-              className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3.5 text-sm font-bold text-[#0B2948] shadow-lg transition hover:-translate-y-0.5 hover:bg-sky-50"
-            >
-              <Plus size={18} />
-              Tambah Anggota
-            </Link>
+          
           </div>
         </section>
 
