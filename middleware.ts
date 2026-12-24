@@ -8,12 +8,10 @@ export async function middleware(request: NextRequest) {
   let response = NextResponse.next({ request });
   const path = request.nextUrl.pathname;
 
-  // Dashboard yang dapat diakses anggota biasa.
   const isMemberDashboard =
     path === '/anggota/dashboard' ||
     path.startsWith('/anggota/dashboard/');
 
-  // Halaman yang hanya boleh diakses Admin.
   const adminRoutes = [
     '/dashboard',
     '/administrasi',
@@ -38,7 +36,6 @@ export async function middleware(request: NextRequest) {
   const isMemberLogin = path === '/login';
   const isAdminLogin = path === '/login/admin';
 
-  // Periksa sesi hanya pada halaman yang membutuhkan autentikasi.
   if (
     !isAdminPage &&
     !isMemberDashboard &&
@@ -56,13 +53,7 @@ export async function middleware(request: NextRequest) {
         getAll() {
           return request.cookies.getAll();
         },
-        setAll(
-  cookiesToSet: {
-    name: string;
-    value: string;
-    options: any;
-  }[]
-) {
+        setAll(cookiesToSet) {
           cookiesToSet.forEach(({ name, value }) => {
             request.cookies.set(name, value);
           });
@@ -83,8 +74,6 @@ export async function middleware(request: NextRequest) {
 
   const isAdmin = user?.id === ADMIN_USER_ID;
 
-  // Dashboard Anggota.
-  // Admin dan anggota biasa boleh membuka portal anggota.
   if (isMemberDashboard) {
     if (!user) {
       return NextResponse.redirect(
@@ -95,7 +84,6 @@ export async function middleware(request: NextRequest) {
     return response;
   }
 
-  // Halaman khusus Admin.
   if (isAdminPage) {
     if (!isAdmin) {
       return NextResponse.redirect(
@@ -105,13 +93,11 @@ export async function middleware(request: NextRequest) {
 
     return response;
   }
-  // Jika pengguna sudah login lalu membuka halaman login.
-  if (isMemberLogin) {
-    if (user) {
-      return NextResponse.redirect(
-        new URL('/anggota/dashboard', request.url)
-      );
-    }
+
+  if (isMemberLogin && user) {
+    return NextResponse.redirect(
+      new URL('/anggota/dashboard', request.url)
+    );
   }
 
   if (isAdminLogin) {
@@ -127,6 +113,10 @@ export async function middleware(request: NextRequest) {
       );
     }
   }
+
+  return response;
+}
+
 export const config = {
   matcher: [
     '/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
