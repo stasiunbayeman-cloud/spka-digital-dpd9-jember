@@ -133,18 +133,7 @@ export default function SiteHeader() {
                   <ArrowRight size={17} />
                 </Link>
 
-                {/* LOGIN ADMIN */}
-                <Link
-                  href="/login/admin"
-                  onClick={() => setIsOpen(false)}
-                  className="flex items-center justify-between rounded-xl border border-[#0B2948] bg-[#0B2948] px-4 py-3.5 text-sm font-bold text-white transition hover:bg-[#123B60]"
-                >
-                  <span className="flex items-center gap-2">
-                    <LockKeyhole size={16} />
-                    Login Admin
-                  </span>
-                  <ArrowRight size={17} />
-                </Link>
+              
               </div>
             </div>
 
