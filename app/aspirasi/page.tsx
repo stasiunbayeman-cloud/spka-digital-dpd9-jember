@@ -49,20 +49,9 @@ async function kirimAspirasi(formData: FormData) {
     redirect('/aspirasi?error=validasi');
   }
 
-  // Mengambil identitas anggota dari akun yang sedang login
-  const { data: member } = await supabase
-    .from('members')
-    .select('id')
-    .eq('user_id', user.id)
-    .maybeSingle();
-
-  if (!member) {
-    redirect('/aspirasi?error=profil');
-  }
-
   const { error } = await supabase.from('aspirasi').insert({
     user_id: user.id,
-    member_id: member.id,
+    member_id: null,
     kategori,
     subjek,
     pesan,
@@ -114,11 +103,6 @@ export default async function AspirasiPage({
 
   if (!user) redirect('/login');
 
-  const { data: member } = await supabase
-    .from('members')
-    .select('id, nama, nomor_anggota')
-    .eq('user_id', user.id)
-    .maybeSingle();
 
   let aspirasi: Aspirasi[] = [];
 
