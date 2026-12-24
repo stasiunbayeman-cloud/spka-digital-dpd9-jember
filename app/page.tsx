@@ -198,7 +198,7 @@ export default function Home() {
 <ScrollReveal>
 <section
   id="profil"
-  className="mx-auto grid max-w-7xl gap-12 px-5 py-24 lg:grid-cols-2 lg:items-center lg:px-8"
+ className="mx-auto grid max-w-7xl gap-8 px-4 py-14 sm:gap-10 sm:px-5 sm:py-20 lg:grid-cols-2 lg:items-center lg:gap-12 lg:px-8 lg:py-24"
 >
         <div>
           <div className="text-xs font-black tracking-[3px] text-[#F58634]">
@@ -240,7 +240,7 @@ export default function Home() {
 <img
   src="/ketua-umum-berpidato.png"
   alt="H. Edi Suryanto, Ketua Umum DPP SPKA, menyampaikan pidato dalam MUSDALUB SPKA DPD 9 Jember"
-  className="relative h-[380px] w-full rounded-2xl object-cover object-center shadow-xl"
+  className="relative h-[280px] w-full rounded-2xl object-cover object-center shadow-xl sm:h-[380px]"
 />
 
           <div className="absolute bottom-6 right-6 rounded-xl bg-[#00AFEF] p-5 text-white shadow-xl">
@@ -258,7 +258,7 @@ export default function Home() {
 
 {/* BERITA */}
 <ScrollReveal>
-<section id="berita" className="bg-sky-50 py-14 sm:py-20 lg:py-24">
+<section id="berita" className="bg-sky-50 px-4 py-12 sm:px-5 sm:py-20 lg:px-8 lg:py-24">
 
     {/* JUDUL */}
     <div className="flex flex-wrap items-end justify-between gap-4">
@@ -443,7 +443,7 @@ export default function Home() {
           </div>
 
           {/* FOTO DOKUMENTASI */}
-          <div className="mt-7 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-5 lg:grid-cols-3">
+        <div className="mt-7 grid grid-cols-2 gap-2.5 sm:mt-10 sm:gap-5 lg:grid-cols-3">
 
             {/* FOTO HARI BELA NEGARA */}
           <Link
