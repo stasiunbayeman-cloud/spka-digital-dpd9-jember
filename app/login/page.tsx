@@ -266,24 +266,41 @@ return (
 <button
   type="submit"
   disabled={busy || token.length !== 6}
-className={`group relative w-full overflow-hidden rounded-xl border border-[#008FC5] px-5 py-4 text-sm font-extrabold tracking-wide !text-white transition-all duration-300 disabled:cursor-not-allowed ${
-  token.length === 6
-    ? 'animate-premium-glow !bg-gradient-to-r !from-[#005B8E] !via-[#008FC5] !to-[#00AFEF] shadow-[0_5px_20px_rgba(0,143,197,0.40)] hover:-translate-y-1 hover:shadow-[0_8px_30px_rgba(0,143,197,0.60)] active:scale-[0.98]'
-    : '!bg-[#64748B] !text-white'
-}`}
+  style={{
+    backgroundColor: '#008FC5',
+    backgroundImage: token.length === 6
+      ? 'linear-gradient(110deg, #005B8E 0%, #008FC5 50%, #00AFEF 100%)'
+      : 'none',
+    color: '#FFFFFF',
+    WebkitTextFillColor: '#FFFFFF',
+    border: '1px solid #00AFEF',
+    opacity: token.length === 6 ? 1 : 0.65,
+    boxShadow: token.length === 6
+      ? '0 0 12px rgba(0,175,239,0.45), 0 0 28px rgba(0,175,239,0.25)'
+      : 'none',
+    WebkitAppearance: 'none',
+    appearance: 'none',
+  }}
+  className="group relative !block !w-full overflow-hidden rounded-xl px-5 py-4 text-sm font-extrabold tracking-wide !text-white transition-all duration-300 hover:-translate-y-1 active:scale-[0.98] disabled:cursor-not-allowed"
 >
-  {/* Kilauan bergerak */}
+  {/* KILAUAN PREMIUM */}
   {token.length === 6 && !busy && (
     <span className="pointer-events-none absolute inset-0 -translate-x-full animate-premium-shimmer bg-gradient-to-r from-transparent via-white/40 to-transparent" />
   )}
 
-  {/* Cahaya saat loading */}
+  {/* LOADING */}
   {busy && (
-    <span className="absolute inset-0 animate-pulse bg-white/20" />
+    <span className="pointer-events-none absolute inset-0 animate-pulse bg-white/20" />
   )}
 
-  {/* Isi tombol */}
-  <span className="relative z-10 flex items-center justify-center gap-2 !text-white">
+  {/* TEKS TOMBOL */}
+  <span
+    className="relative z-10 flex items-center justify-center gap-2"
+    style={{
+      color: '#FFFFFF',
+      WebkitTextFillColor: '#FFFFFF',
+    }}
+  >
     {busy ? (
       <>
         <LoaderCircle size={20} className="animate-spin" />
@@ -291,9 +308,9 @@ className={`group relative w-full overflow-hidden rounded-xl border border-[#008
       </>
     ) : (
       <>
-        <ShieldCheck size={20} className="transition-transform duration-300 group-hover:scale-110" />
+        <ShieldCheck size={20} />
         Verifikasi dan Masuk
-        <ArrowLeft size={17} className="rotate-180 transition-transform duration-300 group-hover:translate-x-1" />
+        <ArrowLeft size={17} className="rotate-180" />
       </>
     )}
   </span>
