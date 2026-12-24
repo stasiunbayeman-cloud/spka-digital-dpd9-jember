@@ -335,11 +335,11 @@ export default async function Dashboard() {
                   : 0;
 
               return (
-                <Link
-                  key={dpc.nama}
-                  href={`/anggota?dpc=${encodeURIComponent(dpc.nama)}#daftar-anggota`}
-                  className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-3.5 shadow-[0_8px_24px_rgba(11,41,72,0.06)] transition duration-300 hover:-translate-y-1 hover:border-sky-300 hover:shadow-xl hover:shadow-sky-900/10 sm:p-5"
-                >
+              <Link
+  key={dpc.nama}
+  href={`/anggota/dashboard?dpc=${encodeURIComponent(dpc.nama)}#daftar-anggota`}
+  className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-3.5 shadow-[0_8px_24px_rgba(11,41,72,0.06)] transition duration-300 hover:-translate-y-1 hover:border-sky-300 hover:shadow-xl hover:shadow-sky-900/10 sm:p-5"
+>
                   <div className="absolute right-0 top-0 h-24 w-24 translate-x-8 -translate-y-8 rounded-full bg-sky-50 transition group-hover:scale-150" />
 
                   <div className="relative flex items-start justify-between">
