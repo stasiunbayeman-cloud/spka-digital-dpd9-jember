@@ -75,8 +75,7 @@ export default function Home() {
  {/* OVERLAY */}
 <div className="absolute inset-0 z-10 bg-gradient-to-b from-[#003D5C]/85 via-[#007EAD]/80 to-[#008FC5]/90 lg:bg-gradient-to-r lg:from-[#007EAD]/95 lg:via-[#008FC5]/85 lg:to-[#00AFEF]/55" />
 
-<div className="relative z-20 mx-auto grid min-h-[500px] max-w-7xl items-center px-5 py-16 sm:min-h-[540px] sm:py-20 lg:min-h-[590px] lg:grid-cols-2 lg:px-8 lg:py-24">
-
+<div className="relative z-20 mx-auto grid min-h-[460px] max-w-7xl items-center px-4 py-12 sm:min-h-[540px] sm:px-5 sm:py-20 lg:min-h-[590px] lg:grid-cols-2 lg:px-8 lg:py-24">
     {/* KONTEN UTAMA */}
     <div className="max-w-2xl">
 
@@ -343,9 +342,9 @@ export default function Home() {
   <ScrollReveal>
 <section
   id="pengumuman"
-  className="bg-white py-14 sm:py-20 lg:py-24"
+  className="bg-white px-4 py-12 sm:px-5 sm:py-20 lg:px-8 lg:py-24"
 >
-  <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-5 lg:grid-cols-2 lg:items-center lg:gap-12 lg:px-8">
+  <div className="mx-auto grid max-w-7xl gap-6 sm:gap-8 lg:grid-cols-2 lg:items-center lg:gap-12">
 
     {/* JUDUL DAN DESKRIPSI */}
     <div>
@@ -412,7 +411,7 @@ export default function Home() {
   <ScrollReveal>
       <section
         id="galeri"
-        className="overflow-hidden bg-[#006B96] py-14 text-white sm:py-20 lg:py-24"
+       className="overflow-hidden bg-[#006B96] px-4 py-12 text-white sm:px-5 sm:py-20 lg:px-8 lg:py-24"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-5 lg:px-8">
 
