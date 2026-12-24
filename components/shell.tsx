@@ -115,9 +115,16 @@ async function logout() {
   router.push('/login');
   router.refresh();
 }
-  // PEMISAHAN MENU
-  const navigation =
-    role === 'admin' ? adminNav : memberNav;
+ // PEMISAHAN MENU BERDASARKAN HALAMAN
+const isMemberArea =
+  path === '/anggota/dashboard' ||
+  path.startsWith('/anggota/dashboard/');
+
+const navigation = isMemberArea
+  ? memberNav
+  : role === 'admin'
+    ? adminNav
+    : memberNav;
 
 
 
@@ -163,10 +170,12 @@ const roleInitial = accountName.charAt(0).toUpperCase();
         {/* NAVIGASI */}
         <div className="mb-3 mt-7 text-[10px] font-bold uppercase tracking-[.18em] text-slate-400">
           {role === null
-            ? 'Memuat menu'
-            : role === 'admin'
-              ? 'Menu Administrator'
-              : 'Menu Anggota'}
+  ? 'Memuat menu'
+  : isMemberArea
+    ? 'Menu Anggota'
+    : role === 'admin'
+      ? 'Menu Administrator'
+      : 'Menu Anggota'}
         </div>
 
         <nav className="space-y-1">
@@ -221,7 +230,9 @@ const roleInitial = accountName.charAt(0).toUpperCase();
             </div>
 
             <div className="mt-3 text-[11px] leading-5 text-slate-400">
-              {roleDescription}
+              {isMemberArea
+  ? 'Akses informasi keanggotaan'
+  : roleDescription}
             </div>
 
           </div>
