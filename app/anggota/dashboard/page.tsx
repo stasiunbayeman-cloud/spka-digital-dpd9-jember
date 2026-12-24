@@ -69,14 +69,14 @@ function StatCard({
     </div>
   );
 }
-
 export default async function AnggotaDashboard({
   searchParams,
 }: {
-  searchParams: Promise<{ dpc?: string }>;
+  searchParams: Promise<{ dpc?: string; q?: string }>;
 }) {
   const params = await searchParams;
   const selectedDpc = params.dpc || '';
+  const searchQuery = params.q || '';
   const supabase = await createClient();
 
   const {
@@ -102,11 +102,20 @@ export default async function AnggotaDashboard({
 
    const members = membersData || [];
 
-  const filteredMembers = selectedDpc
-    ? members.filter(
-        (member) => normalize(member.dpc) === normalize(selectedDpc)
-      )
-    : members;
+   const keyword = normalize(searchQuery);
+
+  const filteredMembers = members.filter((member) => {
+    const matchesDpc =
+      !selectedDpc ||
+      normalize(member.dpc) === normalize(selectedDpc);
+
+    const matchesSearch =
+      !keyword ||
+      normalize(member.nama).includes(keyword) ||
+      normalize(member.nomor_anggota).includes(keyword);
+
+    return matchesDpc && matchesSearch;
+  });
 
   const total = members.length;
   const active = members.filter(
@@ -218,18 +227,10 @@ export default async function AnggotaDashboard({
           />
         </section>
 
-        {/* DPC NETWORK */}
+              {/* DPC NETWORK */}
         <section>
           <div className="mb-4 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-end">
             <div>
-              <div className="mb-1 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-[#008FC5]">
-                <Network size={15} />
-                Network Membership
-              </div>
-              <h2 className="text-lg font-extrabold text-[#0B2948] sm:text-xl">
-                Sebaran Anggota per DPC
-              </h2>
-                         <div>
               <div className="mb-1 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-[#008FC5]">
                 <Network size={15} />
                 Network Membership
@@ -251,10 +252,6 @@ export default async function AnggotaDashboard({
               Lihat Semua DPC <ArrowUpRight size={15} />
             </Link>
           </div>
-            </div>
-
-          href="/anggota/dashboard"
-          </div>
 
           <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
             {dpcStats.map((dpc) => {
@@ -273,6 +270,7 @@ export default async function AnggotaDashboard({
                       <div className="rounded-xl bg-sky-100 p-2.5 text-[#008FC5] sm:p-3">
                         <Icon size={21} />
                       </div>
+
                       <ArrowUpRight
                         size={17}
                         className="text-slate-300 transition group-hover:text-[#008FC5]"
@@ -291,6 +289,7 @@ export default async function AnggotaDashboard({
                       <span className="text-2xl font-extrabold text-[#008FC5] sm:text-3xl">
                         {dpc.count}
                       </span>
+
                       <span className="pb-1 text-[9px] text-slate-400 sm:text-[10px]">
                         Anggota
                       </span>
@@ -307,6 +306,7 @@ export default async function AnggotaDashboard({
                       <span className="text-slate-400">
                         {dpc.percentage.toFixed(1)}% dari total
                       </span>
+
                       <span className="font-bold text-[#008FC5]">
                         Buka ›
                       </span>
@@ -330,7 +330,41 @@ export default async function AnggotaDashboard({
       <p className="mt-1 text-[11px] text-slate-400">
         Menampilkan {filteredMembers.length} anggota dari DPC {selectedDpc}.
       </p>
+      <form
+        action="/anggota/dashboard#daftar-anggota"
+        method="GET"
+        className="mt-4 flex flex-col gap-2 sm:flex-row"
+      >
+        <input
+          type="hidden"
+          name="dpc"
+          value={selectedDpc}
+        />
 
+        <input
+          type="search"
+          name="q"
+          defaultValue={searchQuery}
+          placeholder="Cari nama atau nomor anggota..."
+          className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700 outline-none transition focus:border-[#008FC5] focus:bg-white focus:ring-2 focus:ring-sky-100"
+        />
+
+        <button
+          type="submit"
+          className="rounded-xl bg-[#008FC5] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#0076A5]"
+        >
+          Cari Anggota
+        </button>
+
+        {searchQuery && (
+          <Link
+            href={`/anggota/dashboard?dpc=${encodeURIComponent(selectedDpc)}#daftar-anggota`}
+            className="inline-flex items-center justify-center rounded-xl border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-500 hover:bg-slate-50"
+          >
+            Reset
+          </Link>
+        )}
+      </form>
       <Link
         href="/anggota/dashboard"
         className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#008FC5] hover:underline"
