@@ -84,7 +84,7 @@ export default function Home() {
         SERIKAT PEKERJA KERETA API
       </div>
 
-      <h1 className="text-[36px] font-black leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-6xl">
+     <h1 className="text-[30px] font-black leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-6xl">
         Bersatu dalam
         <span className="block text-[#FFD0A8]">
           Solidaritas.
@@ -413,7 +413,7 @@ export default function Home() {
         id="galeri"
        className="overflow-hidden bg-[#006B96] px-4 py-12 text-white sm:px-5 sm:py-20 lg:px-8 lg:py-24"
       >
-        <div className="mx-auto max-w-7xl px-4 sm:px-5 lg:px-8">
+       <div className="mx-auto max-w-7xl">
 
           {/* HEADER GALERI */}
           <div className="flex items-center gap-3 text-[#FFD0A8]">
