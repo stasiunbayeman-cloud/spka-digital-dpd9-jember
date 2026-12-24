@@ -407,16 +407,18 @@ export default async function AnggotaDashboard({
                 </td>
               </tr>
             ))
-          ) : (
-            <tr>
-              <td
-                colSpan={4}
-                className="px-5 py-10 text-center text-xs text-slate-400"
-              >
-                Belum ada anggota pada DPC ini.
-              </td>
-            </tr>
-          )}
+                     ) : (
+                <tr>
+                  <td
+                    colSpan={4}
+                    className="px-5 py-10 text-center text-xs text-slate-400"
+                  >
+                    {searchQuery
+                      ? `Tidak ditemukan anggota dengan kata kunci "${searchQuery}".`
+                      : `Belum ada anggota pada DPC ${selectedDpc}.`}
+                  </td>
+                </tr>
+              )}
         </tbody>
       </table>
     </div>
