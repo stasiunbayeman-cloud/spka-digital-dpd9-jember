@@ -188,34 +188,47 @@ export default function AdminLogin() {
               </p>
             )}
 
-            {/* LOGIN BUTTON */}
-            <button
-              type="submit"
-              disabled={busy || !email.trim() || !password}
-              className={`group relative w-full overflow-hidden rounded-xl px-5 py-4 text-sm font-bold text-white transition-all duration-300 disabled:cursor-wait ${
-                busy
-                  ? 'bg-[#006F9D] shadow-[0_0_35px_rgba(0,175,239,0.75)] ring-2 ring-sky-300/60'
-                  : 'bg-gradient-to-r from-[#008FC5] to-[#00AFEF] shadow-lg shadow-sky-500/20 hover:-translate-y-0.5 hover:shadow-[0_0_25px_rgba(0,175,239,0.5)]'
-              }`}
-            >
-              {busy && (
-                <span className="absolute inset-0 animate-pulse bg-gradient-to-r from-transparent via-white/35 to-transparent" />
-              )}
+           {/* LOGIN BUTTON */}
+<button
+  type="submit"
+  disabled={busy || !email.trim() || !password}
+  style={{
+    background: busy
+      ? '#006F9D'
+      : 'linear-gradient(110deg, #005B8E 0%, #008FC5 50%, #00AFEF 100%)',
+    color: '#FFFFFF',
+    WebkitTextFillColor: '#FFFFFF',
+    border: '1px solid #00AFEF',
+    opacity: busy || !email.trim() || !password ? 0.75 : 1,
+    WebkitAppearance: 'none',
+    appearance: 'none',
+  }}
+  className="relative block w-full overflow-hidden rounded-xl px-5 py-4 text-sm font-extrabold tracking-wide !text-white shadow-lg shadow-sky-500/20 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl active:scale-[0.98] disabled:cursor-not-allowed"
+>
+  {busy && (
+    <span className="absolute inset-0 animate-pulse bg-white/20" />
+  )}
 
-              <span className="relative z-10 flex items-center justify-center gap-2">
-                {busy ? (
-                  <>
-                    <LoaderCircle size={20} className="animate-spin" />
-                    Memverifikasi Admin...
-                  </>
-                ) : (
-                  <>
-                    <LockKeyhole size={18} />
-                    Masuk ke Dashboard Admin
-                  </>
-                )}
-              </span>
-            </button>
+  <span
+    className="relative z-10 flex items-center justify-center gap-2"
+    style={{
+      color: '#FFFFFF',
+      WebkitTextFillColor: '#FFFFFF',
+    }}
+  >
+    {busy ? (
+      <>
+        <LoaderCircle size={20} className="animate-spin" />
+        Memverifikasi Admin...
+      </>
+    ) : (
+      <>
+        <LockKeyhole size={18} />
+        Masuk ke Dashboard Admin
+      </>
+    )}
+  </span>
+</button>
           </form>
 
           {/* SECURITY */}
