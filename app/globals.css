@@ -1,3 +1,41 @@
 @import "tailwindcss";
 :root{--navy:#10243b;--gold:#d7a94b;--muted:#64748b;--line:#e7ebf0;--bg:#f5f7fa}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:#172435;font-family:Arial,Helvetica,sans-serif}button,input,select,textarea{font:inherit}.sidebar{background:var(--navy);color:#e7edf5}.navlink{display:flex;align-items:center;gap:12px;padding:11px 13px;border-radius:10px;color:#c7d2df;font-size:14px}.navlink:hover,.navlink.active{background:#233b56;color:white}.panel{background:white;border:1px solid var(--line);border-radius:16px}.field{width:100%;border:1px solid #dbe2ea;border-radius:9px;padding:10px 12px;background:white;outline:none}.field:focus{border-color:#c99b3c;box-shadow:0 0 0 3px #d7a94b22}.btn{background:var(--navy);color:white;border-radius:9px;padding:10px 15px;font-weight:600}.btn:hover{background:#1c3a59}.btn-gold{background:var(--gold);color:#172435}.table th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#718096;background:#f8fafc;text-align:left;padding:12px}.table td{padding:13px 12px;border-top:1px solid #edf0f4;font-size:13px}.pill{border-radius:999px;padding:4px 9px;font-size:11px;font-weight:700}.pill-green{background:#e8f7ee;color:#167344}.pill-gray{background:#eef1f5;color:#526174}.pill-amber{background:#fff4dc;color:#946200}
+/* =========================================
+   PREMIUM LOGIN BUTTON ANIMATION
+========================================= */
+
+/* Efek kilauan bergerak */
+@keyframes premiumShimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  60%, 100% {
+    transform: translateX(200%);
+  }
+}
+
+/* Efek cahaya berdenyut */
+@keyframes premiumGlow {
+  0%, 100% {
+    box-shadow:
+      0 0 8px rgba(0, 175, 239, 0.25),
+      0 0 15px rgba(0, 175, 239, 0.15);
+  }
+
+  50% {
+    box-shadow:
+      0 0 16px rgba(0, 175, 239, 0.55),
+      0 0 30px rgba(0, 175, 239, 0.30);
+  }
+}
+
+/* Animasi kilauan tombol */
+.animate-premium-shimmer {
+  animation: premiumShimmer 2.5s ease-in-out infinite;
+}
+
+/* Animasi glow tombol */
+.animate-premium-glow {
+  animation: premiumGlow 2.5s ease-in-out infinite;
+}
