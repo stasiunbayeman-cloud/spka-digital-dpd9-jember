@@ -283,11 +283,16 @@ return (
   }}
   className="group relative !block !w-full overflow-hidden rounded-xl px-5 py-4 text-sm font-extrabold tracking-wide !text-white transition-all duration-300 hover:-translate-y-1 active:scale-[0.98] disabled:cursor-not-allowed"
 >
-  {/* KILAUAN PREMIUM */}
-  {token.length === 6 && !busy && (
-    <span className="pointer-events-none absolute inset-0 -translate-x-full animate-premium-shimmer bg-gradient-to-r from-transparent via-white/40 to-transparent" />
-  )}
-
+ {/* KILAUAN PREMIUM BERJALAN */}
+{token.length === 6 && !busy && (
+  <span
+    className="pointer-events-none absolute inset-y-0 left-0 z-[1] w-[45%] animate-premium-shimmer"
+    style={{
+      background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.65), transparent)',
+      transform: 'translateX(-150%) skewX(-20deg)',
+    }}
+  />
+)}
   {/* LOADING */}
   {busy && (
     <span className="pointer-events-none absolute inset-0 animate-pulse bg-white/20" />
