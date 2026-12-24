@@ -1,124 +1,43 @@
 
-import { createServerClient } from '@supabase/ssr';
-import { NextResponse, type NextRequest } from 'next/server';
+async function verifyOtp(e: React.FormEvent<HTMLFormElement>) {
+  e.preventDefault();
+  if (busy) return;
 
-const ADMIN_USER_ID = '5b025cce-63ea-4da8-b60b-62bbee7f7766';
+  setBusy(true);
+  setError('');
+  setMessage('');
 
-export async function middleware(request: NextRequest) {
-  let response = NextResponse.next({ request });
-  const path = request.nextUrl.pathname;
+  try {
+    const supabase = createClient();
 
-  const isMemberDashboard =
-    path === '/anggota/dashboard' ||
-    path.startsWith('/anggota/dashboard/');
+    const { error } = await supabase.auth.verifyOtp({
+      email: email.trim(),
+      token: token.trim(),
+      type: 'email',
+    });
 
-  const adminRoutes = [
-    '/dashboard',
-    '/administrasi',
-    '/anggota',
-    '/kartu',
-    '/laporan',
-    '/mutasi',
-    '/pengaturan',
-  ];
-
-  const isAdminPage = adminRoutes.some((route) => {
-    if (route === '/anggota') {
-      return (
-        (path === '/anggota' || path.startsWith('/anggota/')) &&
-        !isMemberDashboard
-      );
+    if (error) {
+      setError('Kode OTP salah atau sudah kedaluwarsa. Silakan coba lagi.');
+      setBusy(false);
+      return;
     }
 
-    return path === route || path.startsWith(`${route}/`);
-  });
+    // Membuat cookie sementara selama sesi browser berlangsung.
+    const secureFlag =
+      window.location.protocol === 'https:' ? '; Secure' : '';
 
-  const isMemberLogin = path === '/login';
-  const isAdminLogin = path === '/login/admin';
+    document.cookie =
+      `spka_browser_session=1; Path=/; SameSite=Lax${secureFlag}`;
 
-  if (
-    !isAdminPage &&
-    !isMemberDashboard &&
-    !isMemberLogin &&
-    !isAdminLogin
-  ) {
-    return response;
-  }
+    setMessage('Verifikasi berhasil. Mengalihkan ke dashboard...');
 
-  const supabase = createServerClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
-    {
-      cookies: {
-        getAll() {
-          return request.cookies.getAll();
-        },
-        setAll(cookiesToSet) {
-          cookiesToSet.forEach(({ name, value }) => {
-            request.cookies.set(name, value);
-          });
-
-          response = NextResponse.next({ request });
-
-          cookiesToSet.forEach(({ name, value, options }) => {
-            response.cookies.set(name, value, options);
-          });
-        },
-      },
-    }
-  );
-
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
-  const isAdmin = user?.id === ADMIN_USER_ID;
-
-  if (isMemberDashboard) {
-    if (!user) {
-      return NextResponse.redirect(
-        new URL('/login', request.url)
-      );
-    }
-
-    return response;
-  }
-
-  if (isAdminPage) {
-    if (!isAdmin) {
-      return NextResponse.redirect(
-        new URL('/login/admin', request.url)
-      );
-    }
-
-    return response;
-  }
-
-  if (isMemberLogin && user) {
-    return NextResponse.redirect(
-      new URL('/anggota/dashboard', request.url)
+    window.location.replace('/anggota/dashboard');
+  } catch (err) {
+    setError(
+      err instanceof Error
+        ? err.message
+        : 'Terjadi kesalahan saat memverifikasi OTP.'
     );
+    setBusy(false);
   }
-
-  if (isAdminLogin) {
-    if (isAdmin) {
-      return NextResponse.redirect(
-        new URL('/dashboard', request.url)
-      );
-    }
-
-    if (user) {
-      return NextResponse.redirect(
-        new URL('/anggota/dashboard', request.url)
-      );
-    }
-  }
-
-  return response;
 }
-
-export const config = {
-  matcher: [
-    '/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
-  ],
-};
