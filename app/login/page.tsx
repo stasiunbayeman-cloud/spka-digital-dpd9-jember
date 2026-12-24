@@ -274,7 +274,7 @@ className={`group relative w-full overflow-hidden rounded-xl border border-[#008
 >
   {/* Kilauan bergerak */}
   {token.length === 6 && !busy && (
-    <span className="pointer-events-none absolute inset-0 -translate-x-full animate-[premiumShimmer_2.5s_ease-in-out_infinite] bg-gradient-to-r from-transparent via-white/40 to-transparent" />
+    <span className="pointer-events-none absolute inset-0 -translate-x-full animate-premium-shimmer bg-gradient-to-r from-transparent via-white/40 to-transparent" />
   )}
 
   {/* Cahaya saat loading */}
@@ -283,7 +283,7 @@ className={`group relative w-full overflow-hidden rounded-xl border border-[#008
   )}
 
   {/* Isi tombol */}
-  <span className="relative z-10 flex items-center justify-center gap-2">
+  <span className="relative z-10 flex items-center justify-center gap-2 !text-white">
     {busy ? (
       <>
         <LoaderCircle size={20} className="animate-spin" />
@@ -291,7 +291,7 @@ className={`group relative w-full overflow-hidden rounded-xl border border-[#008
       </>
     ) : (
       <>
-        <ShieldCheck size={20} className="transition-transform duration-300 group-hover:rotate-12" />
+        <ShieldCheck size={20} className="transition-transform duration-300 group-hover:scale-110" />
         Verifikasi dan Masuk
         <ArrowLeft size={17} className="rotate-180 transition-transform duration-300 group-hover:translate-x-1" />
       </>
