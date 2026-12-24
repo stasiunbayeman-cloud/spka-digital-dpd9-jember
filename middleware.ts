@@ -1,43 +1,117 @@
 
-async function verifyOtp(e: React.FormEvent<HTMLFormElement>) {
-  e.preventDefault();
-  if (busy) return;
+import { createServerClient } from '@supabase/ssr';
+import { NextResponse, type NextRequest } from 'next/server';
 
-  setBusy(true);
-  setError('');
-  setMessage('');
+const ADMIN_USER_ID = '5b025cce-63ea-4da8-b60b-62bbee7f7766';
 
-  try {
-    const supabase = createClient();
+export async function middleware(request: NextRequest) {
+  let supabaseResponse = NextResponse.next({
+    request,
+  });
 
-    const { error } = await supabase.auth.verifyOtp({
-      email: email.trim(),
-      token: token.trim(),
-      type: 'email',
+  const supabase = createServerClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
+    {
+      cookies: {
+        getAll() {
+          return request.cookies.getAll();
+        },
+        setAll(cookiesToSet) {
+          cookiesToSet.forEach(({ name, value }) => {
+            request.cookies.set(name, value);
+          });
+
+          supabaseResponse = NextResponse.next({
+            request,
+          });
+
+          cookiesToSet.forEach(({ name, value, options }) => {
+            supabaseResponse.cookies.set(name, value, options);
+          });
+        },
+      },
+    }
+  );
+
+  // Memeriksa sesi autentikasi Supabase
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  const pathname = request.nextUrl.pathname;
+
+  // Dashboard anggota
+  const isMemberDashboard =
+    pathname === '/anggota/dashboard' ||
+    pathname.startsWith('/anggota/dashboard/');
+
+  // Halaman yang hanya boleh diakses admin
+  const adminRoutes = [
+    '/dashboard',
+    '/administrasi',
+    '/anggota',
+    '/kartu',
+    '/laporan',
+    '/mutasi',
+    '/pengaturan',
+  ];
+
+  const isAdminRoute =
+    adminRoutes.some(
+      (route) =>
+        pathname === route || pathname.startsWith(`${route}/`)
+    ) && !isMemberDashboard;
+
+  // Halaman login
+  const isMemberLogin = pathname === '/login';
+  const isAdminLogin = pathname === '/login/admin';
+
+  // Redirect dengan tetap membawa cookie sesi Supabase
+  function redirectWithCookies(destination: string) {
+    const url = request.nextUrl.clone();
+    url.pathname = destination;
+    url.search = '';
+
+    const response = NextResponse.redirect(url);
+
+    supabaseResponse.cookies.getAll().forEach((cookie) => {
+      response.cookies.set(cookie);
     });
 
-    if (error) {
-      setError('Kode OTP salah atau sudah kedaluwarsa. Silakan coba lagi.');
-      setBusy(false);
-      return;
+    return response;
+  }
+
+  // Jika sudah login, arahkan dari halaman login ke dashboard
+  if (user && (isMemberLogin || isAdminLogin)) {
+    if (user.id === ADMIN_USER_ID) {
+      return redirectWithCookies('/dashboard');
     }
 
-    // Membuat cookie sementara selama sesi browser berlangsung.
-    const secureFlag =
-      window.location.protocol === 'https:' ? '; Secure' : '';
-
-    document.cookie =
-      `spka_browser_session=1; Path=/; SameSite=Lax${secureFlag}`;
-
-    setMessage('Verifikasi berhasil. Mengalihkan ke dashboard...');
-
-    window.location.replace('/anggota/dashboard');
-  } catch (err) {
-    setError(
-      err instanceof Error
-        ? err.message
-        : 'Terjadi kesalahan saat memverifikasi OTP.'
-    );
-    setBusy(false);
+    return redirectWithCookies('/anggota/dashboard');
   }
+
+  // Dashboard anggota wajib memiliki sesi login
+  if (isMemberDashboard && !user) {
+    return redirectWithCookies('/login');
+  }
+
+  // Halaman admin hanya dapat diakses akun admin
+  if (isAdminRoute) {
+    if (!user) {
+      return redirectWithCookies('/login/admin');
+    }
+
+    if (user.id !== ADMIN_USER_ID) {
+      return redirectWithCookies('/anggota/dashboard');
+    }
+  }
+
+  return supabaseResponse;
 }
+
+export const config = {
+  matcher: [
+    '/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
+  ],
+};
