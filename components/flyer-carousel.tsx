@@ -152,9 +152,7 @@ export default function FlyerCarousel() {
           ))}
         </div>
 
-        <p className="mt-2 text-center text-[10px] text-white/60">
-          Flyer berganti otomatis setiap 3 detik
-        </p>
+    
       </div>
 
       {/* MODAL PERBESAR FLYER */}
