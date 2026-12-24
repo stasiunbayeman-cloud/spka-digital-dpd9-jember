@@ -137,8 +137,13 @@ export default async function AspirasiPage({
       <div className="mx-auto max-w-6xl space-y-6">
 
 {/* HEADER HALAMAN */}
-<section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0B2948] via-[#10466D] to-[#008FC5] p-5 text-white shadow-[0_18px_50px_rgba(11,41,72,0.18)] sm:p-8">
-  <div className="absolute -right-16 -top-20 h-64 w-64 rounded-full bg-white/10 blur-3xl" />
+<section
+  className="relative isolate overflow-hidden rounded-3xl p-5 text-white shadow-[0_18px_50px_rgba(11,41,72,0.18)] sm:p-8"
+  style={{
+    background: "linear-gradient(135deg, #0B2948 0%, #10466D 52%, #008FC5 100%)",
+  }}
+>
+        <div className="absolute -right-16 -top-20 h-64 w-64 rounded-full bg-white/10 blur-3xl" />
   <div className="absolute -bottom-24 left-1/3 h-56 w-56 rounded-full bg-sky-300/10 blur-3xl" />
 
   <div className="relative">
