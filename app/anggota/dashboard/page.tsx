@@ -129,7 +129,7 @@ export default async function AnggotaDashboard() {
   const email = user.email || 'Anggota SPKA';
 
   return (
-    <Shell>
+    <Shell mode="member">
       <div className="space-y-7 pb-8">
 
         {/* HEADER */}
