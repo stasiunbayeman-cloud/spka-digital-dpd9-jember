@@ -61,10 +61,19 @@ export default function PengumumanPage() {
             </div>
           </div>
 
-          <div className="relative mt-6 flex items-center gap-2 border-t border-white/15 pt-4 text-xs text-sky-100">
-            <ShieldCheck size={16} />
-            Informasi resmi khusus anggota SPKA
-          </div>
+         
+<div className="relative mt-6 border-t border-white/20 pt-4">
+  <div className="inline-flex items-center gap-2.5 rounded-xl border border-white/20 bg-white/10 px-4 py-3 shadow-sm backdrop-blur-sm">
+    <ShieldCheck
+      size={18}
+      className="shrink-0 text-[#FFD08A]"
+    />
+    <span className="text-xs font-semibold tracking-wide text-white sm:text-sm">
+      Informasi resmi khusus anggota SPKA
+    </span>
+  </div>
+</div>
+
         </section>
 
         {/* JUDUL DAFTAR */}
