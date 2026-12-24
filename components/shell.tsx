@@ -49,6 +49,7 @@ const adminNav = [
 const memberNav = [
   ['/anggota/dashboard', 'Dashboard Anggota', LayoutDashboard],
   ['/kartu', 'Kartu Anggota', IdCard],
+  ['/regulasi', 'Peraturan dan Regulasi', FolderCheck],
 ] as const;
 
 export function Shell({ children }: { children: ReactNode }) {
