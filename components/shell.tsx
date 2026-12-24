@@ -227,10 +227,10 @@ const roleInitial = accountName.charAt(0).toUpperCase();
         {/* INFORMASI AKUN DAN LOGOUT */}
         <div className="absolute bottom-5 left-5 right-5 border-t border-white/10 pt-4">
 
-          <div className="mb-3 rounded-xl bg-white/5 p-3">
+          <div className="mb-3 rounded-xl bg-white/5 p-2.5">
 
             <div className="flex items-center gap-2">
-              <div className="grid h-8 w-8 place-items-center rounded-lg bg-white/10 text-xs font-bold text-white">
+              <div className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-white/10 text-[11px] font-bold text-white">
                 {roleInitial}
               </div>
 
@@ -245,7 +245,7 @@ const roleInitial = accountName.charAt(0).toUpperCase();
               </div>
             </div>
 
-            <div className="mt-3 text-[11px] leading-5 text-slate-400">
+            <div className="mt-2 text-[10px] leading-4 text-slate-400">
               {isMemberArea
   ? 'Akses informasi keanggotaan'
   : roleDescription}
