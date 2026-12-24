@@ -116,25 +116,23 @@ export default function SiteHeader() {
               ))}
             </nav>
 
-            {/* AKSES LOGIN */}
-            <div className="border-t border-slate-100 bg-slate-50/70 p-4">
-              <p className="mb-3 px-1 text-[10px] font-bold tracking-[2px] text-slate-400">
-                AKSES PORTAL
-              </p>
+{/* AKSES LOGIN */}
+<div className="border-t border-slate-100 bg-slate-50/70 px-4 pb-4 pt-4 sm:pt-3">
 
-              <div className="space-y-2">
-                {/* LOGIN ANGGOTA */}
-                <Link
-                  href="/login"
-                  onClick={() => setIsOpen(false)}
-                  className="flex items-center justify-between rounded-xl bg-gradient-to-r from-[#008FC5] to-[#00AFEF] px-4 py-3.5 text-sm font-bold text-white shadow-md shadow-sky-500/20 transition hover:-translate-y-0.5 hover:shadow-lg"
-                >
-                  <span>Login Anggota</span>
-                  <ArrowRight size={17} />
-                </Link>
+  <p className="mb-3 px-1 text-[9px] font-bold tracking-[1.2px] leading-tight text-slate-400 sm:text-[10px] sm:tracking-[2px]">
+    AKSES PORTAL
+  </p>
 
-              
-              </div>
+  <Link
+    href="/login"
+    onClick={() => setIsOpen(false)}
+   className="flex items-center justify-between rounded-xl !bg-[#008FC5] px-4 py-3.5 text-sm font-extrabold !text-white shadow-md shadow-sky-500/20 transition hover:!bg-[#006F9D] hover:-translate-y-0.5 hover:shadow-lg"
+  >
+    <span>Login Anggota</span>
+    <ArrowRight size={17} />
+  </Link>
+
+</div>
             </div>
 
           </div>
