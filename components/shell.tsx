@@ -18,7 +18,6 @@ import {
   MessageSquareText,
   Megaphone,
   CalendarDays,
-  Headset,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
@@ -60,9 +59,7 @@ const memberNav = [
   ['/pengumuman', 'Pengumuman', Megaphone],
   ['/agenda', 'Agenda Kegiatan', CalendarDays],
   ['/regulasi', 'Peraturan dan Regulasi', FolderCheck],
-  ['/bantuan', 'Bantuan dan Kontak Pengurus', Headset],
 ] as const;
-
 export function Shell({
   children,
   mode,
@@ -296,52 +293,61 @@ const roleInitial = accountName.charAt(0).toUpperCase();
       {/* AREA KONTEN */}
       <main className="min-h-screen flex-1 md:ml-[258px]">
 
-        {/* HEADER */}
-     <header className="sticky top-0 z-20 flex h-[70px] items-center justify-between border-b border-slate-200 bg-white/90 px-5 backdrop-blur md:px-8">
-
-          <div className="flex items-center gap-3">
-
-         <button
-  type="button"
-  className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-[#0B2948] shadow-sm hover:bg-sky-50 active:bg-sky-100 md:hidden"
-  onClick={() => setOpen(!open)}
-  aria-label={open ? 'Tutup menu' : 'Buka menu'}
+      {/* HEADER SPKA */}
+<header
+  className="sticky top-0 z-40 isolate flex min-h-[76px] items-center justify-between overflow-hidden border-b border-white/10 px-4 text-white shadow-[0_8px_25px_rgba(11,41,72,0.15)] sm:px-6 md:min-h-[82px] md:px-8"
+  style={{
+    background:
+      'linear-gradient(110deg, #0B2948 0%, #10466D 52%, #008FC5 100%)',
+  }}
 >
-  {open ? <X size={23} /> : <Menu size={23} />}
-</button>
+  {/* DEKORASI BACKGROUND */}
+  <div className="pointer-events-none absolute -right-12 -top-20 h-48 w-48 rounded-full border-[24px] border-white/5" />
 
-            <div>
-              <div className="text-sm font-bold text-[#0B2948]">
-                Sistem Informasi Keanggotaan
-              </div>
+  <div className="pointer-events-none absolute -bottom-24 right-1/3 h-40 w-40 rounded-full bg-[#00AFEF]/10 blur-2xl" />
 
-              <div className="text-xs text-slate-500">
-                SPKA · Daerah Operasi 9 Jember
-              </div>
-            </div>
+  {/* IDENTITAS SISTEM */}
+  <div className="relative z-10 flex min-w-0 items-center gap-3">
 
-          </div>
+    <button
+      type="button"
+      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-white/10 text-white shadow-sm transition hover:bg-white/20 active:scale-95 md:hidden"
+      onClick={() => setOpen(!open)}
+      aria-label={open ? 'Tutup menu' : 'Buka menu'}
+    >
+      {open ? <X size={22} /> : <Menu size={22} />}
+    </button>
 
-          {/* IDENTITAS PENGGUNA */}
-          <div className="flex items-center gap-3">
+    <div className="min-w-0">
+      <div className="truncate text-xs font-extrabold tracking-wide text-white sm:text-sm md:text-base">
+        Sistem Informasi Keanggotaan
+      </div>
 
-            <div className="hidden text-right sm:block">
-              <div className="text-xs font-bold text-[#0B2948]">
-                {role === null ? 'Memuat akun...' : accountName}
-              </div>
+      <div className="mt-1 truncate text-[10px] text-sky-100 sm:text-xs">
+        SPKA · Daerah Operasi 9 Jember
+      </div>
+    </div>
+  </div>
 
-              <div className="text-[10px] text-slate-400">
-                SPKA DIGITAL
-              </div>
-            </div>
+  {/* IDENTITAS PENGGUNA */}
+  <div className="relative z-10 ml-3 flex shrink-0 items-center gap-2 sm:gap-3">
 
-            <div className="grid h-10 w-10 place-items-center rounded-full border border-sky-100 bg-sky-50 text-sm font-extrabold text-[#008FC5]">
-              {roleInitial}
-            </div>
+    <div className="hidden text-right sm:block">
+      <div className="max-w-[180px] truncate text-xs font-bold text-white">
+        {role === null ? 'Memuat akun...' : accountName}
+      </div>
 
-          </div>
+      <div className="mt-1 text-[10px] text-sky-100">
+        {role === 'admin' ? 'Administrator' : 'Anggota SPKA'}
+      </div>
+    </div>
 
-        </header>
+    <div className="grid h-9 w-9 place-items-center rounded-full border border-white/30 bg-white/15 text-sm font-extrabold text-white shadow-sm sm:h-10 sm:w-10">
+      {roleInitial}
+    </div>
+
+  </div>
+</header>
 
         {/* KONTEN HALAMAN */}
         <div className="p-5 md:p-8">
