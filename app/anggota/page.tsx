@@ -66,14 +66,14 @@ export default async function Members({
     query = query.ilike('dpc', dpc);
   }
 
-  const [
-    { data, error },
-    { count: total },
-    { count: aktif },
-    { count: calon },
-    { count: nonaktif },
-    { count: dpcCounts },
-  ] = await Promise.all([
+const [
+  { data, error },
+  { count: total },
+  { count: aktif },
+  { count: calon },
+  { count: nonaktif },
+  dpcCounts,
+] = await Promise.all([
     query,
     supabase.from('members').select('*', { count: 'exact', head: true }),
     supabase.from('members').select('*', { count: 'exact', head: true }).eq('status', 'aktif'),
