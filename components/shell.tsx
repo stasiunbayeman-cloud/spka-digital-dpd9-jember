@@ -21,7 +21,18 @@ import type { ReactNode } from 'react';
 import { createClient } from '@/lib/supabase/client';
 
 const ADMIN_UID = '5b025cce-63ea-4da8-b60b-62bbee7f7766';
+function getAccountName(email?: string) {
+  if (!email) return 'Anggota SPKA';
 
+  if (email.toLowerCase() === 'stasiunbayeman@gmail.com') {
+    return 'Stasiun Bayeman';
+  }
+
+  return email
+    .split('@')[0]
+    .replace(/[._-]/g, ' ')
+    .replace(/\b\w/g, (char) => char.toUpperCase());
+}
 // MENU KHUSUS ADMIN
 const adminNav = [
   ['/dashboard', 'Dashboard', LayoutDashboard],
@@ -45,7 +56,8 @@ export function Shell({ children }: { children: ReactNode }) {
   const router = useRouter();
 
   const [open, setOpen] = useState(false);
-  const [role, setRole] = useState<'admin' | 'member' | null>(null);
+const [role, setRole] = useState<'admin' | 'member' | null>(null);
+const [accountName, setAccountName] = useState('Anggota SPKA');
 
   // PEMERIKSAAN ROLE PENGGUNA
   useEffect(() => {
@@ -59,12 +71,15 @@ export function Shell({ children }: { children: ReactNode }) {
 
       if (!mounted) return;
 
-      if (!user) {
-        setRole(null);
-        return;
-      }
+     if (!user) {
+  setRole(null);
+  setAccountName('Anggota SPKA');
+  return;
+}
 
-      setRole(user.id === ADMIN_UID ? 'admin' : 'member');
+setAccountName(getAccountName(user.email));
+
+setRole(user.id === ADMIN_UID ? 'admin' : 'member');
     }
 
     checkRole();
@@ -74,13 +89,15 @@ export function Shell({ children }: { children: ReactNode }) {
     } = supabase.auth.onAuthStateChange((_event, session) => {
       if (!mounted) return;
 
-      const user = session?.user;
+    const user = session?.user;
 
-      if (!user) {
-        setRole(null);
-      } else {
-        setRole(user.id === ADMIN_UID ? 'admin' : 'member');
-      }
+if (!user) {
+  setRole(null);
+  setAccountName('Anggota SPKA');
+} else {
+  setAccountName(getAccountName(user.email));
+  setRole(user.id === ADMIN_UID ? 'admin' : 'member');
+}
     });
 
     return () => {
@@ -90,29 +107,25 @@ export function Shell({ children }: { children: ReactNode }) {
   }, []);
 
   // LOGOUT
-  async function logout() {
-    await createClient().auth.signOut();
-    setRole(null);
-    router.push('/login');
-    router.refresh();
-  }
-
+async function logout() {
+  await createClient().auth.signOut();
+  setRole(null);
+  setAccountName('Anggota SPKA');
+  router.push('/login');
+  router.refresh();
+}
   // PEMISAHAN MENU
   const navigation =
     role === 'admin' ? adminNav : memberNav;
 
-  const roleLabel =
-    role === 'admin'
-      ? 'Administrator'
-      : 'Anggota SPKA';
+
 
   const roleDescription =
     role === 'admin'
       ? 'Akses penuh pengelolaan organisasi'
       : 'Akses informasi keanggotaan pribadi';
 
-  const roleInitial =
-    role === 'admin' ? 'A' : 'M';
+const roleInitial = accountName.charAt(0).toUpperCase();
 
   return (
     <div className="min-h-screen md:flex">
@@ -197,7 +210,7 @@ export function Shell({ children }: { children: ReactNode }) {
 
               <div>
                 <div className="text-sm font-semibold text-white">
-                  {role === null ? 'Memuat akun...' : roleLabel}
+                  {role === null ? 'Memuat akun...' : accountName}
                 </div>
 
                 <div className="text-xs text-slate-400">
@@ -257,7 +270,7 @@ export function Shell({ children }: { children: ReactNode }) {
 
             <div className="hidden text-right sm:block">
               <div className="text-xs font-bold text-[#0B2948]">
-                {role === null ? 'Memuat akun...' : roleLabel}
+                {role === null ? 'Memuat akun...' : accountName}
               </div>
 
               <div className="text-[10px] text-slate-400">
