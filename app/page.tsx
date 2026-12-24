@@ -652,15 +652,17 @@ export default function Home() {
               </div>
             </div>
 
-            {/* LOGIN */}
-           <Link
-  href="/login"
-  className="group inline-flex w-fit items-center gap-2 rounded-lg border border-white/30 px-4 py-2.5 text-xs font-bold text-[#FFD0A8] transition-all duration-300 ease-out hover:-translate-y-1 hover:border-white hover:bg-white hover:text-[#007EAD] hover:shadow-lg sm:text-sm"
+           {/* LOGIN ADMIN */}
+<Link
+  href="/login/admin"
+  className="group inline-flex w-fit items-center gap-2 text-xs font-semibold text-white/70 transition-colors duration-300 hover:text-[#FFD0A8] sm:text-sm"
 >
-  Login Anggota
-  <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
+  Login Admin
+  <ArrowRight
+    size={15}
+    className="transition-transform duration-300 group-hover:translate-x-1"
+  />
 </Link>
-
           </div>
 
           <div className="my-6 h-px bg-white/15" />
