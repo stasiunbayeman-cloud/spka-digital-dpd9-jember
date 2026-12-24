@@ -84,16 +84,11 @@ export async function middleware(request: NextRequest) {
   const isAdmin = user?.id === ADMIN_USER_ID;
 
   // Dashboard Anggota.
+  // Admin dan anggota biasa boleh membuka portal anggota.
   if (isMemberDashboard) {
     if (!user) {
       return NextResponse.redirect(
         new URL('/login', request.url)
-      );
-    }
-
-    if (isAdmin) {
-      return NextResponse.redirect(
-        new URL('/dashboard', request.url)
       );
     }
 
