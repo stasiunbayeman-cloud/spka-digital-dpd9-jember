@@ -67,61 +67,48 @@ async function sendOtp(
 }
 
 
-  async function verifyOtp(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
+ async function verifyOtp(e: React.FormEvent<HTMLFormElement>) {
+  e.preventDefault();
 
-    if (busy) return;
+  if (busy) return;
 
-    setBusy(true);
-    setError('');
-    setMessage('');
+  setBusy(true);
+  setError('');
+  setMessage('');
 
-    try {
-      const supabase = createClient();
+  try {
+    const supabase = createClient();
 
-      const { error } = await supabase.auth.verifyOtp({
-        email: email.trim(),
-        token: token.trim(),
-        type: 'email',
-      });
+    const { error } = await supabase.auth.verifyOtp({
+      email: email.trim(),
+      token: token.trim(),
+      type: 'email',
+    });
 
-      if (error) {
-        setError(
-          'Kode OTP salah atau sudah kedaluwarsa. Silakan coba lagi.'
-        );
-        setBusy(false);
-        return;
-      }
-
-      setMessage('Verifikasi berhasil. Mengalihkan ke dashboard...');
-
-      // Pertahankan status loading sampai dashboard terbuka.
-      window.location.replace('/anggota/dashboard');
-
-    } catch (err) {
+    if (error) {
       setError(
-        err instanceof Error
-          ? err.message
-          : 'Terjadi kesalahan saat memverifikasi OTP.'
+        'Kode OTP salah atau sudah kedaluwarsa. Silakan coba lagi.'
       );
-
       setBusy(false);
+      return;
     }
-  }
 
+    setMessage('Verifikasi berhasil. Mengalihkan ke dashboard...');
 
     router.replace('/anggota/dashboard');
-router.refresh();
-    } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : 'Terjadi kesalahan saat memverifikasi OTP.'
-      );
-    } finally {
-      setBusy(false);
-    }
+    router.refresh();
+
+  } catch (err) {
+    setError(
+      err instanceof Error
+        ? err.message
+        : 'Terjadi kesalahan saat memverifikasi OTP.'
+    );
+    setBusy(false);
   }
+}
+
+  
 
 
 return (
