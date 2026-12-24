@@ -143,8 +143,14 @@ const [
       <div className="space-y-7 pb-8">
 
         {/* HERO */}
-        <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0B2948] via-[#10466D] to-[#008FC5] p-6 text-white shadow-xl md:p-8">
-          <div className="pointer-events-none absolute -right-12 -top-20 h-72 w-72 rounded-full border-[35px] border-white/5" />
+       <section
+  className="relative isolate overflow-hidden rounded-2xl p-5 text-white shadow-[0_18px_50px_rgba(11,41,72,0.18)] sm:rounded-3xl sm:p-8"
+  style={{
+    background:
+      "linear-gradient(135deg, #0B2948 0%, #10466D 52%, #008FC5 100%)",
+  }}
+>
+        <div className="pointer-events-none absolute -right-12 -top-20 h-72 w-72 rounded-full border-[35px] border-white/5" />
           <div className="pointer-events-none absolute -bottom-28 right-36 h-64 w-64 rounded-full bg-white/5 blur-2xl" />
 
           <div className="relative z-10 flex flex-wrap items-center justify-between gap-6">
