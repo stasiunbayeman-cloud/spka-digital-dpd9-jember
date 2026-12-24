@@ -66,6 +66,7 @@ async function sendOtp(
   }
 }
 
+
   async function verifyOtp(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
@@ -85,9 +86,29 @@ async function sendOtp(
       });
 
       if (error) {
-        setError('Kode OTP salah atau sudah kedaluwarsa. Silakan coba lagi.');
+        setError(
+          'Kode OTP salah atau sudah kedaluwarsa. Silakan coba lagi.'
+        );
+        setBusy(false);
         return;
       }
+
+      setMessage('Verifikasi berhasil. Mengalihkan ke dashboard...');
+
+      // Pertahankan status loading sampai dashboard terbuka.
+      window.location.replace('/anggota/dashboard');
+
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : 'Terjadi kesalahan saat memverifikasi OTP.'
+      );
+
+      setBusy(false);
+    }
+  }
+
 
     router.replace('/anggota/dashboard');
 router.refresh();
