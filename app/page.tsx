@@ -3,6 +3,7 @@ import Link from 'next/link';
 import SiteHeader from './site-header';
 import NewsSlider from './news-slider';
 import ScrollReveal from './scroll-reveal';
+import FlyerCarousel from "@/components/flyer-carousel";
 import {
   ArrowRight,
   TrainFront,
@@ -371,61 +372,8 @@ export default function Home() {
           <ArrowRight size={17} />
         </div>
       </div>
-
-      {/* GALERI FLYER */}
-      <div className="mt-7 grid grid-cols-1 gap-4 sm:mt-10 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
-
-        {[
-       
-{
-  image: "/birthday-ali-alfandi.JPG",
-  title: "Selamat Ulang Tahun Ali Alfandi",
-  category: "UCAPAN ORGANISASI",
-},
-{
-  image: "/posko-nataru-2026-2027.JPG",
-  title: "Selamat Bertugas Posko Nataru 2026/2027",
-  category: "KEGIATAN ORGANISASI",
-},
-{
-  image: "/apresiasi-pt-kai.JPG",
-  title: "Terima Kasih Keluarga Besar PT KAI",
-  category: "APRESIASI ORGANISASI",
-},
-
-        ].map((item) => (
-          <a
-            key={item.image}
-            href={item.image}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group overflow-hidden rounded-2xl border border-white/15 bg-white/10 transition-all duration-500 hover:-translate-y-1 hover:border-white/40 hover:shadow-2xl"
-          >
-            <div className="relative flex aspect-[4/5] items-center justify-center overflow-hidden bg-white/10">
-              <img
-                src={item.image}
-                alt={item.title}
-                className="h-full w-full object-contain transition duration-700 group-hover:scale-[1.03]"
-              />
-
-              <div className="absolute bottom-3 right-3 rounded-full bg-[#005B82]/90 px-3 py-2 text-[10px] font-bold text-white shadow-lg">
-                Klik untuk memperbesar
-              </div>
-            </div>
-
-            <div className="p-4 sm:p-5">
-              <span className="text-[9px] font-black tracking-wider text-[#FFD0A8] sm:text-[10px]">
-                {item.category}
-              </span>
-
-              <h3 className="mt-2 text-sm font-black leading-6 text-white sm:text-base">
-                {item.title}
-              </h3>
-            </div>
-          </a>
-        ))}
-
-      </div>
+      {/* FLYER CAROUSEL */}
+<FlyerCarousel />
 
     </div>
   </section>
