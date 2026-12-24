@@ -1,18 +1,70 @@
 
+import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import { Shell } from '@/components/shell';
 import {
-  ShieldCheck,
-  UserRound,
-  CreditCard,
-  FileText,
-  Clock3,
-  Mail,
-  ArrowUpRight,
+  Users,
+  UserCheck,
+  UserRoundPlus,
+  ArrowLeftRight,
+  MapPin,
   Building2,
-  LockKeyhole,
+  Clock3,
+  ArrowUpRight,
+  ChartNoAxesCombined,
+  Network,
+  CreditCard,
+  Mail,
 } from 'lucide-react';
+
+const DPCS = [
+  { name: 'Jember', zone: 'ZONA TENGAH', icon: MapPin },
+  { name: 'Ketapang', zone: 'ZONA TIMUR', icon: MapPin },
+  { name: 'Kantor Daop', zone: 'ZONA TENGAH', icon: Building2 },
+  { name: 'Probolinggo', zone: 'ZONA BARAT', icon: Building2 },
+  { name: 'Kalisat', zone: 'ZONA TIMUR', icon: MapPin },
+  { name: 'Kalibaru', zone: 'ZONA TIMUR', icon: MapPin },
+  { name: 'Pasuruan', zone: 'ZONA BARAT', icon: MapPin },
+  { name: 'Tanggul', zone: 'ZONA BARAT', icon: Clock3 },
+];
+
+function normalize(value: string | null | undefined) {
+  return (value || '').trim().toLowerCase();
+}
+
+function StatCard({
+  title,
+  value,
+  description,
+  icon: Icon,
+  color,
+  background,
+}: {
+  title: string;
+  value: number;
+  description: string;
+  icon: React.ElementType;
+  color: string;
+  background: string;
+}) {
+  return (
+    <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-md">
+      <div className="flex items-start justify-between">
+        <div>
+          <p className="text-xs font-medium text-slate-500">{title}</p>
+          <p className="mt-3 text-3xl font-extrabold tracking-tight text-[#0B2948]">
+            {value.toLocaleString('id-ID')}
+          </p>
+          <p className="mt-2 text-[11px] text-slate-400">{description}</p>
+        </div>
+        <div className={`rounded-2xl p-3 ${background} ${color}`}>
+          <Icon size={23} />
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export default async function AnggotaDashboard() {
   const supabase = await createClient();
@@ -23,262 +75,417 @@ export default async function AnggotaDashboard() {
 
   if (!user) redirect('/login');
 
+  const [
+    { data: membersData },
+    { count: pendingTransfers, error: transferError },
+  ] = await Promise.all([
+    supabase
+      .from('members')
+      .select('nama, nomor_anggota, dpc, status, created_at')
+      .order('created_at', { ascending: false }),
+
+    supabase
+      .from('transfers')
+      .select('id', { count: 'exact', head: true })
+      .eq('status', 'pending'),
+  ]);
+
+  const members = membersData || [];
+
+  const total = members.length;
+  const active = members.filter(
+    (member) => normalize(member.status) === 'aktif'
+  ).length;
+  const candidate = members.filter(
+    (member) => normalize(member.status) === 'calon'
+  ).length;
+  const inactive = members.filter(
+    (member) => normalize(member.status) === 'nonaktif'
+  ).length;
+
+  const dpcStats = DPCS.map((dpc) => {
+    const count = members.filter(
+      (member) => normalize(member.dpc) === normalize(dpc.name)
+    ).length;
+
+    return {
+      ...dpc,
+      count,
+      percentage: total > 0 ? (count / total) * 100 : 0,
+    };
+  });
+
+  const latestMembers = members.slice(0, 5);
+
+  const activePercent = total > 0 ? (active / total) * 100 : 0;
+  const candidatePercent = total > 0 ? (candidate / total) * 100 : 0;
+  const inactivePercent = total > 0 ? (inactive / total) * 100 : 0;
+
+  const donutBackground =
+    total > 0
+      ? `conic-gradient(#0097CC 0% ${activePercent}%, #FF9800 ${activePercent}% ${activePercent + candidatePercent}%, #94A3B8 ${activePercent + candidatePercent}% 100%)`
+      : '#E2E8F0';
+
   const email = user.email || 'Anggota SPKA';
-
-  const initial = email.charAt(0).toUpperCase();
-
-  const cards = [
-    {
-      title: 'Status Akses',
-      value: 'Terverifikasi',
-      description: 'Login OTP berhasil',
-      icon: ShieldCheck,
-      color: 'text-emerald-600',
-      bg: 'bg-emerald-50',
-      accent: 'bg-emerald-500',
-    },
-    {
-      title: 'Portal Keanggotaan',
-      value: 'SPKA Digital',
-      description: 'DPD 9 Jember',
-      icon: CreditCard,
-      color: 'text-[#008FC5]',
-      bg: 'bg-sky-50',
-      accent: 'bg-[#008FC5]',
-    },
-    {
-      title: 'Keamanan Akun',
-      value: 'Terlindungi',
-      description: 'Autentikasi email OTP',
-      icon: LockKeyhole,
-      color: 'text-indigo-600',
-      bg: 'bg-indigo-50',
-      accent: 'bg-indigo-500',
-    },
-  ];
 
   return (
     <Shell>
       <div className="space-y-7 pb-8">
 
-        {/* HERO */}
-        <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0B2948] via-[#10466D] to-[#008FC5] p-7 text-white shadow-xl md:p-9">
-          <div className="pointer-events-none absolute -right-12 -top-20 h-72 w-72 rounded-full border-[35px] border-white/10" />
-          <div className="pointer-events-none absolute -bottom-28 right-36 h-64 w-64 rounded-full bg-white/5" />
-
-          <div className="relative z-10 flex flex-wrap items-center justify-between gap-6">
-            <div className="max-w-2xl">
-              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[10px] font-bold tracking-[0.2em] text-sky-100">
-                <span className="h-2 w-2 rounded-full bg-sky-300" />
-                MEMBER DASHBOARD
-              </div>
-
-              <h1 className="text-3xl font-extrabold tracking-tight md:text-4xl">
-                Dashboard Anggota
-              </h1>
-
-              <p className="mt-3 max-w-xl text-sm leading-6 text-blue-100">
-                Selamat datang di Sistem Informasi Keanggotaan
-                Serikat Pekerja Kereta Api Daerah Operasi 9 Jember.
-              </p>
-
-              <div className="mt-5 inline-flex max-w-full items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-3 py-2.5 text-xs font-medium text-white">
-                <Mail size={15} className="shrink-0 text-sky-200" />
-                <span className="break-all">{email}</span>
-              </div>
+        {/* HEADER */}
+        <section className="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <div className="mb-2 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-[#008FC5]">
+              <Network size={15} />
+              Member Overview
             </div>
+            <h1 className="text-2xl font-extrabold tracking-tight text-[#0B2948]">
+              Dashboard Anggota
+            </h1>
+            <p className="mt-1 text-sm text-slate-500">
+              Informasi keanggotaan SPKA Daerah Operasi 9 Jember.
+            </p>
+          </div>
 
-            <div className="hidden h-28 w-28 items-center justify-center rounded-3xl border border-white/20 bg-white/10 text-5xl font-black text-white shadow-lg sm:flex">
-              {initial}
+          <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-sm">
+            <div className="grid h-9 w-9 place-items-center rounded-full bg-sky-50 text-[#008FC5]">
+              <Mail size={17} />
+            </div>
+            <div className="max-w-[210px]">
+              <p className="text-[10px] font-semibold uppercase text-slate-400">
+                Akun Anggota
+              </p>
+              <p className="truncate text-xs font-bold text-[#0B2948]">
+                {email}
+              </p>
             </div>
           </div>
         </section>
 
-        {/* SECTION TITLE */}
+        {/* STATISTICS */}
+        <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <StatCard
+            title="Total Anggota"
+            value={total}
+            description="Seluruh anggota terdaftar"
+            icon={Users}
+            color="text-[#008FC5]"
+            background="bg-sky-50"
+          />
+          <StatCard
+            title="Anggota Aktif"
+            value={active}
+            description="Keanggotaan aktif"
+            icon={UserCheck}
+            color="text-emerald-600"
+            background="bg-emerald-50"
+          />
+          <StatCard
+            title="Calon Anggota"
+            value={candidate}
+            description="Dalam proses keanggotaan"
+            icon={UserRoundPlus}
+            color="text-orange-500"
+            background="bg-orange-50"
+          />
+          <StatCard
+            title="Mutasi Tertunda"
+            value={pendingTransfers ?? 0}
+            description={
+              transferError
+                ? 'Data mutasi belum dapat diakses'
+                : 'Menunggu proses persetujuan'
+            }
+            icon={ArrowLeftRight}
+            color="text-indigo-600"
+            background="bg-indigo-50"
+          />
+        </section>
+
+        {/* DPC NETWORK */}
         <section>
-          <div className="mb-4">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#008FC5]">
-              Account Overview
-            </p>
-            <h2 className="mt-1 text-xl font-extrabold text-[#0B2948]">
-              Ringkasan Akun
-            </h2>
+          <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <div className="mb-1 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-[#008FC5]">
+                <Network size={15} />
+                Network Membership
+              </div>
+              <h2 className="text-xl font-extrabold text-[#0B2948]">
+                Sebaran Anggota per DPC
+              </h2>
+              <p className="mt-1 text-xs text-slate-500">
+                Pilih wilayah untuk melihat daftar anggota.
+              </p>
+            </div>
+
+            <Link
+              href="/anggota"
+              className="flex items-center gap-1 text-xs font-bold text-[#008FC5] hover:underline"
+            >
+              Lihat semua anggota <ArrowUpRight size={15} />
+            </Link>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            {cards.map((card) => {
-              const Icon = card.icon;
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            {dpcStats.map((dpc) => {
+              const Icon = dpc.icon;
 
               return (
-                <div
-                  key={card.title}
-                  className="group relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg"
+                <Link
+                  key={dpc.name}
+                  href={`/anggota?dpc=${encodeURIComponent(dpc.name)}`}
+                  className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
                 >
-                  <div className="flex items-start justify-between">
-                    <div>
-                      <p className="text-sm font-medium text-slate-500">
-                        {card.title}
-                      </p>
-                      <h3 className="mt-3 text-xl font-extrabold text-[#0B2948]">
-                        {card.value}
-                      </h3>
-                      <p className="mt-2 text-xs text-slate-400">
-                        {card.description}
-                      </p>
+                  <div className="absolute -right-3 -top-5 h-20 w-20 rounded-full bg-sky-50 transition group-hover:bg-sky-100" />
+
+                  <div className="relative">
+                    <div className="mb-5 flex items-start justify-between">
+                      <div className="rounded-xl bg-sky-100 p-3 text-[#008FC5]">
+                        <Icon size={21} />
+                      </div>
+                      <ArrowUpRight
+                        size={17}
+                        className="text-slate-300 transition group-hover:text-[#008FC5]"
+                      />
                     </div>
 
-                    <div className={`rounded-xl p-3 ${card.bg} ${card.color}`}>
-                      <Icon size={24} />
+                    <p className="text-[10px] font-bold tracking-wider text-slate-400">
+                      {dpc.zone}
+                    </p>
+
+                    <h3 className="mt-1 text-lg font-extrabold text-[#0B2948]">
+                      DPC {dpc.name}
+                    </h3>
+
+                    <div className="mt-3 flex items-end justify-between">
+                      <span className="text-3xl font-extrabold text-[#008FC5]">
+                        {dpc.count}
+                      </span>
+                      <span className="pb-1 text-[10px] text-slate-400">
+                        Anggota
+                      </span>
+                    </div>
+
+                    <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-slate-100">
+                      <div
+                        className="h-full rounded-full bg-[#008FC5]"
+                        style={{ width: `${dpc.percentage}%` }}
+                      />
+                    </div>
+
+                    <div className="mt-2 flex items-center justify-between text-[10px]">
+                      <span className="text-slate-400">
+                        {dpc.percentage.toFixed(1)}% dari total
+                      </span>
+                      <span className="font-bold text-[#008FC5]">
+                        Buka ›
+                      </span>
                     </div>
                   </div>
-
-                  <div className="mt-5 h-1 overflow-hidden rounded-full bg-slate-100">
-                    <div className={`h-full w-2/3 rounded-full ${card.accent}`} />
-                  </div>
-                </div>
+                </Link>
               );
             })}
           </div>
         </section>
 
-        {/* ACCOUNT INFORMATION */}
-        <section className="grid gap-5 xl:grid-cols-3">
-          <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm md:p-6 xl:col-span-2">
-            <div className="flex items-center gap-3 border-b border-slate-100 pb-5">
+        {/* CHARTS */}
+        <section className="grid gap-5 xl:grid-cols-2">
+
+          {/* MEMBERSHIP COMPOSITION */}
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <div className="flex items-center gap-3">
               <div className="rounded-xl bg-sky-50 p-3 text-[#008FC5]">
-                <UserRound size={22} />
+                <ChartNoAxesCombined size={21} />
               </div>
               <div>
                 <h2 className="font-extrabold text-[#0B2948]">
-                  Informasi Akun
+                  Komposisi Keanggotaan
                 </h2>
-                <p className="text-xs text-slate-400">
-                  Identitas akun yang sedang digunakan
+                <p className="text-[11px] text-slate-400">
+                  Persentase berdasarkan status anggota
                 </p>
               </div>
             </div>
 
-            <div className="grid gap-6 pt-6 sm:grid-cols-2">
-              <div>
-                <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                  Email Terdaftar
-                </p>
-                <p className="mt-2 break-all text-sm font-bold text-[#0B2948]">
-                  {email}
-                </p>
+            <div className="mt-7 flex flex-wrap items-center justify-around gap-7">
+              <div
+                className="relative grid h-44 w-44 shrink-0 place-items-center rounded-full"
+                style={{ background: donutBackground }}
+              >
+                <div className="grid h-28 w-28 place-items-center rounded-full bg-white shadow-inner">
+                  <div className="text-center">
+                    <p className="text-2xl font-extrabold text-[#0B2948]">
+                      {total}
+                    </p>
+                    <p className="text-[10px] text-slate-400">
+                      Total Anggota
+                    </p>
+                  </div>
+                </div>
               </div>
 
-              <div>
-                <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                  Metode Login
-                </p>
-                <p className="mt-2 text-sm font-bold text-[#0B2948]">
-                  Email One-Time Password
-                </p>
-              </div>
-
-              <div>
-                <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                  Status Sesi
-                </p>
-                <p className="mt-2 flex items-center gap-2 text-sm font-bold text-emerald-600">
-                  <span className="h-2 w-2 rounded-full bg-emerald-500" />
-                  Sedang Aktif
-                </p>
-              </div>
-
-              <div>
-                <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                  Organisasi
-                </p>
-                <p className="mt-2 text-sm font-bold text-[#0B2948]">
-                  SPKA DPD 9 Jember
-                </p>
+              <div className="min-w-[150px] flex-1 space-y-5">
+                {[
+                  {
+                    name: 'Aktif',
+                    value: active,
+                    percent: activePercent,
+                    color: 'bg-[#0097CC]',
+                  },
+                  {
+                    name: 'Calon',
+                    value: candidate,
+                    percent: candidatePercent,
+                    color: 'bg-orange-500',
+                  },
+                  {
+                    name: 'Nonaktif',
+                    value: inactive,
+                    percent: inactivePercent,
+                    color: 'bg-slate-400',
+                  },
+                ].map((item) => (
+                  <div key={item.name}>
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="flex items-center gap-2">
+                        <span className={`h-2.5 w-2.5 rounded-full ${item.color}`} />
+                        <span className="text-xs text-slate-600">
+                          {item.name}
+                        </span>
+                      </div>
+                      <div className="text-right">
+                        <p className="text-sm font-bold text-[#0B2948]">
+                          {item.value}
+                        </p>
+                        <p className="text-[10px] text-slate-400">
+                          {item.percent.toFixed(1)}%
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
 
-          {/* SECURITY CARD */}
-          <div className="relative overflow-hidden rounded-2xl bg-[#0B2948] p-6 text-white shadow-lg">
-            <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full border-[25px] border-white/5" />
-
-            <div className="relative">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/10 text-sky-300">
-                <ShieldCheck size={25} />
+          {/* DPC PERCENTAGE */}
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <div className="flex items-center gap-3">
+              <div className="rounded-xl bg-indigo-50 p-3 text-indigo-600">
+                <ChartNoAxesCombined size={21} />
               </div>
+              <div>
+                <h2 className="font-extrabold text-[#0B2948]">
+                  Persentase per DPC
+                </h2>
+                <p className="text-[11px] text-slate-400">
+                  Kontribusi setiap DPC terhadap total anggota
+                </p>
+              </div>
+            </div>
 
-              <h2 className="mt-5 text-lg font-extrabold">
-                Keamanan Akun
+            <div className="mt-7 space-y-5">
+              {dpcStats.map((dpc) => (
+                <div key={dpc.name}>
+                  <div className="mb-2 flex items-center justify-between gap-3">
+                    <span className="text-xs text-slate-600">
+                      {dpc.name}
+                    </span>
+                    <span className="text-xs font-bold text-[#0B2948]">
+                      {dpc.count} · {dpc.percentage.toFixed(1)}%
+                    </span>
+                  </div>
+
+                  <div className="h-2 overflow-hidden rounded-full bg-slate-100">
+                    <div
+                      className="h-full rounded-full bg-[#008FC5] transition-all"
+                      style={{ width: `${dpc.percentage}%` }}
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* LATEST MEMBERS */}
+        <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 p-5">
+            <div>
+              <h2 className="font-extrabold text-[#0B2948]">
+                Anggota Terbaru
               </h2>
-
-              <p className="mt-3 text-sm leading-6 text-slate-300">
-                Akses portal menggunakan sistem verifikasi OTP
-                melalui email untuk membantu menjaga keamanan akun.
+              <p className="mt-1 text-[11px] text-slate-400">
+                Lima anggota terakhir yang ditambahkan.
               </p>
-
-              <div className="mt-6 flex items-center gap-2 border-t border-white/10 pt-5 text-xs font-semibold text-sky-200">
-                <Clock3 size={15} />
-                Autentikasi berhasil
-              </div>
             </div>
+
+            <Link
+              href="/anggota"
+              className="flex items-center gap-1 text-xs font-bold text-[#008FC5] hover:underline"
+            >
+              Lihat Semua <ArrowUpRight size={15} />
+            </Link>
+          </div>
+
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[600px] text-left">
+              <thead className="bg-slate-50">
+                <tr className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                  <th className="px-5 py-4">Nama Anggota</th>
+                  <th className="px-5 py-4">NIPP</th>
+                  <th className="px-5 py-4">DPC</th>
+                  <th className="px-5 py-4">Status</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                {latestMembers.length > 0 ? (
+                  latestMembers.map((member, index) => (
+                    <tr
+                      key={`${member.nomor_anggota || member.nama}-${index}`}
+                      className="text-xs transition hover:bg-sky-50/50"
+                    >
+                      <td className="px-5 py-4 font-bold text-[#0B2948]">
+                        {member.nama}
+                      </td>
+                      <td className="px-5 py-4 text-slate-500">
+                        {member.nomor_anggota || '-'}
+                      </td>
+                      <td className="px-5 py-4 text-slate-500">
+                        {member.dpc || '-'}
+                      </td>
+                      <td className="px-5 py-4">
+                        <span
+                          className={`inline-flex rounded-full px-2.5 py-1 text-[10px] font-bold ${
+                            normalize(member.status) === 'aktif'
+                              ? 'bg-emerald-50 text-emerald-600'
+                              : normalize(member.status) === 'calon'
+                                ? 'bg-orange-50 text-orange-600'
+                                : 'bg-slate-100 text-slate-500'
+                          }`}
+                        >
+                          {member.status || 'Belum ada status'}
+                        </span>
+                      </td>
+                    </tr>
+                  ))
+                ) : (
+                  <tr>
+                    <td
+                      colSpan={4}
+                      className="px-5 py-10 text-center text-xs text-slate-400"
+                    >
+                      Belum ada data anggota.
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
           </div>
         </section>
 
-        {/* QUICK INFORMATION */}
-        <section>
-          <div className="mb-4">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#008FC5]">
-              Member Services
-            </p>
-            <h2 className="mt-1 text-xl font-extrabold text-[#0B2948]">
-              Layanan Portal Anggota
-            </h2>
-          </div>
-
-          <div className="grid gap-4 md:grid-cols-2">
-            <a
-              href="/kartu"
-              className="group flex items-center justify-between rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-sky-200 hover:shadow-lg"
-            >
-              <div className="flex items-center gap-4">
-                <div className="rounded-xl bg-sky-50 p-3 text-[#008FC5]">
-                  <CreditCard size={23} />
-                </div>
-                <div>
-                  <h3 className="font-bold text-[#0B2948]">
-                    Kartu Anggota
-                  </h3>
-                  <p className="mt-1 text-xs text-slate-400">
-                    Lihat layanan kartu keanggotaan
-                  </p>
-                </div>
-              </div>
-              <ArrowUpRight size={19} className="text-slate-400 transition group-hover:text-[#008FC5]" />
-            </a>
-
-            <a
-              href="/"
-              className="group flex items-center justify-between rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-sky-200 hover:shadow-lg"
-            >
-              <div className="flex items-center gap-4">
-                <div className="rounded-xl bg-indigo-50 p-3 text-indigo-600">
-                  <Building2 size={23} />
-                </div>
-                <div>
-                  <h3 className="font-bold text-[#0B2948]">
-                    Website Organisasi
-                  </h3>
-                  <p className="mt-1 text-xs text-slate-400">
-                    Informasi resmi SPKA DPD 9 Jember
-                  </p>
-                </div>
-              </div>
-              <ArrowUpRight size={19} className="text-slate-400 transition group-hover:text-[#008FC5]" />
-            </a>
-          </div>
-        </section>
-
-        <footer className="border-t border-slate-200 pt-6 text-center text-xs text-slate-400">
+        {/* FOOTER */}
+        <footer className="border-t border-slate-200 pt-5 text-center text-[11px] text-slate-400">
           © {new Date().getFullYear()} SPKA Digital — DPD 9 Jember
           <p className="mt-1">
             Sistem Informasi Keanggotaan Digital
