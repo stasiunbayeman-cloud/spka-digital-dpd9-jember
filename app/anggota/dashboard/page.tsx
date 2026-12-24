@@ -72,7 +72,12 @@ function StatCard({
 export default async function AnggotaDashboard({
   searchParams,
 }: {
-  searchParams: Promise<{ dpc?: string; q?: string; semua?: string }>;
+  searchParams: Promise<{
+  dpc?: string;
+  q?: string;
+  semua?: string;
+  page?: string;
+}>;
 }) {
   const params = await searchParams;
  const selectedDpc = params.dpc || '';
@@ -86,9 +91,40 @@ const showAllMembers = params.semua === '1';
 
   if (!user) redirect('/login');
 
+  // PENGATURAN PAGINATION
+  const pageSize = 25;
+  const currentPage = Math.max(
+    1,
+    Number.parseInt(params.page || '1', 10) || 1
+  );
+
+  const searchTerm = searchQuery.trim().replace(/[(),]/g, ' ');
+
+  let membersPageQuery = supabase
+    .from('members')
+    .select('nama, nomor_anggota, dpc, status, created_at', {
+      count: 'exact',
+    })
+    .order('created_at', { ascending: false })
+    .range(
+      (currentPage - 1) * pageSize,
+      currentPage * pageSize - 1
+    );
+
+  if (selectedDpc) {
+    membersPageQuery = membersPageQuery.ilike('dpc', selectedDpc);
+  }
+
+  if (searchTerm) {
+    membersPageQuery = membersPageQuery.or(
+      `nama.ilike.%${searchTerm}%,nomor_anggota.ilike.%${searchTerm}%`
+    );
+  }
+
   const [
     { data: membersData },
     { count: pendingTransfers, error: transferError },
+    { data: paginatedMembersData, count: filteredCount },
   ] = await Promise.all([
     supabase
       .from('members')
@@ -99,24 +135,18 @@ const showAllMembers = params.semua === '1';
       .from('transfers')
       .select('id', { count: 'exact', head: true })
       .eq('status', 'pending'),
-  ]);
 
+    membersPageQuery,
+  ]);
    const members = membersData || [];
 
-   const keyword = normalize(searchQuery);
-
-  const filteredMembers = members.filter((member) => {
-    const matchesDpc =
-      !selectedDpc ||
-      normalize(member.dpc) === normalize(selectedDpc);
-
-    const matchesSearch =
-      !keyword ||
-      normalize(member.nama).includes(keyword) ||
-      normalize(member.nomor_anggota).includes(keyword);
-
-    return matchesDpc && matchesSearch;
-  });
+  // DATA ANGGOTA SESUAI HALAMAN
+  const filteredMembers = paginatedMembersData || [];
+  const totalFilteredMembers = filteredCount ?? 0;
+  const totalPages = Math.max(
+    1,
+    Math.ceil(totalFilteredMembers / pageSize)
+  );
 
   const total = members.length;
   const active = members.filter(
@@ -152,7 +182,18 @@ const showAllMembers = params.semua === '1';
       ? `conic-gradient(#0097CC 0% ${activePercent}%, #FF9800 ${activePercent}% ${activePercent + candidatePercent}%, #94A3B8 ${activePercent + candidatePercent}% 100%)`
       : '#E2E8F0';
 
-  const email = user.email || 'Anggota SPKA';
+    const email = user.email || 'Anggota SPKA';  
+  const buildPageHref = (targetPage: number) => {
+    const query = new URLSearchParams();
+
+    if (selectedDpc) query.set('dpc', selectedDpc);
+    if (searchQuery) query.set('q', searchQuery);
+    if (showAllMembers) query.set('semua', '1');
+
+    query.set('page', String(targetPage));
+
+    return `/anggota/dashboard?${query.toString()}#daftar-anggota`;
+  };
 
   return (
     <Shell mode="member">
@@ -227,39 +268,79 @@ const showAllMembers = params.semua === '1';
             background="bg-indigo-50"
           />
         </section>
-        {/* PENCARIAN SELURUH ANGGOTA */}
-        {!selectedDpc && (
-          <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
-            <h2 className="font-extrabold text-[#0B2948]">
-              Cari Anggota SPKA
-            </h2>
+      
+{/* PENCARIAN ANGGOTA */}
+<section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+  <div className="mb-3">
+    <h2 className="font-extrabold text-[#0B2948]">
+      {selectedDpc
+        ? `Cari Anggota DPC ${selectedDpc}`
+        : 'Cari Anggota SPKA'}
+    </h2>
 
-            <p className="mt-1 text-xs text-slate-500">
-              Cari anggota dari seluruh wilayah DPC berdasarkan nama atau NIPP.
-            </p>
+    <p className="mt-1 text-xs text-slate-500">
+      Cari berdasarkan nama atau nomor anggota.
+      {selectedDpc
+        ? ` Pencarian dibatasi untuk DPC ${selectedDpc}.`
+        : ' Pencarian mencakup seluruh wilayah DPC.'}
+    </p>
+  </div>
 
-            <form
-              action="/anggota/dashboard#daftar-anggota"
-              method="GET"
-              className="mt-4 flex flex-col gap-2 sm:flex-row"
-            >
-              <input
-                type="search"
-                name="q"
-                defaultValue={searchQuery}
-                placeholder="Masukkan nama atau nomor anggota..."
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700 outline-none transition focus:border-[#008FC5] focus:bg-white focus:ring-2 focus:ring-sky-100"
-              />
+  <form
+    action="/anggota/dashboard#daftar-anggota"
+    method="GET"
+    className="flex flex-col gap-2 sm:flex-row"
+  >
+    {selectedDpc && (
+      <input
+        type="hidden"
+        name="dpc"
+        value={selectedDpc}
+      />
+    )}
 
-              <button
-                type="submit"
-                className="rounded-xl bg-[#008FC5] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#0076A5]"
-              >
-                Cari Anggota
-              </button>
-            </form>
-          </section>
-        )}
+    {showAllMembers && (
+      <input
+        type="hidden"
+        name="semua"
+        value="1"
+      />
+    )}
+
+    <input
+      type="search"
+      name="q"
+      defaultValue={searchQuery}
+      placeholder="Masukkan nama atau nomor anggota..."
+      className="min-w-0 flex-1 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700 outline-none transition focus:border-[#008FC5] focus:bg-white focus:ring-2 focus:ring-sky-100"
+    />
+
+    <div className="flex gap-2">
+      <button
+        type="submit"
+        className="flex-1 rounded-xl bg-[#008FC5] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#0076A5] sm:flex-none"
+      >
+        Cari Anggota
+      </button>
+
+      {searchQuery && (
+        <Link
+          href={
+            selectedDpc
+              ? `/anggota/dashboard?dpc=${encodeURIComponent(selectedDpc)}`
+              : showAllMembers
+                ? '/anggota/dashboard?semua=1'
+                : '/anggota/dashboard'
+          }
+          className="inline-flex items-center justify-center rounded-xl border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-500 hover:bg-slate-50"
+        >
+          Reset
+        </Link>
+      )}
+    </div>
+  </form>
+</section>
+
               {/* DPC NETWORK */}
         <section>
           <div className="mb-4 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-end">
@@ -364,63 +445,13 @@ const showAllMembers = params.semua === '1';
     ? 'Hasil Pencarian Seluruh Anggota'
     : 'Seluruh Anggota SPKA'}
       </h2>
-           <p className="mt-1 text-[11px] text-slate-400">
-       {selectedDpc
-  ? `Menampilkan ${filteredMembers.length} anggota dari DPC ${selectedDpc}.`
-  : searchQuery
-    ? `Menampilkan ${filteredMembers.length} hasil pencarian dari seluruh DPC.`
-    : `Menampilkan seluruh ${filteredMembers.length} anggota SPKA.`}
-      </p>
-   
-<form
-  action="/anggota/dashboard"
-  method="GET"
-  className="mt-4 flex flex-col gap-2 sm:flex-row"
->
-  {selectedDpc && (
-    <input
-      type="hidden"
-      name="dpc"
-      value={selectedDpc}
-    />
-  )}
-{showAllMembers && (
-  <input
-    type="hidden"
-    name="semua"
-    value="1"
-  />
-)}
-  <input
-    type="search"
-    name="q"
-    defaultValue={searchQuery}
-    placeholder="Cari nama atau nomor anggota..."
-    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700 outline-none transition focus:border-[#008FC5] focus:bg-white focus:ring-2 focus:ring-sky-100"
-  />
-
-  <button
-    type="submit"
-    className="rounded-xl bg-[#008FC5] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#0076A5]"
-  >
-    Cari Anggota
-  </button>
-
-  {searchQuery && (
-    <Link
-     href={
-  selectedDpc
-    ? `/anggota/dashboard?dpc=${encodeURIComponent(selectedDpc)}#daftar-anggota`
-    : showAllMembers
-      ? '/anggota/dashboard?semua=1#daftar-anggota'
-      : '/anggota/dashboard'
-}
-      className="inline-flex items-center justify-center rounded-xl border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-500 hover:bg-slate-50"
-    >
-      Reset
-    </Link>
-  )}
-</form>
+                     <p className="mt-1 text-[11px] text-slate-400">
+              {selectedDpc
+                ? `Menampilkan ${totalFilteredMembers} anggota dari DPC ${selectedDpc}.`
+                : searchQuery
+                  ? `Menampilkan ${totalFilteredMembers} hasil pencarian dari seluruh DPC.`
+                  : `Menampilkan seluruh ${totalFilteredMembers} anggota SPKA.`}
+            </p>
 
   <Link
   href="/anggota/dashboard?semua=1#daftar-anggota"
@@ -449,7 +480,7 @@ const showAllMembers = params.semua === '1';
                 className="text-xs transition hover:bg-sky-50/50"
               >
                 <td className="px-4 py-3 text-slate-400">
-                  {index + 1}
+                                   {(currentPage - 1) * pageSize + index + 1}
                 </td>
                 <td className="px-4 py-3 font-bold text-[#0B2948]">
                   {member.nama}
@@ -470,17 +501,69 @@ const showAllMembers = params.semua === '1';
                     colSpan={4}
                     className="px-5 py-10 text-center text-xs text-slate-400"
                   >
-                    {searchQuery
+                                       {searchQuery
                       ? `Tidak ditemukan anggota dengan kata kunci "${searchQuery}".`
-                      : `Belum ada anggota pada DPC ${selectedDpc}.`}
+                      : selectedDpc
+                        ? `Belum ada anggota pada DPC ${selectedDpc}.`
+                        : 'Belum ada data anggota.'}
                   </td>
                 </tr>
               )}
         </tbody>
       </table>
-    </div>
+     </div>
+
+    {/* PAGINATION */}
+    {totalFilteredMembers > 0 && (
+      <div className="flex flex-col gap-3 border-t border-slate-100 p-4 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-xs text-slate-500">
+          Menampilkan{' '}
+          {(currentPage - 1) * pageSize + 1}
+          {'–'}
+          {Math.min(
+            currentPage * pageSize,
+            totalFilteredMembers
+          )}
+          {' dari '}
+          {totalFilteredMembers} anggota
+        </p>
+
+        <div className="flex items-center justify-between gap-3 sm:justify-end">
+          {currentPage > 1 ? (
+            <Link
+              href={buildPageHref(currentPage - 1)}
+              className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-[#008FC5] transition hover:bg-sky-50"
+            >
+              ← Sebelumnya
+            </Link>
+          ) : (
+            <span className="rounded-lg border border-slate-100 px-3 py-2 text-xs text-slate-300">
+              ← Sebelumnya
+            </span>
+          )}
+
+          <span className="whitespace-nowrap text-xs font-bold text-[#0B2948]">
+            Halaman {currentPage} dari {totalPages}
+          </span>
+
+          {currentPage < totalPages ? (
+            <Link
+              href={buildPageHref(currentPage + 1)}
+              className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-[#008FC5] transition hover:bg-sky-50"
+            >
+              Berikutnya →
+            </Link>
+          ) : (
+            <span className="rounded-lg border border-slate-100 px-3 py-2 text-xs text-slate-300">
+              Berikutnya →
+            </span>
+          )}
+        </div>
+      </div>
+    )}
   </section>
 )}
+
         {/* CHARTS */}
         <section className="grid gap-5 xl:grid-cols-2">
 
@@ -612,7 +695,12 @@ const showAllMembers = params.semua === '1';
                 Lima anggota terakhir yang ditambahkan.
               </p>
             </div>
-
+<Link
+  href="/anggota/dashboard?semua=1#daftar-anggota"
+  className="flex items-center gap-1 text-xs font-bold text-[#008FC5] hover:underline"
+>
+  Lihat Semua <ArrowUpRight size={15} />
+</Link>
           </div>
 
           <div className="overflow-x-auto">
