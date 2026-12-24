@@ -10,7 +10,6 @@ import {
   CheckCircle2,
   LoaderCircle,
   Trash2,
-  Send,
   User,
 } from "lucide-react";
 
@@ -305,7 +304,7 @@ export default async function AspirasiAdminPage() {
 
                     <form
                       action={deleteAspirasi}
-                      onSubmit={undefined}
+                     
                       className="flex justify-end border-t border-gray-100 pt-3"
                     >
                       <input
