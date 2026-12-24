@@ -4,6 +4,7 @@ import { notFound, redirect } from "next/navigation";
 import { ArrowLeft, Download, FileText } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { Shell } from "@/components/shell";
+import PdfViewer from "@/components/pdf-viewer";
 
 export const dynamic = "force-dynamic";
 
@@ -101,11 +102,19 @@ export default async function RegulasiDetailPage({
               </p>
             </div>
           ) : (
-            <iframe
-              src={viewData.signedUrl}
-              title={document.judul}
-              className="h-[75vh] min-h-[600px] w-full bg-white"
-            />
+           {viewError || !viewData?.signedUrl ? (
+  <div className="p-10 text-center">
+    <FileText className="mx-auto mb-3 text-gray-400" size={40} />
+    <p className="font-semibold text-gray-700">
+      PDF belum dapat ditampilkan
+    </p>
+    <p className="mt-2 text-sm text-gray-500">
+      Silakan kembali beberapa saat lagi atau hubungi pengurus.
+    </p>
+  </div>
+) : (
+  <PdfViewer url={viewData.signedUrl} />
+)}
           )}
         </div>
 
