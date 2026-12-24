@@ -72,11 +72,12 @@ function StatCard({
 export default async function AnggotaDashboard({
   searchParams,
 }: {
-  searchParams: Promise<{ dpc?: string; q?: string }>;
+  searchParams: Promise<{ dpc?: string; q?: string; semua?: string }>;
 }) {
   const params = await searchParams;
-  const selectedDpc = params.dpc || '';
-  const searchQuery = params.q || '';
+ const selectedDpc = params.dpc || '';
+const searchQuery = params.q || '';
+const showAllMembers = params.semua === '1';
   const supabase = await createClient();
 
   const {
@@ -350,21 +351,25 @@ export default async function AnggotaDashboard({
           </div>
         </section>
 {/* DAFTAR ANGGOTA PER DPC */}
-{(selectedDpc || searchQuery) && (
+{(selectedDpc || searchQuery || showAllMembers) && (
   <section
     id="daftar-anggota"
     className="scroll-mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
   >
     <div className="border-b border-slate-100 p-4 sm:p-5">
             <h2 className="font-extrabold text-[#0B2948]">
-        {selectedDpc
-          ? `Daftar Anggota DPC ${selectedDpc}`
-          : 'Hasil Pencarian Seluruh Anggota'}
+       {selectedDpc
+  ? `Daftar Anggota DPC ${selectedDpc}`
+  : searchQuery
+    ? 'Hasil Pencarian Seluruh Anggota'
+    : 'Seluruh Anggota SPKA'}
       </h2>
            <p className="mt-1 text-[11px] text-slate-400">
-        {selectedDpc
-          ? `Menampilkan ${filteredMembers.length} anggota dari DPC ${selectedDpc}.`
-          : `Menampilkan ${filteredMembers.length} hasil pencarian dari seluruh DPC.`}
+       {selectedDpc
+  ? `Menampilkan ${filteredMembers.length} anggota dari DPC ${selectedDpc}.`
+  : searchQuery
+    ? `Menampilkan ${filteredMembers.length} hasil pencarian dari seluruh DPC.`
+    : `Menampilkan seluruh ${filteredMembers.length} anggota SPKA.`}
       </p>
    
 <form
@@ -379,7 +384,13 @@ export default async function AnggotaDashboard({
       value={selectedDpc}
     />
   )}
-
+{showAllMembers && (
+  <input
+    type="hidden"
+    name="semua"
+    value="1"
+  />
+)}
   <input
     type="search"
     name="q"
@@ -397,11 +408,13 @@ export default async function AnggotaDashboard({
 
   {searchQuery && (
     <Link
-      href={
-        selectedDpc
-          ? `/anggota/dashboard?dpc=${encodeURIComponent(selectedDpc)}#daftar-anggota`
-          : '/anggota/dashboard'
-      }
+     href={
+  selectedDpc
+    ? `/anggota/dashboard?dpc=${encodeURIComponent(selectedDpc)}#daftar-anggota`
+    : showAllMembers
+      ? '/anggota/dashboard?semua=1#daftar-anggota'
+      : '/anggota/dashboard'
+}
       className="inline-flex items-center justify-center rounded-xl border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-500 hover:bg-slate-50"
     >
       Reset
@@ -409,12 +422,12 @@ export default async function AnggotaDashboard({
   )}
 </form>
 
-      <Link
-        href="/anggota/dashboard"
-        className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#008FC5] hover:underline"
-      >
-        ← Kembali ke semua DPC
-      </Link>
+  <Link
+  href="/anggota/dashboard?semua=1#daftar-anggota"
+  className="flex items-center gap-1 text-xs font-bold text-[#008FC5] hover:underline"
+>
+  Lihat Semua <ArrowUpRight size={15} />
+</Link>
     </div>
 
     <div className="overflow-x-auto">
@@ -600,12 +613,6 @@ export default async function AnggotaDashboard({
               </p>
             </div>
 
-      <Link
-  href="/anggota/dashboard"
-  className="flex items-center gap-1 text-xs font-bold text-[#008FC5] hover:underline"
->
-  Lihat Semua <ArrowUpRight size={15} />
-</Link>
           </div>
 
           <div className="overflow-x-auto">
