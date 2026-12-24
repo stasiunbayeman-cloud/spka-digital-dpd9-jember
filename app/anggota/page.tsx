@@ -153,7 +153,7 @@ const [
         <div className="pointer-events-none absolute -right-12 -top-20 h-72 w-72 rounded-full border-[35px] border-white/5" />
           <div className="pointer-events-none absolute -bottom-28 right-36 h-64 w-64 rounded-full bg-white/5 blur-2xl" />
 
-          <div className="relative z-10 flex flex-wrap items-center justify-between gap-6">
+          <div className="relative z-10 flex flex-col justify-between gap-5 sm:flex-row sm:items-center sm:gap-6">
             <div className="max-w-2xl">
               <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[10px] font-bold tracking-[0.2em] text-sky-100">
                 <span className="h-2 w-2 rounded-full bg-sky-300" />
@@ -206,8 +206,8 @@ const [
               return (
                 <div
                   key={stat.label}
-                  className="group rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg"
-                >
+               className="group min-w-0 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg sm:p-5"
+                  >
                   <div className="flex items-start justify-between">
                     <div>
                       <p className="text-sm font-medium text-slate-500">
@@ -267,8 +267,8 @@ const [
               <Link
   key={item.nama}
   href={`/anggota?dpc=${encodeURIComponent(item.nama)}#daftar-anggota`}
-  className={`group relative overflow-hidden rounded-2xl border bg-white p-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl ${
-    dpc === item.nama
+ className={`group relative min-w-0 overflow-hidden rounded-2xl border bg-white p-4 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl sm:p-5 ${
+                dpc === item.nama
       ? 'border-[#008FC5] ring-2 ring-[#008FC5]/20'
       : 'border-slate-200/80'
   }`}
@@ -479,7 +479,7 @@ const [
           </div>
 
           <div className="border-b border-slate-100 bg-slate-50/70 p-4">
-            <form action="/anggota" method="GET" className="flex flex-col gap-3 sm:flex-row">
+           <form action="/anggota" method="GET" className="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_auto_auto]">
               {dpc && <input type="hidden" name="dpc" value={dpc} />}
 
               <div className="relative flex-1">
@@ -528,8 +528,8 @@ const [
     </pre>
   </div>
 ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-[850px] text-left text-sm">
+           <div className="w-full overflow-x-auto overscroll-x-contain">
+  <table className="w-full min-w-[850px] text-left text-sm">
                 <thead className="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500">
                   <tr>
                     <th className="px-5 py-4">No.</th>
