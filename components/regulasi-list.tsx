@@ -52,7 +52,13 @@ export default function RegulasiList({
 
   return (
     <div className="space-y-6">
-      <div className="rounded-2xl bg-[#0B2948] p-6 text-white md:p-8">
+    <div
+  className="relative isolate overflow-hidden rounded-3xl p-6 text-white shadow-[0_18px_50px_rgba(11,41,72,0.18)] md:p-8"
+  style={{
+    background:
+      "linear-gradient(135deg, #0B2948 0%, #10466D 52%, #008FC5 100%)",
+  }}
+>
         <div className="flex items-center gap-3">
           <div className="rounded-xl bg-white/10 p-3">
             <BookOpen size={26} />
