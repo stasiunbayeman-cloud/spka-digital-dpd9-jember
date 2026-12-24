@@ -88,15 +88,31 @@ export async function middleware(request: NextRequest) {
     return response;
   }
 
-  // Jika sudah login, arahkan dari halaman login ke dashboard
-  if (user && (isMemberLogin || isAdminLogin)) {
-    if (user.id === ADMIN_USER_ID) {
-      return redirectWithCookies('/dashboard');
-    }
+ // PEMISAHAN SESI LOGIN ADMIN DAN ANGGOTA
 
-    return redirectWithCookies('/anggota/dashboard');
+// Admin memilih Login Anggota:
+// keluarkan sesi Admin, lalu tampilkan Login Anggota.
+if (user && isMemberLogin && user.id === ADMIN_USER_ID) {
+  await supabase.auth.signOut();
+  return redirectWithCookies('/login');
+}
+
+// Anggota memilih Login Admin:
+// keluarkan sesi Anggota, lalu tampilkan Login Admin.
+if (user && isAdminLogin && user.id !== ADMIN_USER_ID) {
+  await supabase.auth.signOut();
+  return redirectWithCookies('/login/admin');
+}
+
+// Jika sudah login dan membuka halaman login sesuai akunnya,
+// arahkan ke dashboard masing-masing.
+if (user && (isMemberLogin || isAdminLogin)) {
+  if (user.id === ADMIN_USER_ID) {
+    return redirectWithCookies('/dashboard');
   }
 
+  return redirectWithCookies('/anggota/dashboard');
+}
   // Dashboard anggota wajib memiliki sesi login
   if (isMemberDashboard && !user) {
     return redirectWithCookies('/login');
