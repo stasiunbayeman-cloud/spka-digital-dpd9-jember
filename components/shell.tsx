@@ -129,7 +129,7 @@ async function logout() {
   setOpen(false);
 
   try {
-    // Ambil identitas akun yang benar-benar sedang login
+    // Ambil identitas akun sebelum logout
     const {
       data: { user },
       error: userError,
@@ -138,25 +138,21 @@ async function logout() {
     if (userError || !user) {
       await supabase.auth.signOut();
 
-      document.cookie =
-        'spka_browser_session=; Path=/; Max-Age=0; SameSite=Lax';
-
       window.location.replace('/login');
       return;
     }
 
-    // Tentukan tujuan berdasarkan UID akun
-    const isAdmin = user.id === ADMIN_UID;
+    // Tentukan halaman tujuan berdasarkan UID
+    const destination =
+      user.id === ADMIN_UID
+        ? '/login/admin'
+        : '/login';
 
-    const destination = isAdmin
-      ? '/login/admin'
-      : '/login';
+    // Hentikan sesi Supabase
+    const { error } = await supabase.auth.signOut();
 
-    // Akhiri sesi Supabase
-    const { error: signOutError } = await supabase.auth.signOut();
-
-    if (signOutError) {
-      console.error('Gagal logout:', signOutError.message);
+    if (error) {
+      console.error('Gagal logout:', error.message);
       return;
     }
 
@@ -164,18 +160,17 @@ async function logout() {
     setRole(null);
     setAccountName('Anggota SPKA');
 
-    // Bersihkan cookie sesi browser
+    // Bersihkan cookie tambahan jika tersedia
     document.cookie =
       'spka_browser_session=; Path=/; Max-Age=0; SameSite=Lax';
 
-    // Kembali ke halaman login sesuai jenis akun
+    // Arahkan ke halaman login sesuai akun
     window.location.replace(destination);
 
   } catch (error) {
     console.error('Terjadi kesalahan saat logout:', error);
   }
 }
-
  // PEMISAHAN MENU BERDASARKAN HALAMAN
 const isMemberArea =
   mode === 'member' ||
