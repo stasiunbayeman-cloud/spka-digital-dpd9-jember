@@ -46,7 +46,13 @@ export async function middleware(request: NextRequest) {
   } = await supabase.auth.getUser();
 
   const pathname = request.nextUrl.pathname;
-
+// Halaman pemulihan password tidak perlu diproses middleware.
+if (
+  pathname === '/reset-password' ||
+  pathname === '/admin/reset-request'
+) {
+  return supabaseResponse;
+}
   // Dashboard anggota
   const isMemberDashboard =
     pathname === '/anggota/dashboard' ||
