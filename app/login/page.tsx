@@ -128,32 +128,19 @@ async function verifyOtp(e: React.FormEvent<HTMLFormElement>) {
       return;
     }
 
-    // UID khusus Administrator.
-    const ADMIN_UID = '82b4c1c4-173d-4a0f-839b-240db31273e0';
+  // Semua login melalui halaman Login Anggota diarahkan
+// ke Dashboard Anggota, termasuk akun Admin.
+const destination = '/anggota/dashboard';
 
-    // Tentukan tujuan berdasarkan identitas akun.
-    const destination =
-      user.id === ADMIN_UID
-        ? '/dashboard'
-        : '/anggota/dashboard';
+console.log('SPKA LOGIN ROLE CHECK:', {
+  email: user.email,
+  userId: user.id,
+  destination,
+});
 
-    // Debug identitas dan tujuan login.
-    console.log('SPKA LOGIN ROLE CHECK:', {
-      email: user.email,
-      userId: user.id,
-      isAdmin: user.id === ADMIN_UID,
-      destination,
-    });
+setMessage('Verifikasi berhasil. Mengalihkan ke dashboard...');
 
-    setMessage('Verifikasi berhasil. Mengalihkan ke dashboard...');
-
-    // Arahkan pengguna sesuai hak akses.
-    window.location.replace(destination);
-
-    setMessage('Verifikasi berhasil. Mengalihkan ke dashboard...');
-
-    // Pastikan navigasi dilakukan setelah sesi berhasil terbaca.
-    window.location.replace(destination);
+window.location.replace(destination);
 
   } catch (err) {
     setError(
