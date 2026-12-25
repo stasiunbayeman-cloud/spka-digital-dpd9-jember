@@ -84,9 +84,16 @@ function Persentase({
 export default async function Dashboard() {
   const supabase = await createClient();
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+const {
+  data: { user },
+  error: authError,
+} = await supabase.auth.getUser();
+
+console.log('DASHBOARD AUTH DEBUG:', {
+  userId: user?.id ?? null,
+  error: authError?.message ?? null,
+  isAdmin: user?.id === ADMIN_ID,
+});
 
   // Keamanan Admin tetap dipertahankan.
   if (!user || user.id !== ADMIN_ID) {
