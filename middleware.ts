@@ -5,6 +5,16 @@ import { NextResponse, type NextRequest } from 'next/server';
 const ADMIN_USER_ID = '82b4c1c4-173d-4a0f-839b-240db31273e0';
 
 export async function middleware(request: NextRequest) {
+  const pathname = request.nextUrl.pathname;
+
+  // Lewati middleware untuk halaman pemulihan password.
+  if (
+    pathname === '/reset-password' ||
+    pathname === '/admin/reset-request'
+  ) {
+    return NextResponse.next();
+  }
+
   let supabaseResponse = NextResponse.next({
     request,
   });
@@ -18,12 +28,12 @@ export async function middleware(request: NextRequest) {
           return request.cookies.getAll();
         },
         setAll(
-  cookiesToSet: {
-    name: string;
-    value: string;
-    options: CookieOptions;
-  }[]
-) {
+          cookiesToSet: {
+            name: string;
+            value: string;
+            options: CookieOptions;
+          }[]
+        ) {
           cookiesToSet.forEach(({ name, value }) => {
             request.cookies.set(name, value);
           });
@@ -40,25 +50,20 @@ export async function middleware(request: NextRequest) {
     }
   );
 
-  // Memeriksa sesi autentikasi Supabase
+  // Periksa sesi pengguna.
   const {
     data: { user },
+    error,
   } = await supabase.auth.getUser();
 
-  const pathname = request.nextUrl.pathname;
-// Halaman pemulihan password tidak perlu diproses middleware.
-if (
-  pathname === '/reset-password' ||
-  pathname === '/admin/reset-request'
-) {
-  return supabaseResponse;
-}
-  // Dashboard anggota
+  if (error) {
+    console.error('Middleware Auth Error:', error.message);
+  }
+
   const isMemberDashboard =
     pathname === '/anggota/dashboard' ||
     pathname.startsWith('/anggota/dashboard/');
 
-  // Halaman yang hanya boleh diakses admin
   const adminRoutes = [
     '/dashboard',
     '/administrasi',
@@ -75,11 +80,10 @@ if (
         pathname === route || pathname.startsWith(`${route}/`)
     ) && !isMemberDashboard;
 
-  // Halaman login
   const isMemberLogin = pathname === '/login';
   const isAdminLogin = pathname === '/login/admin';
 
-  // Redirect dengan tetap membawa cookie sesi Supabase
+  // Redirect dengan membawa cookie Supabase.
   function redirectWithCookies(destination: string) {
     const url = request.nextUrl.clone();
     url.pathname = destination;
@@ -94,37 +98,21 @@ if (
     return response;
   }
 
- // PEMISAHAN SESI LOGIN ADMIN DAN ANGGOTA
+  // Pengguna yang sudah login diarahkan ke dashboard sesuai akun.
+  if (user && (isMemberLogin || isAdminLogin)) {
+    if (user.id === ADMIN_USER_ID) {
+      return redirectWithCookies('/dashboard');
+    }
 
-// Admin memilih Login Anggota:
-// keluarkan sesi Admin, lalu tampilkan Login Anggota.
-if (user && isMemberLogin && user.id === ADMIN_USER_ID) {
-  await supabase.auth.signOut();
-  return redirectWithCookies('/login');
-}
-
-// Anggota memilih Login Admin:
-// keluarkan sesi Anggota, lalu tampilkan Login Admin.
-if (user && isAdminLogin && user.id !== ADMIN_USER_ID) {
-  await supabase.auth.signOut();
-  return redirectWithCookies('/login/admin');
-}
-
-// Jika sudah login dan membuka halaman login sesuai akunnya,
-// arahkan ke dashboard masing-masing.
-if (user && (isMemberLogin || isAdminLogin)) {
-  if (user.id === ADMIN_USER_ID) {
-    return redirectWithCookies('/dashboard');
+    return redirectWithCookies('/anggota/dashboard');
   }
 
-  return redirectWithCookies('/anggota/dashboard');
-}
-  // Dashboard anggota wajib memiliki sesi login
+  // Dashboard anggota wajib login.
   if (isMemberDashboard && !user) {
     return redirectWithCookies('/login');
   }
 
-  // Halaman admin hanya dapat diakses akun admin
+  // Halaman Admin hanya dapat diakses Admin.
   if (isAdminRoute) {
     if (!user) {
       return redirectWithCookies('/login/admin');
