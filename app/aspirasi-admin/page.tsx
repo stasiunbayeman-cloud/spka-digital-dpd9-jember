@@ -25,10 +25,11 @@ async function verifyAdmin() {
 
   const {
     data: { user },
+    error,
   } = await supabase.auth.getUser();
 
-  if (!user || user.id !== ADMIN_UID) {
-    redirect('/login');
+  if (error || !user || user.id !== ADMIN_UID) {
+    redirect('/login/admin');
   }
 
   return supabase;
