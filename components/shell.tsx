@@ -121,25 +121,61 @@ if (!user) {
     };
   }, []);
 
-// LOGOUT SESUAI JENIS AKUN
+
+// LOGOUT SESUAI IDENTITAS AKUN SUPABASE
 async function logout() {
-  const loginDestination =
-    role === 'admin' ? '/login/admin' : '/login';
+  const supabase = createClient();
 
   setOpen(false);
 
-  const { error } = await createClient().auth.signOut();
+  try {
+    // Ambil identitas akun yang benar-benar sedang login
+    const {
+      data: { user },
+      error: userError,
+    } = await supabase.auth.getUser();
 
-  if (error) {
-    console.error('Gagal logout:', error.message);
-    return;
+    if (userError || !user) {
+      await supabase.auth.signOut();
+
+      document.cookie =
+        'spka_browser_session=; Path=/; Max-Age=0; SameSite=Lax';
+
+      window.location.replace('/login');
+      return;
+    }
+
+    // Tentukan tujuan berdasarkan UID akun
+    const isAdmin = user.id === ADMIN_UID;
+
+    const destination = isAdmin
+      ? '/login/admin'
+      : '/login';
+
+    // Akhiri sesi Supabase
+    const { error: signOutError } = await supabase.auth.signOut();
+
+    if (signOutError) {
+      console.error('Gagal logout:', signOutError.message);
+      return;
+    }
+
+    // Bersihkan status akun
+    setRole(null);
+    setAccountName('Anggota SPKA');
+
+    // Bersihkan cookie sesi browser
+    document.cookie =
+      'spka_browser_session=; Path=/; Max-Age=0; SameSite=Lax';
+
+    // Kembali ke halaman login sesuai jenis akun
+    window.location.replace(destination);
+
+  } catch (error) {
+    console.error('Terjadi kesalahan saat logout:', error);
   }
-
-  setRole(null);
-  setAccountName('Anggota SPKA');
-
-  window.location.replace(loginDestination);
 }
+
  // PEMISAHAN MENU BERDASARKAN HALAMAN
 const isMemberArea =
   mode === 'member' ||
