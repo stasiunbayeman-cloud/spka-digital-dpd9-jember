@@ -105,14 +105,13 @@ export default async function AspirasiPage({
 
   if (!user) redirect('/login');
 
-  // Mengambil riwayat aspirasi milik akun yang sedang login
-  const { data, error } = await supabase
-    .from('aspirasi')
-    .select(
-      'id, ticket_no, kategori, subjek, pesan, status, tanggapan_admin, created_at'
-    )
-    .eq('user_id', user.id)
-    .order('created_at', { ascending: false });
+ // Mengambil seluruh riwayat aspirasi untuk semua pengguna yang login
+const { data, error } = await supabase
+  .from('aspirasi')
+  .select(
+    'id, ticket_no, kategori, subjek, pesan, status, tanggapan_admin, created_at'
+  )
+  .order('created_at', { ascending: false });
 
   if (error) {
     console.error('Gagal mengambil riwayat aspirasi:', error.message);
