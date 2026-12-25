@@ -15,7 +15,6 @@ import {
 import Link from 'next/link';
 import { createClient } from '@/lib/supabase/client';
 
-const ADMIN_EMAIL = 'stasiunbayeman@gmail.com';
 const ADMIN_USER_ID = '82b4c1c4-173d-4a0f-839b-240db31273e0';
 
 export default function AdminLogin() {
@@ -38,36 +37,48 @@ export default function AdminLogin() {
     try {
       const supabase = createClient();
 
-      const { data, error } = await supabase.auth.signInWithPassword({
-        email: email.trim(),
-        password,
-      });
-if (error) {
-  console.error('SUPABASE LOGIN ERROR:', error);
+      const { data, error: loginError } =
+        await supabase.auth.signInWithPassword({
+          email: email.trim(),
+          password,
+        });
 
-  setError(
-    `Login gagal: ${error.message} | Kode: ${error.code || error.status || 'tidak tersedia'}`
-  );
+      if (loginError) {
+        console.error('SUPABASE LOGIN ERROR:', loginError);
+        setError(`Login gagal: ${loginError.message}`);
+        return;
+      }
 
-  return;
-}
-
-      if (data.user.id !== ADMIN_USER_ID) {
+      if (!data.user || data.user.id !== ADMIN_USER_ID) {
         await supabase.auth.signOut();
         setError('Akun ini tidak memiliki hak akses Administrator.');
         return;
       }
 
-      
-   setError('');
+      // Pastikan sesi login benar-benar terbentuk.
+      const { data: sessionData, error: sessionError } =
+        await supabase.auth.getSession();
 
-// Arahkan Admin ke dashboard setelah sesi Supabase terbentuk.
-await supabase.auth.getSession();
+      if (sessionError || !sessionData.session) {
+        console.error('SESSION ERROR:', sessionError);
+        setError('Sesi login belum terbentuk. Silakan coba kembali.');
+        return;
+      }
 
-window.location.replace('/dashboard');
+      // Pastikan identitas sesi adalah Admin.
+      if (sessionData.session.user.id !== ADMIN_USER_ID) {
+        await supabase.auth.signOut();
+        setError('Identitas Administrator tidak sesuai.');
+        return;
+      }
 
-    } catch {
-      setError('Terjadi kesalahan. Silakan coba kembali.');
+      // Arahkan ke Dashboard.
+      router.replace('/dashboard');
+      router.refresh();
+
+    } catch (err) {
+      console.error('ADMIN LOGIN ERROR:', err);
+      setError('Terjadi kesalahan saat login. Silakan coba kembali.');
     } finally {
       setBusy(false);
     }
@@ -76,13 +87,11 @@ window.location.replace('/dashboard');
   return (
     <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#07182B] px-5 py-12">
 
-      {/* BACKGROUND */}
       <div className="pointer-events-none absolute -left-32 -top-32 h-96 w-96 rounded-full bg-[#00AFEF]/20 blur-[100px]" />
       <div className="pointer-events-none absolute -bottom-32 -right-24 h-96 w-96 rounded-full bg-[#008FC5]/20 blur-[100px]" />
 
       <div className="relative z-10 w-full max-w-[460px]">
 
-        {/* BRAND */}
         <div className="mb-7 text-center">
           <p className="text-xs font-bold tracking-[0.35em] text-[#00AFEF]">
             SPKA DIGITAL
@@ -92,10 +101,8 @@ window.location.replace('/dashboard');
           </p>
         </div>
 
-        {/* LOGIN CARD */}
         <div className="rounded-[28px] border border-white/60 bg-white p-7 shadow-[0_25px_80px_rgba(0,0,0,0.35)] sm:p-10">
 
-          {/* LOGO */}
           <div className="mb-9 flex items-center gap-4">
             <div className="flex h-[66px] w-[66px] shrink-0 items-center justify-center rounded-2xl bg-sky-50 p-2">
               <Image
@@ -119,7 +126,6 @@ window.location.replace('/dashboard');
             </div>
           </div>
 
-          {/* HEADING */}
           <div className="mb-7">
             <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-sky-50 px-3 py-1.5 text-xs font-bold text-[#008FC5]">
               <ShieldCheck size={15} />
@@ -137,7 +143,6 @@ window.location.replace('/dashboard');
 
           <form onSubmit={handleLogin} className="space-y-5">
 
-            {/* EMAIL */}
             <label className="block text-sm font-bold text-[#0B2948]">
               Email Administrator
 
@@ -153,7 +158,6 @@ window.location.replace('/dashboard');
               />
             </label>
 
-            {/* PASSWORD */}
             <label className="block text-sm font-bold text-[#0B2948]">
               Password
 
@@ -180,57 +184,42 @@ window.location.replace('/dashboard');
               </div>
             </label>
 
-            {/* ERROR */}
             {error && (
               <p className="rounded-xl border border-red-100 bg-red-50 p-3 text-sm text-red-600">
                 {error}
               </p>
             )}
 
-           {/* LOGIN BUTTON */}
-<button
-  type="submit"
-  disabled={busy || !email.trim() || !password}
-  style={{
-    background: busy
-      ? '#006F9D'
-      : 'linear-gradient(110deg, #005B8E 0%, #008FC5 50%, #00AFEF 100%)',
-    color: '#FFFFFF',
-    WebkitTextFillColor: '#FFFFFF',
-    border: '1px solid #00AFEF',
-    opacity: busy || !email.trim() || !password ? 0.75 : 1,
-    WebkitAppearance: 'none',
-    appearance: 'none',
-  }}
-  className="relative block w-full overflow-hidden rounded-xl px-5 py-4 text-sm font-extrabold tracking-wide !text-white shadow-lg shadow-sky-500/20 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl active:scale-[0.98] disabled:cursor-not-allowed"
->
-  {busy && (
-    <span className="absolute inset-0 animate-pulse bg-white/20" />
-  )}
-
-  <span
-    className="relative z-10 flex items-center justify-center gap-2"
-    style={{
-      color: '#FFFFFF',
-      WebkitTextFillColor: '#FFFFFF',
-    }}
-  >
-    {busy ? (
-      <>
-        <LoaderCircle size={20} className="animate-spin" />
-        Memverifikasi Admin...
-      </>
-    ) : (
-      <>
-        <LockKeyhole size={18} />
-        Masuk ke Dashboard Admin
-      </>
-    )}
-  </span>
-</button>
+            <button
+              type="submit"
+              disabled={busy || !email.trim() || !password}
+              style={{
+                background: busy
+                  ? '#006F9D'
+                  : 'linear-gradient(110deg, #005B8E 0%, #008FC5 50%, #00AFEF 100%)',
+                color: '#FFFFFF',
+                WebkitTextFillColor: '#FFFFFF',
+                border: '1px solid #00AFEF',
+                opacity: busy || !email.trim() || !password ? 0.75 : 1,
+              }}
+              className="relative block w-full overflow-hidden rounded-xl px-5 py-4 text-sm font-extrabold tracking-wide shadow-lg shadow-sky-500/20 transition-all duration-300 hover:-translate-y-0.5 disabled:cursor-not-allowed"
+            >
+              <span className="relative z-10 flex items-center justify-center gap-2">
+                {busy ? (
+                  <>
+                    <LoaderCircle size={20} className="animate-spin" />
+                    Memverifikasi Admin...
+                  </>
+                ) : (
+                  <>
+                    <LockKeyhole size={18} />
+                    Masuk ke Dashboard Admin
+                  </>
+                )}
+              </span>
+            </button>
           </form>
 
-          {/* SECURITY */}
           <div className="mt-8 flex items-center gap-3 border-t border-slate-100 pt-5">
             <div className="flex h-9 w-9 items-center justify-center rounded-full bg-green-50 text-green-600">
               <ShieldCheck size={19} />
@@ -251,7 +240,6 @@ window.location.replace('/dashboard');
           </div>
         </div>
 
-        {/* BACK TO WEBSITE */}
         <Link
           href="/"
           className="mt-7 flex items-center justify-center gap-2 text-sm font-semibold text-slate-400 transition hover:text-white"
