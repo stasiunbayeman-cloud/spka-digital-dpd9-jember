@@ -14,8 +14,8 @@ import {
   ArrowUpRight,
   ChartNoAxesCombined,
   Network,
-  CreditCard,
-  Mail,
+  LockKeyhole,
+  ShieldCheck,
 } from 'lucide-react';
 
 const DPCS = [
@@ -32,7 +32,20 @@ const DPCS = [
 function normalize(value: string | null | undefined) {
   return (value || '').trim().toLowerCase();
 }
+function getWelcomeName(email: string | null | undefined) {
+  if (!email) return 'Anggota SPKA';
 
+  const username = email.split('@')[0].toLowerCase();
+
+  // Penyesuaian nama akun Stasiun Bayeman
+  if (username === 'stasiunbayeman') {
+    return 'Stasiun Bayeman';
+  }
+
+  return username
+    .replace(/[._-]+/g, ' ')
+    .replace(/\b\w/g, (char) => char.toUpperCase());
+}
 function StatCard({
   title,
   value,
@@ -182,7 +195,7 @@ const showAllMembers = params.semua === '1';
       ? `conic-gradient(#0097CC 0% ${activePercent}%, #FF9800 ${activePercent}% ${activePercent + candidatePercent}%, #94A3B8 ${activePercent + candidatePercent}% 100%)`
       : '#E2E8F0';
 
-    const email = user.email || 'Anggota SPKA';  
+    const welcomeName = getWelcomeName(user.email);  
   const buildPageHref = (targetPage: number) => {
     const query = new URLSearchParams();
 
@@ -199,35 +212,73 @@ const showAllMembers = params.semua === '1';
     <Shell mode="member">
       <div className="space-y-5 pb-6 sm:space-y-7 sm:pb-8">
 
-        {/* HEADER */}
-        <section className="flex flex-col items-stretch justify-between gap-4 sm:flex-row sm:items-center">
-          <div>
-            <div className="mb-2 flex items-center gap-2 text-[9px] font-bold uppercase tracking-[0.18em] text-[#008FC5] sm:text-[10px] sm:tracking-[0.2em]">
-              <Network size={15} />
-              Member Overview
-            </div>
-            <h1 className="text-[22px] font-extrabold tracking-tight text-[#0B2948] sm:text-2xl">
-              Dashboard Anggota
-            </h1>
-            <p className="mt-1 text-xs leading-relaxed text-slate-500 sm:text-sm">
-              Informasi keanggotaan SPKA Daerah Operasi 9 Jember.
-            </p>
-          </div>
+{/* HEADER DASHBOARD ANGGOTA */}
+<section
+  className="relative isolate overflow-hidden rounded-2xl p-5 text-white shadow-[0_18px_50px_rgba(11,41,72,0.22)] sm:rounded-3xl sm:p-8"
+  style={{
+    background:
+      'linear-gradient(135deg, #0B2948 0%, #07547D 52%, #008FC5 100%)',
+  }}
+>
+  {/* DEKORASI BACKGROUND */}
+  <div className="pointer-events-none absolute -right-20 -top-28 h-80 w-80 rounded-full border-[45px] border-white/5" />
 
-          <div className="flex w-full min-w-0 items-center gap-3 rounded-xl border border-slate-200 bg-white px-3.5 py-3 shadow-sm sm:w-auto sm:px-4">
-            <div className="grid h-9 w-9 place-items-center rounded-full bg-sky-50 text-[#008FC5]">
-              <Mail size={17} />
-            </div>
-            <div className="min-w-0 flex-1 sm:max-w-[210px]">
-              <p className="text-[10px] font-semibold uppercase text-slate-400">
-                Akun Anggota
-              </p>
-              <p className="truncate break-all text-[11px] font-bold text-[#0B2948] sm:text-xs">
-                {email}
-              </p>
-            </div>
-          </div>
-        </section>
+  <div className="pointer-events-none absolute -bottom-40 -left-20 h-96 w-96 rounded-full border-[55px] border-white/5" />
+
+  <div className="pointer-events-none absolute -bottom-20 right-10 h-60 w-60 rounded-full bg-[#00AFEF]/10 blur-3xl" />
+
+  <div className="relative z-10">
+
+    {/* SAMBUTAN ANGGOTA */}
+    <div className="mb-5 inline-flex max-w-full items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-2 text-[10px] font-bold tracking-wider text-sky-100 backdrop-blur-sm sm:px-4 sm:text-xs">
+      <ShieldCheck size={16} className="shrink-0" />
+      <span className="truncate">
+        SELAMAT DATANG, {welcomeName.toUpperCase()}
+      </span>
+    </div>
+
+    {/* IDENTITAS ORGANISASI */}
+    <p className="text-[11px] font-bold tracking-[0.18em] text-sky-200 sm:text-sm sm:tracking-[0.22em]">
+      SPKA DIGITAL · DPD 9 JEMBER
+    </p>
+
+    {/* JUDUL */}
+    <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl md:text-5xl">
+      Dashboard Anggota
+    </h1>
+
+    {/* DESKRIPSI */}
+    <p className="mt-3 max-w-2xl text-sm leading-7 text-sky-50 sm:text-base sm:leading-8">
+      Pusat informasi dan keanggotaan Serikat Pekerja Kereta Api
+      Daerah Operasi 9 Jember.
+    </p>
+
+    {/* PEMISAH */}
+    <div className="my-6 h-px bg-white/20 sm:my-7" />
+
+    {/* INFORMASI SISTEM */}
+    <div className="space-y-3 sm:space-y-4">
+
+      <div className="flex items-center gap-3 text-sm text-sky-50 sm:text-base">
+        <Network size={21} className="shrink-0" />
+        <span>Sistem Keanggotaan Digital</span>
+      </div>
+
+      <div className="flex items-center gap-3 text-sm text-sky-50 sm:text-base">
+        <Building2 size={21} className="shrink-0" />
+        <span>8 Wilayah DPC</span>
+      </div>
+
+      <div className="flex items-center gap-3 text-sm text-sky-50 sm:text-base">
+        <LockKeyhole size={21} className="shrink-0" />
+        <span>Login Anda Terenkripsi</span>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
 
         {/* STATISTICS */}
         <section className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
