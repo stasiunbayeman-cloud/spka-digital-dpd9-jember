@@ -42,11 +42,15 @@ export default function AdminLogin() {
         email: email.trim(),
         password,
       });
+if (error) {
+  console.error('SUPABASE LOGIN ERROR:', error);
 
-      if (error) {
-        setError('Email atau password tidak sesuai.');
-        return;
-      }
+  setError(
+    `Login gagal: ${error.message} | Kode: ${error.code || error.status || 'tidak tersedia'}`
+  );
+
+  return;
+}
 
       if (data.user.id !== ADMIN_USER_ID) {
         await supabase.auth.signOut();
