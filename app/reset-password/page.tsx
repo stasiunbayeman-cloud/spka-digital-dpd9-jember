@@ -1,40 +1,135 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
-import { Mail, LoaderCircle, ShieldCheck } from 'lucide-react';
+import {
+  LockKeyhole,
+  LoaderCircle,
+  ShieldCheck,
+} from 'lucide-react';
 
-export default function ResetRequestPage() {
+const ADMIN_UID = '82b4c1c4-173d-4a0f-839b-240db31273e0';
+
+export default function ResetPasswordPage() {
+  const [ready, setReady] = useState(false);
+  const [checking, setChecking] = useState(true);
   const [loading, setLoading] = useState(false);
-  const [message, setMessage] = useState('');
+  const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const [error, setError] = useState('');
+  const [success, setSuccess] = useState('');
 
-  async function sendReset() {
+  useEffect(() => {
+    const supabase = createClient();
+
+    async function initialize() {
+      try {
+        const hash = window.location.hash;
+        const params = new URLSearchParams(hash.replace(/^#/, ''));
+
+        const accessToken = params.get('access_token');
+        const refreshToken = params.get('refresh_token');
+        const type = params.get('type');
+
+        if (type === 'recovery' && accessToken && refreshToken) {
+          const { error } = await supabase.auth.setSession({
+            access_token: accessToken,
+            refresh_token: refreshToken,
+          });
+
+          if (error) throw error;
+
+          window.history.replaceState(
+            null,
+            '',
+            window.location.pathname
+          );
+        }
+
+        const { data, error } = await supabase.auth.getSession();
+
+        if (error || !data.session) {
+          throw new Error(
+            'Sesi pemulihan tidak ditemukan atau sudah kedaluwarsa. Silakan minta tautan baru.'
+          );
+        }
+
+        const { data: userData, error: userError } =
+          await supabase.auth.getUser();
+
+        if (userError || userData.user?.id !== ADMIN_UID) {
+          await supabase.auth.signOut();
+          throw new Error(
+            'Akun ini bukan akun Administrator SPKA.'
+          );
+        }
+
+        setReady(true);
+      } catch (err) {
+        setError(
+          err instanceof Error
+            ? err.message
+            : 'Gagal memeriksa sesi pemulihan.'
+        );
+      } finally {
+        setChecking(false);
+      }
+    }
+
+    initialize();
+  }, []);
+
+  async function handleSubmit(
+    e: React.FormEvent<HTMLFormElement>
+  ) {
+    e.preventDefault();
+
     if (loading) return;
 
-    setLoading(true);
-    setMessage('');
     setError('');
+    setSuccess('');
+
+    if (password.length < 6) {
+      setError('Password minimal 6 karakter.');
+      return;
+    }
+
+    if (password !== confirmPassword) {
+      setError('Konfirmasi password tidak sama.');
+      return;
+    }
+
+    setLoading(true);
 
     try {
       const supabase = createClient();
 
-      const { error } = await supabase.auth.resetPasswordForEmail(
-        'stasiunbayeman@gmail.com',
-        {
-          redirectTo: 'https://www.spka9jember.id/reset-password',
-        }
+      const { data, error } = await supabase.auth.getUser();
+
+      if (error || data.user?.id !== ADMIN_UID) {
+        throw new Error('Sesi Administrator tidak valid.');
+      }
+
+      const { error: updateError } =
+        await supabase.auth.updateUser({ password });
+
+      if (updateError) throw updateError;
+
+      setSuccess(
+        'Password berhasil diperbarui. Mengalihkan ke login Admin...'
       );
 
-      if (error) throw error;
+      await supabase.auth.signOut();
 
-      setMessage(
-        'Email pemulihan berhasil dikirim. Silakan periksa inbox Admin.'
-      );
+      setTimeout(() => {
+        window.location.replace('/login/admin');
+      }, 1800);
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : 'Gagal mengirim email pemulihan.'
+        err instanceof Error
+          ? err.message
+          : 'Gagal memperbarui password.'
       );
     } finally {
       setLoading(false);
@@ -42,48 +137,100 @@ export default function ResetRequestPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#07182B] px-5">
-      <div className="w-full max-w-md rounded-3xl bg-white p-8 text-center shadow-2xl">
-        <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-sky-50 text-[#008FC5]">
-          <Mail size={30} />
+    <main className="flex min-h-screen items-center justify-center bg-[#07182B] px-5 py-10">
+      <div className="w-full max-w-md rounded-3xl bg-white p-7 shadow-2xl sm:p-10">
+
+        <div className="mb-7 text-center">
+          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-sky-50 text-[#008FC5]">
+            <LockKeyhole size={30} />
+          </div>
+
+          <h1 className="text-2xl font-black text-[#0B2948]">
+            Pemulihan Password
+          </h1>
+
+          <p className="mt-2 text-sm text-slate-500">
+            SPKA DIGITAL DPD 9 JEMBER
+          </p>
         </div>
 
-        <h1 className="text-2xl font-black text-[#0B2948]">
-          Pemulihan Akun Admin
-        </h1>
+        {checking ? (
+          <div className="py-8 text-center text-sm text-slate-500">
+            <LoaderCircle className="mx-auto mb-3 animate-spin" />
+            Memeriksa sesi pemulihan...
+          </div>
+        ) : ready ? (
+          <form onSubmit={handleSubmit} className="space-y-5">
+            <p className="text-sm leading-6 text-slate-500">
+              Masukkan password yang ingin digunakan untuk akun Admin.
+            </p>
 
-        <p className="mt-3 text-sm leading-6 text-slate-500">
-          Kirim tautan pemulihan ke email Admin SPKA Digital.
-        </p>
+            <div>
+              <label className="text-sm font-bold text-[#0B2948]">
+                Password
+              </label>
+              <input
+                type="password"
+                required
+                minLength={6}
+                autoComplete="new-password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Masukkan password"
+                className="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-800 outline-none focus:border-[#008FC5] focus:bg-white"
+              />
+            </div>
 
-        <p className="mt-5 rounded-xl bg-slate-50 p-3 text-sm font-semibold text-slate-700">
-          stasiunbayeman@gmail.com
-        </p>
+            <div>
+              <label className="text-sm font-bold text-[#0B2948]">
+                Konfirmasi Password
+              </label>
+              <input
+                type="password"
+                required
+                minLength={6}
+                autoComplete="new-password"
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                placeholder="Ulangi password"
+                className="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-800 outline-none focus:border-[#008FC5] focus:bg-white"
+              />
+            </div>
 
-        {message && (
-          <p className="mt-4 rounded-xl bg-green-50 p-3 text-sm text-green-700">
-            {message}
-          </p>
-        )}
+            {error && (
+              <p className="rounded-xl bg-red-50 p-3 text-sm text-red-600">
+                {error}
+              </p>
+            )}
 
-        {error && (
-          <p className="mt-4 rounded-xl bg-red-50 p-3 text-sm text-red-600">
+            {success && (
+              <p className="rounded-xl bg-green-50 p-3 text-sm text-green-700">
+                {success}
+              </p>
+            )}
+
+            <button
+              type="submit"
+              disabled={loading}
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#008FC5] px-5 py-4 text-sm font-bold text-white transition hover:bg-[#007EAD] disabled:opacity-60"
+            >
+              {loading ? (
+                <LoaderCircle size={19} className="animate-spin" />
+              ) : (
+                <ShieldCheck size={19} />
+              )}
+              Simpan Password
+            </button>
+          </form>
+        ) : (
+          <div className="rounded-xl bg-red-50 p-4 text-sm leading-6 text-red-700">
             {error}
-          </p>
+          </div>
         )}
 
-        <button
-          onClick={sendReset}
-          disabled={loading}
-          className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-[#008FC5] px-5 py-4 text-sm font-bold text-white disabled:opacity-60"
-        >
-          {loading ? (
-            <LoaderCircle className="animate-spin" />
-          ) : (
-            <ShieldCheck size={19} />
-          )}
-          Kirim Email Pemulihan
-        </button>
+        <p className="mt-7 text-center text-xs text-slate-400">
+          SPKA DIGITAL • DPD 9 JEMBER
+        </p>
       </div>
     </main>
   );
