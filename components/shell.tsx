@@ -23,7 +23,7 @@ import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { createClient } from '@/lib/supabase/client';
 
-const ADMIN_UID = '5b025cce-63ea-4da8-b60b-62bbee7f7766';
+const ADMIN_UID = '82b4c1c4-173d-4a0f-839b-240db31273e0';
 function getAccountName(email?: string) {
   if (!email) return 'Anggota SPKA';
 
