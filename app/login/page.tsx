@@ -90,7 +90,7 @@ setMessage('Kode OTP berhasil dikirim. Silakan periksa inbox email Anda.');
 }
 
 
- async function verifyOtp(e: React.FormEvent<HTMLFormElement>) {
+async function verifyOtp(e: React.FormEvent<HTMLFormElement>) {
   e.preventDefault();
 
   if (busy) return;
@@ -102,13 +102,13 @@ setMessage('Kode OTP berhasil dikirim. Silakan periksa inbox email Anda.');
   try {
     const supabase = createClient();
 
-    const { error } = await supabase.auth.verifyOtp({
+    const { error: verifyError } = await supabase.auth.verifyOtp({
       email: email.trim(),
       token: token.trim(),
       type: 'email',
     });
 
-    if (error) {
+    if (verifyError) {
       setError(
         'Kode OTP salah atau sudah kedaluwarsa. Silakan coba lagi.'
       );
@@ -116,10 +116,31 @@ setMessage('Kode OTP berhasil dikirim. Silakan periksa inbox email Anda.');
       return;
     }
 
+    // Ambil identitas akun setelah OTP berhasil diverifikasi.
+    const {
+      data: { user },
+      error: userError,
+    } = await supabase.auth.getUser();
+
+    if (userError || !user) {
+      setError('Sesi login tidak ditemukan. Silakan coba kembali.');
+      setBusy(false);
+      return;
+    }
+
+    // UID khusus Administrator.
+    const ADMIN_UID = '82b4c1c4-173d-4a0f-839b-240db31273e0';
+
+    // Arahkan berdasarkan identitas akun.
+    const destination =
+      user.id === ADMIN_UID
+        ? '/dashboard'
+        : '/anggota/dashboard';
+
     setMessage('Verifikasi berhasil. Mengalihkan ke dashboard...');
 
-    router.replace('/anggota/dashboard');
-    router.refresh();
+    // Pastikan navigasi dilakukan setelah sesi berhasil terbaca.
+    window.location.replace(destination);
 
   } catch (err) {
     setError(
