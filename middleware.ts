@@ -7,7 +7,6 @@ const ADMIN_USER_ID = '82b4c1c4-173d-4a0f-839b-240db31273e0';
 export async function middleware(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
 
-  // Rute khusus Admin.
   const adminRoutes = [
     '/dashboard',
     '/administrasi',
@@ -18,7 +17,6 @@ export async function middleware(request: NextRequest) {
     '/agenda-admin',
   ];
 
-  // Rute anggota.
   const memberRoutes = [
     '/anggota/dashboard',
     '/aspirasi',
@@ -27,35 +25,28 @@ export async function middleware(request: NextRequest) {
     '/regulasi',
   ];
 
-  // Rute yang dapat diakses semua pengguna yang sudah login.
   const sharedRoutes = [
     '/anggota',
     '/kartu',
   ];
 
   const isAdminRoute = adminRoutes.some(
-    (route) =>
-      pathname === route || pathname.startsWith(`${route}/`)
+    (route) => pathname === route || pathname.startsWith(`${route}/`)
   );
 
   const isMemberRoute = memberRoutes.some(
-    (route) =>
-      pathname === route || pathname.startsWith(`${route}/`)
+    (route) => pathname === route || pathname.startsWith(`${route}/`)
   );
 
   const isSharedRoute = sharedRoutes.some(
-    (route) =>
-      pathname === route || pathname.startsWith(`${route}/`)
+    (route) => pathname === route || pathname.startsWith(`${route}/`)
   );
 
-  // Halaman publik tidak memerlukan autentikasi.
   if (!isAdminRoute && !isMemberRoute && !isSharedRoute) {
     return NextResponse.next();
   }
 
-  let response = NextResponse.next({
-    request,
-  });
+  let response = NextResponse.next({ request });
 
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -65,21 +56,16 @@ export async function middleware(request: NextRequest) {
         getAll() {
           return request.cookies.getAll();
         },
-
-        setAll(
-          cookiesToSet: {
-            name: string;
-            value: string;
-            options: CookieOptions;
-          }[]
-        ) {
+        setAll(cookiesToSet: {
+          name: string;
+          value: string;
+          options: CookieOptions;
+        }[]) {
           cookiesToSet.forEach(({ name, value }) => {
             request.cookies.set(name, value);
           });
 
-          response = NextResponse.next({
-            request,
-          });
+          response = NextResponse.next({ request });
 
           cookiesToSet.forEach(({ name, value, options }) => {
             response.cookies.set(name, value, options);
@@ -115,7 +101,6 @@ export async function middleware(request: NextRequest) {
     return redirect;
   }
 
-  // Pengguna belum login.
   if (!user) {
     return redirectWithCookies(
       isAdminRoute ? '/login/admin' : '/login'
@@ -124,17 +109,13 @@ export async function middleware(request: NextRequest) {
 
   const isAdmin = user.id === ADMIN_USER_ID;
 
-  // Admin tidak boleh masuk ke halaman khusus anggota.
-  if (isMemberRoute && isAdmin) {
-    return redirectWithCookies('/dashboard');
-  }
-
   // Anggota tidak boleh masuk ke halaman khusus Admin.
+  // Admin boleh mengakses dashboard anggota.
+
   if (isAdminRoute && !isAdmin) {
     return redirectWithCookies('/anggota/dashboard');
   }
 
-  // Rute bersama dapat diakses semua pengguna yang sudah login.
   return response;
 }
 
