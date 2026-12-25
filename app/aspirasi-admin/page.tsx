@@ -38,38 +38,49 @@ async function verifyAdmin() {
 async function updateAspirasi(formData: FormData) {
   'use server';
 
-  const id = String(formData.get('id') || '');
-  const status = String(formData.get('status') || '');
+  const id = String(formData.get('id') || '').trim();
+  const status = String(formData.get('status') || '').trim();
   const tanggapan = String(formData.get('tanggapan') || '').trim();
 
   const allowedStatuses = ['Menunggu', 'Diproses', 'Selesai'];
 
   if (!id || !allowedStatuses.includes(status)) {
-    throw new Error('Data aspirasi tidak valid.');
+    throw new Error('ID atau status aspirasi tidak valid.');
   }
 
   if (tanggapan.length > 5000) {
     throw new Error('Tanggapan maksimal 5000 karakter.');
   }
 
-  await verifyAdmin();
+  // Verifikasi Admin dan gunakan koneksi yang sama.
+  const supabase = await verifyAdmin();
 
-  const supabase = await createClient();
-
-  const { error } = await supabase
+  const { data, error } = await supabase
     .from('aspirasi')
     .update({
       status,
       tanggapan_admin: tanggapan || null,
     })
-    .eq('id', id);
+    .eq('id', id)
+    .select('id, status, tanggapan_admin')
+    .maybeSingle();
 
   if (error) {
-    throw new Error(`Gagal memperbarui aspirasi: ${error.message}`);
+    console.error('SPKA UPDATE ASPIRASI ERROR:', error);
+    throw new Error(`Gagal menyimpan tanggapan: ${error.message}`);
+  }
+
+  // Pastikan data benar-benar ditemukan dan diperbarui.
+  if (!data) {
+    throw new Error(
+      'Data aspirasi tidak berubah. Periksa ID aspirasi dan kebijakan RLS Supabase.'
+    );
   }
 
   revalidatePath('/aspirasi-admin');
   revalidatePath('/aspirasi');
+
+  return { success: true };
 }
 
 async function deleteAspirasi(formData: FormData) {
