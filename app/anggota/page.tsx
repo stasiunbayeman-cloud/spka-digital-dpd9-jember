@@ -18,7 +18,7 @@ import {
 import { createClient } from '@/lib/supabase/server';
 import { redirect } from 'next/navigation';
 
-const ADMIN_UID = '82b4c1c4-173d-4a0f-839b-240db31273e0';
+
 
 const DPC_LIST = [
   { nama: 'Jember', zona: 'Zona Tengah', warna: '#008FC5' },
@@ -43,8 +43,8 @@ export default async function Members({
     data: { user },
   } = await supabase.auth.getUser();
 
-  if (!user) redirect('/login/admin');
-  if (user.id !== ADMIN_UID) redirect('/anggota/dashboard');
+  // Pengguna wajib login, baik Admin maupun Anggota OTP.
+  if (!user) redirect('/login');
 
   const safeQ = q.replace(/[(),]/g, ' ').trim();
 
