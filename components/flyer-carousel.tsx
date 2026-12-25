@@ -26,6 +26,11 @@ const flyers = [
     title: "Terima Kasih Keluarga Besar PT KAI",
     category: "APRESIASI ORGANISASI",
   },
+  {
+  image: "/natal-tahun-baru-2027.JPG",
+  title: "Selamat Hari Natal dan Tahun Baru 2027",
+  category: "UCAPAN ORGANISASI",
+},
 ];
 
 export default function FlyerCarousel() {
