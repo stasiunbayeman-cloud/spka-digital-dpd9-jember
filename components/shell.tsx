@@ -122,55 +122,39 @@ if (!user) {
   }, []);
 
 
-// LOGOUT SESUAI IDENTITAS AKUN SUPABASE
-async function logout() {
-  const supabase = createClient();
 
-  setOpen(false);
+  // LOGOUT SESUAI AREA DASHBOARD
+  async function logout() {
+    const supabase = createClient();
 
-  try {
-    // Ambil identitas akun sebelum logout
-    const {
-      data: { user },
-      error: userError,
-    } = await supabase.auth.getUser();
+    setOpen(false);
 
-    if (userError || !user) {
-      await supabase.auth.signOut();
+    try {
+      // Tentukan tujuan berdasarkan dashboard yang sedang digunakan.
+      const destination = isMemberArea ? '/login' : '/login/admin';
 
-      window.location.replace('/login');
-      return;
+      const { error } = await supabase.auth.signOut();
+
+      if (error) {
+        console.error('Gagal logout:', error.message);
+        return;
+      }
+
+      // Bersihkan status akun.
+      setRole(null);
+      setAccountName('Anggota SPKA');
+
+      // Bersihkan cookie tambahan jika tersedia.
+      document.cookie =
+        'spka_browser_session=; Path=/; Max-Age=0; SameSite=Lax';
+
+      // Arahkan ke halaman login sesuai area dashboard.
+      window.location.replace(destination);
+    } catch (error) {
+      console.error('Terjadi kesalahan saat logout:', error);
     }
-
-    // Tentukan halaman tujuan berdasarkan UID
-    const destination =
-      user.id === ADMIN_UID
-        ? '/login/admin'
-        : '/login';
-
-    // Hentikan sesi Supabase
-    const { error } = await supabase.auth.signOut();
-
-    if (error) {
-      console.error('Gagal logout:', error.message);
-      return;
-    }
-
-    // Bersihkan status akun
-    setRole(null);
-    setAccountName('Anggota SPKA');
-
-    // Bersihkan cookie tambahan jika tersedia
-    document.cookie =
-      'spka_browser_session=; Path=/; Max-Age=0; SameSite=Lax';
-
-    // Arahkan ke halaman login sesuai akun
-    window.location.replace(destination);
-
-  } catch (error) {
-    console.error('Terjadi kesalahan saat logout:', error);
   }
-}
+
  // PEMISAHAN MENU BERDASARKAN HALAMAN
 const isMemberArea =
   mode === 'member' ||
