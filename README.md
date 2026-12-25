@@ -44,5 +44,5 @@ Aplikasi internal untuk pencatatan anggota, mutasi wilayah, administrasi, dan pe
 - Pencatatan dan daftar pengajuan mutasi
 - Ringkasan laporan per wilayah
 - Kerangka halaman administrasi, kartu anggota, dan pengaturan
-
+Deployment trigger update - 25 December 2026.
 Halaman administrasi dokumen, penerbitan KTA, persetujuan mutasi, export Excel/PDF, audit log, dan role-based permissions masih perlu dilengkapi sebelum operasional penuh.
