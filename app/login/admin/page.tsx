@@ -59,17 +59,12 @@ if (error) {
       }
 
       
-      // Membuat cookie sementara selama sesi browser berlangsung.
-      const secureFlag =
-        window.location.protocol === 'https:' ? '; Secure' : '';
+   setError('');
 
-      document.cookie =
-        `spka_browser_session=1; Path=/; SameSite=Lax${secureFlag}`;
+// Arahkan Admin ke dashboard setelah sesi Supabase terbentuk.
+await supabase.auth.getSession();
 
-      setError('');
-
-      // Arahkan Admin ke dashboard.
-      window.location.replace('/dashboard');
+window.location.replace('/dashboard');
 
     } catch {
       setError('Terjadi kesalahan. Silakan coba kembali.');
