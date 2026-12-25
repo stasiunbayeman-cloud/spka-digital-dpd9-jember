@@ -79,10 +79,7 @@ async function updateAspirasi(formData: FormData) {
 
   revalidatePath('/aspirasi-admin');
   revalidatePath('/aspirasi');
-
-  return { success: true };
 }
-
 async function deleteAspirasi(formData: FormData) {
   'use server';
 
