@@ -2,7 +2,7 @@
 import { createServerClient, type CookieOptions } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
 
-const ADMIN_USER_ID = '5b025cce-63ea-4da8-b60b-62bbee7f7766';
+const ADMIN_USER_ID = '82b4c1c4-173d-4a0f-839b-240db31273e0';
 
 export async function middleware(request: NextRequest) {
   let supabaseResponse = NextResponse.next({
