@@ -11,6 +11,16 @@ import {
 } from "lucide-react";
 
 const flyers = [
+    {
+    image: "/dukungan-spka-posko-nataru-2026-2027.jpg",
+    title: "Dukungan SPKA dalam Posko Angkutan Natal 2026 dan Tahun Baru 2027",
+    category: "KEGIATAN ORGANISASI",
+  },
+  {
+    image: "/dukungan-spka-posko-nataru-dpd-jember-2026-2027.jpg",
+    title: "Dukungan SPKA DPD Jember dan DPC Kantor Daop untuk Posko Nataru 2026/2027",
+    category: "KEGIATAN ORGANISASI",
+  },
   {
     image: "/birthday-ali-alfandi.JPG",
     title: "Selamat Ulang Tahun Ali Alfandi",
