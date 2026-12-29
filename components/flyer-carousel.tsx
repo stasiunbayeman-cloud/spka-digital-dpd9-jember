@@ -13,7 +13,7 @@ import {
 const flyers = [
   
   {
-    image: "/forfeo-spka-mini-soccer-2027.webp",
+    image: "/forfeo-spka-mini-soccer-2027.JPG",
     title: "FORFEO SPKA 2027 - Mini Soccer",
     category: "KEGIATAN OLAHRAGA",
   },
