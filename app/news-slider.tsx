@@ -6,6 +6,17 @@ import Link from 'next/link';
 import { ChevronLeft, ChevronRight, ArrowRight } from 'lucide-react';
 
 const slides = [
+  
+  {
+    category: 'KEGIATAN OLAHRAGA',
+    title: 'FORFEO SPKA 2027, Ajang Silaturahmi dan Kebersamaan Pekerja Perkeretaapian',
+    date: '5 Januari 2027',
+    description:
+      'SPKA menggelar Mini Soccer bersama SPKAI Services di Jember Mini Soccer. Kegiatan ini melibatkan 3 tim SPKA dan 1 tim SPKAI Services sebagai wujud solidaritas, sportivitas, dan kebersamaan antarpekerja.',
+    image: '/forfeo-spka-mini-soccer-2027.webp',
+    href: '/pengumuman',
+  },
+
   {
     category: 'KEGIATAN ORGANISASI',
     title:
