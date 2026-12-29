@@ -529,89 +529,79 @@ const [
   </div>
 ) : (
            <div className="w-full overflow-x-auto overscroll-x-contain">
-  <table className="w-full min-w-[850px] text-left text-sm">
-                <thead className="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                  <tr>
-                    <th className="px-5 py-4">No.</th>
-                    <th className="px-5 py-4">Identitas Anggota</th>
-                    <th className="px-5 py-4">NIPP / Nomor</th>
-                    <th className="px-5 py-4">DPC</th>
-                    <th className="px-5 py-4">Unit Kerja</th>
-                    <th className="px-5 py-4">Status</th>
-                  </tr>
-                </thead>
 
-                <tbody className="divide-y divide-slate-100">
-                  {members.length > 0 ? (
-                    members.map((member, index) => (
-                      <tr
-                        key={member.id}
-                        className="transition hover:bg-sky-50/50"
-                      >
-                        <td className="px-5 py-4 text-slate-400">
-                          {index + 1}
-                        </td>
+<table className="w-full min-w-[1150px] text-left text-sm">
+  <thead className="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+    <tr>
+      <th className="px-5 py-4">No.</th>
+      <th className="px-5 py-4">Nama Anggota</th>
+      <th className="px-5 py-4">NIPP</th>
+      <th className="px-5 py-4">Jabatan</th>
+      <th className="px-5 py-4">DPC</th>
+      <th className="px-5 py-4">Unit Kerja</th>
+      <th className="px-5 py-4">Status</th>
+    </tr>
+  </thead>
 
-                        <td className="px-5 py-4">
-                          <div className="flex items-center gap-3">
-                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0B2948] to-[#008FC5] text-sm font-bold text-white">
-                              {(member.nama || 'A').charAt(0).toUpperCase()}
-                            </div>
-                            <div>
-                              <p className="font-bold text-[#0B2948]">
-                                {member.nama}
-                              </p>
-                              <p className="mt-1 text-xs text-slate-400">
-                                {member.jabatan || 'Jabatan belum diisi'}
-                              </p>
-                            </div>
-                          </div>
-                        </td>
+  <tbody className="divide-y divide-slate-100">
+    {members.length > 0 ? (
+      members.map((member, index) => (
+        <tr key={member.id} className="transition hover:bg-sky-50/50">
+          <td className="px-5 py-4 text-slate-400">
+            {index + 1}
+          </td>
 
-                        <td className="px-5 py-4 font-semibold text-slate-600">
-                          {member.nomor_anggota || '—'}
-                        </td>
+          <td className="px-5 py-4 font-bold text-[#0B2948]">
+            {member.nama || '—'}
+          </td>
 
-                        <td className="px-5 py-4 text-slate-600">
-                          {member.dpc || '—'}
-                        </td>
+          <td className="px-5 py-4 font-semibold text-slate-600">
+            {member.nomor_anggota || '—'}
+          </td>
 
-                        <td className="px-5 py-4 text-slate-600">
-                          {member.unit_kerja || '—'}
-                        </td>
+          <td className="px-5 py-4 text-slate-600">
+            {member.jabatan || 'Belum diisi'}
+          </td>
 
-                        <td className="px-5 py-4">
-                          <span
-                            className={`inline-flex rounded-full px-3 py-1.5 text-[11px] font-bold ${
-                              member.status === 'aktif'
-                                ? 'bg-emerald-50 text-emerald-700'
-                                : member.status === 'calon'
-                                  ? 'bg-amber-50 text-amber-700'
-                                  : 'bg-slate-100 text-slate-600'
-                            }`}
-                          >
-                            {member.status || 'Belum diisi'}
-                          </span>
-                        </td>
-                      </tr>
-                    ))
-                  ) : (
-                    <tr>
-                      <td colSpan={6} className="px-5 py-16 text-center">
-                        <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-50 text-slate-300">
-                          <Users size={27} />
-                        </div>
-                        <p className="font-bold text-slate-600">
-                          Data anggota tidak ditemukan
-                        </p>
-                        <p className="mt-1 text-xs text-slate-400">
-                          Silakan ubah kata kunci atau pilih DPC lainnya.
-                        </p>
-                      </td>
-                    </tr>
-                  )}
-                </tbody>
-              </table>
+          <td className="px-5 py-4 font-semibold text-[#008FC5]">
+            {member.dpc || '—'}
+          </td>
+
+          <td className="px-5 py-4 text-slate-600">
+            {member.unit_kerja || '—'}
+          </td>
+
+          <td className="px-5 py-4">
+            <span className={`inline-flex rounded-full px-3 py-1.5 text-[11px] font-bold ${
+              member.status === 'aktif'
+                ? 'bg-emerald-50 text-emerald-700'
+                : member.status === 'calon'
+                  ? 'bg-amber-50 text-amber-700'
+                  : 'bg-slate-100 text-slate-600'
+            }`}>
+              {member.status || 'Belum diisi'}
+            </span>
+          </td>
+        </tr>
+      ))
+    ) : (
+      <tr>
+        <td colSpan={7} className="px-5 py-16 text-center">
+          <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-50 text-slate-300">
+            <Users size={27} />
+          </div>
+          <p className="font-bold text-slate-600">
+            Data anggota tidak ditemukan
+          </p>
+          <p className="mt-1 text-xs text-slate-400">
+            Silakan ubah kata kunci atau pilih DPC lainnya.
+          </p>
+        </td>
+      </tr>
+    )}
+  </tbody>
+</table>
+
             </div>
           )}
 
