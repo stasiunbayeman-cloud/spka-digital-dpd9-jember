@@ -115,9 +115,9 @@ const showAllMembers = params.semua === '1';
 
   let membersPageQuery = supabase
     .from('members')
-    .select('nama, nomor_anggota, dpc, status, created_at', {
-      count: 'exact',
-    })
+   .select('nama, nomor_anggota, jabatan, dpc, unit_kerja, status, created_at', {
+  count: 'exact',
+})
     .order('created_at', { ascending: false })
     .range(
       (currentPage - 1) * pageSize,
@@ -141,7 +141,7 @@ const showAllMembers = params.semua === '1';
   ] = await Promise.all([
     supabase
       .from('members')
-      .select('nama, nomor_anggota, dpc, status, created_at')
+     .select('nama, nomor_anggota, jabatan, dpc, unit_kerja, status, created_at')
       .order('created_at', { ascending: false }),
 
     supabase
@@ -513,55 +513,44 @@ const showAllMembers = params.semua === '1';
     </div>
 
     <div className="overflow-x-auto">
-      <table className="w-full min-w-[560px] text-left">
-        <thead className="bg-slate-50">
-          <tr className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
-            <th className="px-4 py-3">No.</th>
-            <th className="px-4 py-3">Nama Anggota</th>
-            <th className="px-4 py-3">Nomor Anggota</th>
-            <th className="px-4 py-3">Status</th>
-          </tr>
-        </thead>
+    
+<table className="w-full min-w-[1150px] text-left text-sm">
+  <thead className="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+    <tr>
+      <th className="px-4 py-4">No.</th>
+      <th className="px-4 py-4">Nama Anggota</th>
+      <th className="px-4 py-4">NIPP</th>
+      <th className="px-4 py-4">Jabatan</th>
+      <th className="px-4 py-4">DPC</th>
+      <th className="px-4 py-4">Unit Kerja</th>
+      <th className="px-4 py-4">Status</th>
+    </tr>
+  </thead>
+  <tbody className="divide-y divide-slate-100">
+    {members.map((member, index) => (
+      <tr key={member.id} className="hover:bg-sky-50/50">
+        <td className="px-4 py-4">{index + 1}</td>
+        <td className="px-4 py-4 font-bold text-[#0B2948]">
+          {member.nama || "—"}
+        </td>
+        <td className="px-4 py-4">{member.nomor_anggota || "—"}</td>
+        <td className="px-4 py-4">{member.jabatan || "Belum diisi"}</td>
+        <td className="px-4 py-4">{member.dpc || "—"}</td>
+        <td className="px-4 py-4">{member.unit_kerja || "—"}</td>
+        <td className="px-4 py-4">
+          <span className={`rounded-full px-3 py-1 text-xs font-bold ${
+            member.status === "aktif"
+              ? "bg-emerald-50 text-emerald-700"
+              : "bg-slate-100 text-slate-600"
+          }`}>
+            {member.status || "Belum diisi"}
+          </span>
+        </td>
+      </tr>
+    ))}
+  </tbody>
+</table>
 
-        <tbody className="divide-y divide-slate-100">
-          {filteredMembers.length > 0 ? (
-            filteredMembers.map((member, index) => (
-              <tr
-                key={`${member.nomor_anggota || member.nama}-${index}`}
-                className="text-xs transition hover:bg-sky-50/50"
-              >
-                <td className="px-4 py-3 text-slate-400">
-                                   {(currentPage - 1) * pageSize + index + 1}
-                </td>
-                <td className="px-4 py-3 font-bold text-[#0B2948]">
-                  {member.nama}
-                </td>
-                <td className="px-4 py-3 text-slate-500">
-                  {member.nomor_anggota || '-'}
-                </td>
-                <td className="px-4 py-3">
-                  <span className="rounded-full bg-sky-50 px-2.5 py-1 text-[10px] font-bold text-[#008FC5]">
-                    {member.status || 'Belum ada status'}
-                  </span>
-                </td>
-              </tr>
-            ))
-                     ) : (
-                <tr>
-                  <td
-                    colSpan={4}
-                    className="px-5 py-10 text-center text-xs text-slate-400"
-                  >
-                                       {searchQuery
-                      ? `Tidak ditemukan anggota dengan kata kunci "${searchQuery}".`
-                      : selectedDpc
-                        ? `Belum ada anggota pada DPC ${selectedDpc}.`
-                        : 'Belum ada data anggota.'}
-                  </td>
-                </tr>
-              )}
-        </tbody>
-      </table>
      </div>
 
     {/* PAGINATION */}
