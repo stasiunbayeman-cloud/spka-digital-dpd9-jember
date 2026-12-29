@@ -572,15 +572,17 @@ const [
           </td>
 
           <td className="px-5 py-4">
-            <span className={`inline-flex rounded-full px-3 py-1.5 text-[11px] font-bold ${
-              member.status === 'aktif'
-                ? 'bg-emerald-50 text-emerald-700'
-                : member.status === 'calon'
-                  ? 'bg-amber-50 text-amber-700'
-                  : 'bg-slate-100 text-slate-600'
-            }`}>
-              {member.status || 'Belum diisi'}
-            </span>
+          
+<span className={`inline-flex rounded-full px-3 py-1.5 text-[11px] font-bold ${
+  (member.status || '').trim().toLowerCase() === 'aktif'
+    ? 'bg-emerald-50 text-emerald-700'
+    : (member.status || '').trim().toLowerCase() === 'calon'
+      ? 'bg-amber-50 text-amber-700'
+      : 'bg-slate-100 text-slate-600'
+}`}>
+  {member.status || 'Belum diisi'}
+</span>
+
           </td>
         </tr>
       ))
