@@ -11,6 +11,13 @@ import {
 } from "lucide-react";
 
 const flyers = [
+  
+  {
+    image: "/forfeo-spka-mini-soccer-2027.webp",
+    title: "FORFEO SPKA 2027 - Mini Soccer",
+    category: "KEGIATAN OLAHRAGA",
+  },
+
     {
     image: "/dukungan-spka-posko-nataru-2026-2027.jpg",
     title: "Dukungan SPKA dalam Posko Angkutan Natal 2026 dan Tahun Baru 2027",
