@@ -3,6 +3,8 @@ import './globals.css';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import OrganizationSchema from './organization-schema';
+import { Suspense } from 'react';
+import TopLoadingBar from '@/components/top-loading-bar';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.spka9jember.id'),
@@ -56,10 +58,14 @@ export default function RootLayout({
 }) {
   return (
     <html lang="id">
-      <body>
-        <OrganizationSchema />
-        {children}
-      </body>
+   <body>
+  <Suspense fallback={null}>
+    <TopLoadingBar />
+  </Suspense>
+
+  <OrganizationSchema />
+  {children}
+</body>
     </html>
   );
 }
