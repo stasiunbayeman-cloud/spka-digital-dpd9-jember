@@ -11,7 +11,11 @@ import {
 } from "lucide-react";
 
 const flyers = [
-  
+    {
+    image: "/ucapan-tahun-baru-2027-spka-dpd9.jpg",
+    title: "Selamat Tahun Baru 2027, Keluarga Besar SPKA DPD 9 Jember",
+    category: "UCAPAN ORGANISASI",
+  },
   {
     image: "/forfeo-spka-mini-soccer-2027.JPG",
     title: "FORFEO SPKA 2027 - Mini Soccer",
