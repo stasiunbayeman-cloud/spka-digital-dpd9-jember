@@ -480,12 +480,18 @@ const showAllMembers = params.semua === '1';
     {dpcStats.map((dpc) => {
       const Icon = dpc.icon;
 
-      return (
-  style={{
-  background: `linear-gradient(145deg, ${dpc.fill} 0%, ${dpc.fill} 85%, rgba(255,255,255,0.12) 150%)`,
-  boxShadow: '0 6px 18px rgba(255,255,255,0.28), inset 0 1px 2px rgba(255,255,255,0.25)',
-}}
-          <div
+   return (
+  <Link
+    key={dpc.name}
+    href={`/anggota/dashboard?dpc=${encodeURIComponent(dpc.name)}#daftar-anggota`}
+    className="group relative isolate min-w-0 overflow-hidden rounded-2xl border border-white/80 p-3.5 transition-all duration-300 hover:-translate-y-1 sm:rounded-3xl sm:p-5"
+    style={{
+      background: `linear-gradient(145deg, ${dpc.fill} 0%, ${dpc.fill} 85%, rgba(255,255,255,0.12) 150%)`,
+      color: '#FFFFFF',
+      boxShadow: '0 6px 18px rgba(255,255,255,0.28), inset 0 1px 2px rgba(255,255,255,0.25)',
+    }}
+  >
+    <div
             className="pointer-events-none absolute -right-8 -top-10 h-28 w-28 rounded-full opacity-40 transition-transform duration-500 group-hover:scale-125"
             style={{ backgroundColor: dpc.iconBg }}
           />
