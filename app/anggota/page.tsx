@@ -53,7 +53,7 @@ export default async function Members({
    .select(
   'id, nomor_anggota, nama, jabatan, kedudukan, dpc, status, created_at'
 )
-    .order('created_at', { ascending: false })
+    .order('nama', { ascending: true })
     .range(0, 999);
 
 if (safeQ) {
