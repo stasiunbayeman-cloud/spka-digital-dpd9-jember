@@ -150,15 +150,7 @@ function StatCard({
         </div>
       </div>
 
-      <div className="mt-3 flex items-center justify-between">
-        <span className="text-[10px] font-semibold text-[#008FC5]">
-          {active ? 'Sedang dipilih' : 'Lihat daftar'}
-        </span>
-
-        <span className="text-xs font-bold text-[#008FC5] transition-transform group-hover:translate-x-1">
-          →
-        </span>
-      </div>
+     
     </Link>
   );
 }
