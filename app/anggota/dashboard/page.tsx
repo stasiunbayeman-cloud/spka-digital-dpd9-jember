@@ -202,14 +202,6 @@ const selectedFilter = ['aktif', 'calon', 'mutasi'].includes(
   const searchTerm = searchQuery.trim().replace(/[(),]/g, ' ');
 
 
-  // PENGATURAN PAGINATION
-  const pageSize = 25;
-  const currentPage = Math.max(
-    1,
-    Number.parseInt(params.page || '1', 10) || 1
-  );
-
-  const searchTerm = searchQuery.trim().replace(/[(),]/g, ' ');
 
   // QUERY ANGGOTA
   let membersPageQuery = supabase
@@ -240,18 +232,18 @@ const selectedFilter = ['aktif', 'calon', 'mutasi'].includes(
   );
 
   // QUERY MUTASI TERTUNDA
-  const transfersPageQuery = supabase
-    .from('transfers')
-    .select(
-      'id, member_id, from_region, to_region, request_date, status, created_at, members(nama, nomor_anggota)',
-      { count: 'exact' }
-    )
-    .eq('status', 'diajukan')
-    .order('created_at', { ascending: false })
-    .range(
-      (currentPage - 1) * pageSize,
-      currentPage * pageSize - 1
-    );
+ const transfersPageQuery = supabase
+  .from('transfers')
+  .select(
+    'id, member_id, from_region, to_region, request_date, status, created_at, members(full_name, member_number)',
+    { count: 'exact' }
+  )
+  .eq('status', 'diajukan')
+  .order('created_at', { ascending: false })
+  .range(
+    (currentPage - 1) * pageSize,
+    currentPage * pageSize - 1
+  );
 
   // AMBIL DATA SECARA BERSAMAAN
   const [
@@ -325,16 +317,7 @@ const selectedFilter = ['aktif', 'calon', 'mutasi'].includes(
 
   const latestMembers = members.slice(0, 5);
 
-  const activePercent = total > 0 ? (active / total) * 100 : 0;
-  const candidatePercent = total > 0 ? (candidate / total) * 100 : 0;
-  const inactivePercent = total > 0 ? (inactive / total) * 100 : 0;
-
-  const donutBackground =
-    total > 0
-      ? `conic-gradient(#0097CC 0% ${activePercent}%, #FF9800 ${activePercent}% ${activePercent + candidatePercent}%, #94A3B8 ${activePercent + candidatePercent}% 100%)`
-      : '#E2E8F0';
-
-  const welcomeName = getWelcomeName(user.email);
+ 
 
   // MEMPERTAHANKAN FILTER SAAT PINDAH HALAMAN
   const buildPageHref = (targetPage: number) => {
@@ -381,17 +364,7 @@ const selectedFilter = ['aktif', 'calon', 'mutasi'].includes(
       : '#E2E8F0';
 
     const welcomeName = getWelcomeName(user.email);  
-  const buildPageHref = (targetPage: number) => {
-    const query = new URLSearchParams();
-
-    if (selectedDpc) query.set('dpc', selectedDpc);
-    if (searchQuery) query.set('q', searchQuery);
-    if (showAllMembers) query.set('semua', '1');
-
-    query.set('page', String(targetPage));
-
-    return `/anggota/dashboard?${query.toString()}#daftar-anggota`;
-  };
+ 
 
   return (
     <Shell mode="member">
@@ -556,13 +529,25 @@ const selectedFilter = ['aktif', 'calon', 'mutasi'].includes(
       />
     )}
 
-    <input
-      type="search"
-      name="q"
-      defaultValue={searchQuery}
-      placeholder="Masukkan nama atau nomor anggota..."
-      className="min-w-0 flex-1 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700 outline-none transition focus:border-[#008FC5] focus:bg-white focus:ring-2 focus:ring-sky-100"
-    />
+
+{/* PERTAHANKAN FILTER YANG DIPILIH */}
+{selectedFilter !== 'semua' && (
+  <input
+    type="hidden"
+    name="filter"
+    value={selectedFilter}
+  />
+)}
+
+{/* INPUT PENCARIAN */}
+<input
+  type="search"
+  name="q"
+  defaultValue={searchQuery}
+  placeholder="Masukkan Nama atau Nipp anggota..."
+  className="min-w-0 flex-1 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700 outline-none transition focus:border-[#008FC5] focus:bg-white focus:ring-2 focus:ring-sky-100"
+/>
+   
 
     <div className="flex gap-2">
       <button
@@ -731,14 +716,16 @@ const selectedFilter = ['aktif', 'calon', 'mutasi'].includes(
             ? 'Hasil Pencarian Seluruh Anggota'
             : 'Seluruh Anggota SPKA'}
 </h2>
-                     <p className="mt-1 text-[11px] text-slate-400">
-              {selectedDpc
-                ? `Menampilkan ${totalFilteredMembers} anggota dari DPC ${selectedDpc}.`
-                : searchQuery
-                  ? `Menampilkan ${totalFilteredMembers} hasil pencarian dari seluruh DPC.`
-                  : `Menampilkan seluruh ${totalFilteredMembers} anggota SPKA.`}
-            </p>
-
+                  <p className="mt-1 text-[11px] text-slate-400">
+  Menampilkan {totalFilteredMembers.toLocaleString('id-ID')} data
+  {selectedFilter === 'mutasi'
+    ? ' pengajuan mutasi tertunda.'
+    : selectedFilter === 'aktif'
+      ? ' anggota aktif.'
+      : selectedFilter === 'calon'
+        ? ' calon anggota.'
+        : ' anggota SPKA.'}
+</p>
   <Link
   href="/anggota/dashboard?semua=1#daftar-anggota"
   className="flex items-center gap-1 text-xs font-bold text-[#008FC5] hover:underline"
@@ -766,32 +753,27 @@ const selectedFilter = ['aktif', 'calon', 'mutasi'].includes(
 </thead>
 
 
-  <tbody className="divide-y divide-slate-100">
-   {filteredMembers.length > 0 ? (
-  filteredMembers.map((member, index) => (
-        <tr
-          key={`${member.nomor_anggota || member.nama}-${index}`}
-          className="text-xs transition hover:bg-sky-50/50"
-        >
+ 
+<tbody className="divide-y divide-slate-100">
+  {selectedFilter === 'mutasi' ? (
+    filteredTransfers.length > 0 ? (
+      filteredTransfers.map((transfer, index) => (
+        <tr key={transfer.id} className="text-xs hover:bg-sky-50/50">
           <td className="px-4 py-4 text-slate-400">
-           {(currentPage - 1) * pageSize + index + 1}
+            {(currentPage - 1) * pageSize + index + 1}
           </td>
-
           <td className="px-4 py-4 font-bold text-[#0B2948]">
-            {member.nama || '—'}
+            {transfer.members?.full_name || '—'}
           </td>
-
           <td className="px-4 py-4 text-slate-600">
-            {member.nomor_anggota || '—'}
+            {transfer.members?.member_number || '—'}
           </td>
-
           <td className="px-4 py-4 text-slate-600">
-            {member.jabatan || '—'}
+            {transfer.from_region || '—'} → {transfer.to_region || '—'}
           </td>
-
           <td className="px-4 py-4">
-            <span className="inline-flex rounded-lg bg-sky-50 px-3 py-1.5 text-xs font-bold text-[#008FC5]">
-              {member.kedudukan || 'Perlu Verifikasi'}
+            <span className="rounded-lg bg-amber-50 px-3 py-1.5 text-xs font-bold text-amber-700">
+              {transfer.status}
             </span>
           </td>
         </tr>
@@ -799,11 +781,44 @@ const selectedFilter = ['aktif', 'calon', 'mutasi'].includes(
     ) : (
       <tr>
         <td colSpan={5} className="px-5 py-10 text-center text-xs text-slate-400">
-          Belum ada data anggota.
+          Belum ada pengajuan mutasi tertunda.
         </td>
       </tr>
-    )}
-  </tbody>
+    )
+  ) : filteredMembers.length > 0 ? (
+    filteredMembers.map((member, index) => (
+      <tr
+        key={`${member.nomor_anggota || member.nama}-${index}`}
+        className="text-xs transition hover:bg-sky-50/50"
+      >
+        <td className="px-4 py-4 text-slate-400">
+          {(currentPage - 1) * pageSize + index + 1}
+        </td>
+        <td className="px-4 py-4 font-bold text-[#0B2948]">
+          {member.nama || '—'}
+        </td>
+        <td className="px-4 py-4 text-slate-600">
+          {member.nomor_anggota || '—'}
+        </td>
+        <td className="px-4 py-4 text-slate-600">
+          {member.jabatan || '—'}
+        </td>
+        <td className="px-4 py-4">
+          <span className="rounded-lg bg-sky-50 px-3 py-1.5 text-xs font-bold text-[#008FC5]">
+            {member.kedudukan || 'Perlu Verifikasi'}
+          </span>
+        </td>
+      </tr>
+    ))
+  ) : (
+    <tr>
+      <td colSpan={5} className="px-5 py-10 text-center text-xs text-slate-400">
+        Belum ada data anggota.
+      </td>
+    </tr>
+  )}
+</tbody>
+
 </table>
      </div>
 
@@ -1009,78 +1024,29 @@ const selectedFilter = ['aktif', 'calon', 'mutasi'].includes(
     </tr>
   </thead>
 
- 
 <tbody className="divide-y divide-slate-100">
-  {selectedFilter === 'mutasi' ? (
-    filteredTransfers.length > 0 ? (
-      filteredTransfers.map((transfer, index) => (
-        <tr
-          key={transfer.id}
-          className="text-xs transition hover:bg-sky-50/50"
-        >
-          <td className="px-4 py-4 text-slate-400">
-            {(currentPage - 1) * pageSize + index + 1}
-          </td>
-
-          <td className="px-4 py-4 font-bold text-[#0B2948]">
-            {transfer.members?.nama || '—'}
-          </td>
-
-          <td className="px-4 py-4 text-slate-600">
-            {transfer.members?.nomor_anggota || '—'}
-          </td>
-
-          <td className="px-4 py-4 text-slate-600">
-            {transfer.from_region || '—'} → {transfer.to_region || '—'}
-          </td>
-
-          <td className="px-4 py-4">
-            <span className="inline-flex rounded-lg bg-amber-50 px-3 py-1.5 text-xs font-bold text-amber-700">
-              {transfer.status}
-            </span>
-          </td>
-        </tr>
-      ))
-    ) : (
-      <tr>
-        <td colSpan={5} className="px-5 py-10 text-center text-xs text-slate-400">
-          Belum ada pengajuan mutasi tertunda.
-        </td>
-      </tr>
-    )
-  ) : filteredMembers.length > 0 ? (
-    filteredMembers.map((member, index) => (
-      <tr
-        key={`${member.nomor_anggota || member.nama}-${index}`}
-        className="text-xs transition hover:bg-sky-50/50"
-      >
-        <td className="px-4 py-4 text-slate-400">
-          {(currentPage - 1) * pageSize + index + 1}
-        </td>
-
+  {latestMembers.length > 0 ? (
+    latestMembers.map((member, index) => (
+      <tr key={`${member.nomor_anggota}-${index}`}>
+        <td className="px-4 py-4">{index + 1}</td>
         <td className="px-4 py-4 font-bold text-[#0B2948]">
           {member.nama || '—'}
         </td>
-
-        <td className="px-4 py-4 text-slate-600">
+        <td className="px-4 py-4">
           {member.nomor_anggota || '—'}
         </td>
-
-        <td className="px-4 py-4 text-slate-600">
+        <td className="px-4 py-4">
           {member.jabatan || '—'}
         </td>
-
         <td className="px-4 py-4">
-          <span className="inline-flex rounded-lg bg-sky-50 px-3 py-1.5 text-xs font-bold text-[#008FC5]">
-            {member.kedudukan || 'Perlu Verifikasi'}
-          </span>
+          {member.kedudukan || 'Perlu Verifikasi'}
         </td>
       </tr>
     ))
   ) : (
     <tr>
-      <td colSpan={5} className="px-5 py-10 text-center text-xs text-slate-400">
-        Belum ada data anggota.
+      <td colSpan={5} className="px-5 py-10 text-center text-slate-400">
+        Belum ada anggota terbaru.
       </td>
     </tr>
   )}
