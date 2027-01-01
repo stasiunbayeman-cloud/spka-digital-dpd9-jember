@@ -50,9 +50,9 @@ export default async function Members({
 
   let query = supabase
     .from('members')
-    .select(
-      'id, nomor_anggota, nama, email, no_hp, jabatan, unit_kerja, wilayah, dpc, status, created_at'
-    )
+   .select(
+  'id, nomor_anggota, nama, jabatan, kedudukan, dpc, status, created_at'
+)
     .order('created_at', { ascending: false })
     .limit(200);
 
@@ -530,78 +530,61 @@ const [
 ) : (
            <div className="w-full overflow-x-auto overscroll-x-contain">
 
-<table className="w-full min-w-[1150px] text-left text-sm">
-  <thead className="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-    <tr>
-      <th className="px-5 py-4">No.</th>
-      <th className="px-5 py-4">Nama Anggota</th>
-      <th className="px-5 py-4">NIPP</th>
-      <th className="px-5 py-4">Jabatan</th>
-      <th className="px-5 py-4">DPC</th>
-      <th className="px-5 py-4">Unit Kerja</th>
-      <th className="px-5 py-4">Status</th>
-    </tr>
-  </thead>
+<table className="w-full min-w-[850px] text-left text-sm">
+ <thead className="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+  <tr>
+    <th className="px-5 py-4">No.</th>
+    <th className="px-5 py-4">Nama Anggota</th>
+    <th className="px-5 py-4">NIPP</th>
+    <th className="px-5 py-4">Jabatan</th>
+    <th className="px-5 py-4">Kedudukan DPC</th>
+  </tr>
+</thead>
+<tbody className="divide-y divide-slate-100">
+  {members.length > 0 ? (
+    members.map((member, index) => (
+      <tr key={member.id} className="transition hover:bg-sky-50/50">
+        <td className="px-5 py-4 text-slate-400">
+          {index + 1}
+        </td>
 
-  <tbody className="divide-y divide-slate-100">
-    {members.length > 0 ? (
-      members.map((member, index) => (
-        <tr key={member.id} className="transition hover:bg-sky-50/50">
-          <td className="px-5 py-4 text-slate-400">
-            {index + 1}
-          </td>
+        <td className="px-5 py-4 font-bold text-[#0B2948]">
+          {member.nama || '—'}
+        </td>
 
-          <td className="px-5 py-4 font-bold text-[#0B2948]">
-            {member.nama || '—'}
-          </td>
+        <td className="px-5 py-4 font-semibold text-slate-600">
+          {member.nomor_anggota || '—'}
+        </td>
 
-          <td className="px-5 py-4 font-semibold text-slate-600">
-            {member.nomor_anggota || '—'}
-          </td>
+        <td className="px-5 py-4 text-slate-600">
+          {member.jabatan || '—'}
+        </td>
 
-          <td className="px-5 py-4 text-slate-600">
-            {member.jabatan || 'Belum diisi'}
-          </td>
-
-          <td className="px-5 py-4 font-semibold text-[#008FC5]">
-            {member.dpc || '—'}
-          </td>
-
-          <td className="px-5 py-4 text-slate-600">
-            {member.unit_kerja || '—'}
-          </td>
-
-          <td className="px-5 py-4">
-          
-<span className={`inline-flex rounded-full px-3 py-1.5 text-[11px] font-bold ${
-  (member.status || '').trim().toLowerCase() === 'aktif'
-    ? 'bg-emerald-50 text-emerald-700'
-    : (member.status || '').trim().toLowerCase() === 'calon'
-      ? 'bg-amber-50 text-amber-700'
-      : 'bg-slate-100 text-slate-600'
-}`}>
-  {member.status || 'Belum diisi'}
-</span>
-
-          </td>
-        </tr>
-      ))
-    ) : (
-      <tr>
-        <td colSpan={7} className="px-5 py-16 text-center">
-          <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-50 text-slate-300">
-            <Users size={27} />
-          </div>
-          <p className="font-bold text-slate-600">
-            Data anggota tidak ditemukan
-          </p>
-          <p className="mt-1 text-xs text-slate-400">
-            Silakan ubah kata kunci atau pilih DPC lainnya.
-          </p>
+        <td className="px-5 py-4">
+          <span className="inline-flex rounded-lg bg-sky-50 px-3 py-1.5 text-xs font-bold text-[#008FC5]">
+            {member.kedudukan || 'Perlu Verifikasi'}
+          </span>
         </td>
       </tr>
-    )}
-  </tbody>
+    ))
+  ) : (
+    <tr>
+      <td colSpan={5} className="px-5 py-16 text-center">
+        <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-50 text-slate-300">
+          <Users size={27} />
+        </div>
+
+        <p className="font-bold text-slate-600">
+          Data anggota tidak ditemukan
+        </p>
+
+        <p className="mt-1 text-xs text-slate-400">
+          Silakan ubah kata kunci atau pilih DPC lainnya.
+        </p>
+      </td>
+    </tr>
+  )}
+</tbody>
 </table>
 
             </div>
@@ -609,7 +592,7 @@ const [
 
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 px-5 py-4 text-xs text-slate-400">
             <span>SPKA DIGITAL · DPD 9 JEMBER</span>
-            <span>Maksimal 200 data terbaru</span>
+            <span>Database Anggota SPKA · 807 Data Terbaru</span>
           </div>
         </section>
 
