@@ -488,7 +488,7 @@ const showAllMembers = params.semua === '1';
     style={{
       background: `linear-gradient(145deg, ${dpc.fill} 0%, ${dpc.fill} 85%, rgba(255,255,255,0.12) 150%)`,
       color: '#FFFFFF',
-      boxShadow: '0 6px 18px rgba(255,255,255,0.28), inset 0 1px 2px rgba(255,255,255,0.25)',
+      boxShadow: '0 6px 18px rgba(0,0,0,0.12), inset 0 1px 2px rgba(255,255,255,0.22)',
     }}
   >
     <div
