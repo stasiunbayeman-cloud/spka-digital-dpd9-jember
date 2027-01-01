@@ -101,6 +101,7 @@ function getWelcomeName(email: string | null | undefined) {
     .replace(/[._-]+/g, ' ')
     .replace(/\b\w/g, (char) => char.toUpperCase());
 }
+
 function StatCard({
   title,
   value,
@@ -108,6 +109,8 @@ function StatCard({
   icon: Icon,
   color,
   background,
+  href,
+  active,
 }: {
   title: string;
   value: number;
@@ -115,42 +118,72 @@ function StatCard({
   icon: React.ElementType;
   color: string;
   background: string;
+  href: string;
+  active: boolean;
 }) {
   return (
-    <div className="rounded-2xl border border-slate-200/80 bg-white p-3.5 shadow-[0_8px_24px_rgba(11,41,72,0.06)] transition hover:-translate-y-1 hover:shadow-md sm:p-5">
+    <Link
+      href={href}
+      className={`group block rounded-2xl border bg-white p-3.5 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:p-5 ${
+        active
+          ? 'border-[#008FC5] ring-2 ring-[#008FC5]/20 shadow-md'
+          : 'border-slate-200/80 shadow-[0_8px_24px_rgba(11,41,72,0.06)]'
+      }`}
+    >
       <div className="flex items-start justify-between gap-2">
         <div>
           <p className="text-[11px] font-semibold leading-tight text-slate-500 sm:text-xs">
             {title}
           </p>
+
           <p className="mt-2 text-[22px] font-extrabold tracking-tight text-[#0B2948] sm:mt-3 sm:text-3xl">
             {value.toLocaleString('id-ID')}
           </p>
+
           <p className="mt-1.5 text-[10px] leading-snug text-slate-400 sm:mt-2 sm:text-[11px]">
             {description}
           </p>
         </div>
-        <div className={`rounded-xl p-2.5 ${background} ${color} sm:rounded-2xl sm:p-3`}>
+
+        <div className={`rounded-xl p-2.5 ${background} ${color} transition-transform duration-300 group-hover:scale-110 sm:rounded-2xl sm:p-3`}>
           <Icon size={20} className="sm:h-[23px] sm:w-[23px]" />
         </div>
       </div>
-    </div>
+
+      <div className="mt-3 flex items-center justify-between">
+        <span className="text-[10px] font-semibold text-[#008FC5]">
+          {active ? 'Sedang dipilih' : 'Lihat daftar'}
+        </span>
+
+        <span className="text-xs font-bold text-[#008FC5] transition-transform group-hover:translate-x-1">
+          →
+        </span>
+      </div>
+    </Link>
   );
 }
+
 export default async function AnggotaDashboard({
   searchParams,
 }: {
-  searchParams: Promise<{
+searchParams: Promise<{
   dpc?: string;
   q?: string;
   semua?: string;
   page?: string;
+  filter?: string;
 }>;
 }) {
-  const params = await searchParams;
- const selectedDpc = params.dpc || '';
+const params = await searchParams;
+const selectedDpc = params.dpc || '';
 const searchQuery = params.q || '';
 const showAllMembers = params.semua === '1';
+
+const selectedFilter = ['aktif', 'calon', 'mutasi'].includes(
+  params.filter || ''
+)
+  ? params.filter || ''
+  : 'semua';
   const supabase = await createClient();
 
   const {
@@ -168,19 +201,31 @@ const showAllMembers = params.semua === '1';
 
   const searchTerm = searchQuery.trim().replace(/[(),]/g, ' ');
 
+
+  // PENGATURAN PAGINATION
+  const pageSize = 25;
+  const currentPage = Math.max(
+    1,
+    Number.parseInt(params.page || '1', 10) || 1
+  );
+
+  const searchTerm = searchQuery.trim().replace(/[(),]/g, ' ');
+
+  // QUERY ANGGOTA
   let membersPageQuery = supabase
     .from('members')
- .select('nama, nomor_anggota, jabatan, kedudukan, dpc, status, created_at', {
-  count: 'exact',
-})
-    .order('nama', { ascending: true })
-    .range(
-      (currentPage - 1) * pageSize,
-      currentPage * pageSize - 1
-    );
+    .select(
+      'nama, nomor_anggota, jabatan, kedudukan, dpc, status, created_at',
+      { count: 'exact' }
+    )
+    .order('nama', { ascending: true });
 
   if (selectedDpc) {
     membersPageQuery = membersPageQuery.ilike('dpc', selectedDpc);
+  }
+
+  if (selectedFilter === 'aktif' || selectedFilter === 'calon') {
+    membersPageQuery = membersPageQuery.eq('status', selectedFilter);
   }
 
   if (searchTerm) {
@@ -189,40 +234,79 @@ const showAllMembers = params.semua === '1';
     );
   }
 
+  const membersQuery = membersPageQuery.range(
+    (currentPage - 1) * pageSize,
+    currentPage * pageSize - 1
+  );
+
+  // QUERY MUTASI TERTUNDA
+  const transfersPageQuery = supabase
+    .from('transfers')
+    .select(
+      'id, member_id, from_region, to_region, request_date, status, created_at, members(nama, nomor_anggota)',
+      { count: 'exact' }
+    )
+    .eq('status', 'diajukan')
+    .order('created_at', { ascending: false })
+    .range(
+      (currentPage - 1) * pageSize,
+      currentPage * pageSize - 1
+    );
+
+  // AMBIL DATA SECARA BERSAMAAN
   const [
     { data: membersData },
     { count: pendingTransfers, error: transferError },
-    { data: paginatedMembersData, count: filteredCount },
+    { data: paginatedMembersData, count: filteredMemberCount },
+    { data: paginatedTransfersData, count: filteredTransferCount },
   ] = await Promise.all([
     supabase
       .from('members')
-   .select('nama, nomor_anggota, jabatan, kedudukan, dpc, status, created_at')
+      .select(
+        'nama, nomor_anggota, jabatan, kedudukan, dpc, status, created_at'
+      )
       .order('created_at', { ascending: false }),
 
     supabase
       .from('transfers')
       .select('id', { count: 'exact', head: true })
-      .eq('status', 'pending'),
+      .eq('status', 'diajukan'),
 
-    membersPageQuery,
+    membersQuery,
+
+    transfersPageQuery,
   ]);
-   const members = membersData || [];
 
-  // DATA ANGGOTA SESUAI HALAMAN
-  const filteredMembers = paginatedMembersData || [];
-  const totalFilteredMembers = filteredCount ?? 0;
+  const members = membersData || [];
+
+  // DATA TABEL BERDASARKAN FILTER
+  const filteredMembers =
+    selectedFilter === 'mutasi'
+      ? []
+      : paginatedMembersData || [];
+
+  const filteredTransfers = paginatedTransfersData || [];
+
+  const totalFilteredMembers =
+    selectedFilter === 'mutasi'
+      ? filteredTransferCount ?? 0
+      : filteredMemberCount ?? 0;
+
   const totalPages = Math.max(
     1,
     Math.ceil(totalFilteredMembers / pageSize)
   );
 
   const total = members.length;
+
   const active = members.filter(
     (member) => normalize(member.status) === 'aktif'
   ).length;
+
   const candidate = members.filter(
     (member) => normalize(member.status) === 'calon'
   ).length;
+
   const inactive = members.filter(
     (member) => normalize(member.status) === 'nonaktif'
   ).length;
@@ -240,6 +324,52 @@ const showAllMembers = params.semua === '1';
   });
 
   const latestMembers = members.slice(0, 5);
+
+  const activePercent = total > 0 ? (active / total) * 100 : 0;
+  const candidatePercent = total > 0 ? (candidate / total) * 100 : 0;
+  const inactivePercent = total > 0 ? (inactive / total) * 100 : 0;
+
+  const donutBackground =
+    total > 0
+      ? `conic-gradient(#0097CC 0% ${activePercent}%, #FF9800 ${activePercent}% ${activePercent + candidatePercent}%, #94A3B8 ${activePercent + candidatePercent}% 100%)`
+      : '#E2E8F0';
+
+  const welcomeName = getWelcomeName(user.email);
+
+  // MEMPERTAHANKAN FILTER SAAT PINDAH HALAMAN
+  const buildPageHref = (targetPage: number) => {
+    const query = new URLSearchParams();
+
+    if (selectedDpc) query.set('dpc', selectedDpc);
+    if (searchQuery) query.set('q', searchQuery);
+
+    if (selectedFilter === 'semua') {
+      query.set('semua', '1');
+    } else {
+      query.set('filter', selectedFilter);
+    }
+
+    query.set('page', String(targetPage));
+
+    return `/anggota/dashboard?${query.toString()}#daftar-anggota`;
+  };
+
+  // LINK UNTUK KARTU STATISTIK
+  const buildFilterHref = (filter: string) => {
+    const query = new URLSearchParams();
+
+    if (selectedDpc) query.set('dpc', selectedDpc);
+    if (searchQuery) query.set('q', searchQuery);
+
+    if (filter === 'semua') {
+      query.set('semua', '1');
+    } else {
+      query.set('filter', filter);
+    }
+
+    return `/anggota/dashboard?${query.toString()}#daftar-anggota`;
+  };
+
 
   const activePercent = total > 0 ? (active / total) * 100 : 0;
   const candidatePercent = total > 0 ? (candidate / total) * 100 : 0;
@@ -335,45 +465,58 @@ const showAllMembers = params.semua === '1';
 </section>
 
 
-        {/* STATISTICS */}
-        <section className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
-          <StatCard
-            title="Total Anggota"
-            value={total}
-            description="Seluruh anggota terdaftar"
-            icon={Users}
-            color="text-[#008FC5]"
-            background="bg-sky-50"
-          />
-          <StatCard
-            title="Anggota Aktif"
-            value={active}
-            description="Keanggotaan aktif"
-            icon={UserCheck}
-            color="text-emerald-600"
-            background="bg-emerald-50"
-          />
-          <StatCard
-            title="Calon Anggota"
-            value={candidate}
-            description="Dalam proses keanggotaan"
-            icon={UserRoundPlus}
-            color="text-orange-500"
-            background="bg-orange-50"
-          />
-          <StatCard
-            title="Mutasi Tertunda"
-            value={pendingTransfers ?? 0}
-            description={
-              transferError
-                ? 'Data mutasi belum dapat diakses'
-                : 'Menunggu proses persetujuan'
-            }
-            icon={ArrowLeftRight}
-            color="text-indigo-600"
-            background="bg-indigo-50"
-          />
-        </section>
+     
+{/* STATISTICS */}
+<section className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
+  <StatCard
+    title="Total Anggota"
+    value={total}
+    description="Seluruh anggota terdaftar"
+    icon={Users}
+    color="text-[#008FC5]"
+    background="bg-sky-50"
+    href={buildFilterHref('semua')}
+    active={selectedFilter === 'semua'}
+  />
+
+  <StatCard
+    title="Anggota Aktif"
+    value={active}
+    description="Keanggotaan aktif"
+    icon={UserCheck}
+    color="text-emerald-600"
+    background="bg-emerald-50"
+    href={buildFilterHref('aktif')}
+    active={selectedFilter === 'aktif'}
+  />
+
+  <StatCard
+    title="Calon Anggota"
+    value={candidate}
+    description="Dalam proses keanggotaan"
+    icon={UserRoundPlus}
+    color="text-orange-500"
+    background="bg-orange-50"
+    href={buildFilterHref('calon')}
+    active={selectedFilter === 'calon'}
+  />
+
+  <StatCard
+    title="Mutasi Tertunda"
+    value={pendingTransfers ?? 0}
+    description={
+      transferError
+        ? 'Data mutasi belum dapat diakses'
+        : 'Menunggu proses persetujuan'
+    }
+    icon={ArrowLeftRight}
+    color="text-indigo-600"
+    background="bg-indigo-50"
+    href={buildFilterHref('mutasi')}
+    active={selectedFilter === 'mutasi'}
+  />
+</section>
+
       
 {/* PENCARIAN ANGGOTA */}
 <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
@@ -569,19 +712,25 @@ const showAllMembers = params.semua === '1';
 </section>
 
 {/* DAFTAR ANGGOTA PER DPC */}
-{(selectedDpc || searchQuery || showAllMembers) && (
+{(selectedDpc || searchQuery || showAllMembers || selectedFilter !== 'semua') && (
   <section
     id="daftar-anggota"
     className="scroll-mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
   >
     <div className="border-b border-slate-100 p-4 sm:p-5">
-            <h2 className="font-extrabold text-[#0B2948]">
-       {selectedDpc
-  ? `Daftar Anggota DPC ${selectedDpc}`
-  : searchQuery
-    ? 'Hasil Pencarian Seluruh Anggota'
-    : 'Seluruh Anggota SPKA'}
-      </h2>
+           <h2 className="font-extrabold text-[#0B2948]">
+  {selectedFilter === 'mutasi'
+    ? 'Daftar Mutasi Tertunda'
+    : selectedFilter === 'aktif'
+      ? 'Daftar Anggota Aktif'
+      : selectedFilter === 'calon'
+        ? 'Daftar Calon Anggota'
+        : selectedDpc
+          ? `Daftar Anggota DPC ${selectedDpc}`
+          : searchQuery
+            ? 'Hasil Pencarian Seluruh Anggota'
+            : 'Seluruh Anggota SPKA'}
+</h2>
                      <p className="mt-1 text-[11px] text-slate-400">
               {selectedDpc
                 ? `Menampilkan ${totalFilteredMembers} anggota dari DPC ${selectedDpc}.`
@@ -601,15 +750,21 @@ const showAllMembers = params.semua === '1';
     <div className="overflow-x-auto">
     
 <table className="w-full min-w-[850px] text-left text-sm">
-  <thead className="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-    <tr>
-      <th className="px-4 py-4">No.</th>
-      <th className="px-4 py-4">Nama Anggota</th>
-      <th className="px-4 py-4">NIPP</th>
-      <th className="px-4 py-4">Jabatan</th>
-      <th className="px-4 py-4">Kedudukan DPC</th>
-    </tr>
-  </thead>
+ 
+<thead className="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+  <tr>
+    <th className="px-4 py-4">No.</th>
+    <th className="px-4 py-4">Nama Anggota</th>
+    <th className="px-4 py-4">NIPP</th>
+    <th className="px-4 py-4">
+      {selectedFilter === 'mutasi' ? 'Asal → Tujuan' : 'Jabatan'}
+    </th>
+    <th className="px-4 py-4">
+      {selectedFilter === 'mutasi' ? 'Status' : 'Kedudukan DPC'}
+    </th>
+  </tr>
+</thead>
+
 
   <tbody className="divide-y divide-slate-100">
    {filteredMembers.length > 0 ? (
@@ -854,32 +1009,34 @@ const showAllMembers = params.semua === '1';
     </tr>
   </thead>
 
-  <tbody className="divide-y divide-slate-100">
-    {latestMembers.length > 0 ? (
-      latestMembers.map((member, index) => (
+ 
+<tbody className="divide-y divide-slate-100">
+  {selectedFilter === 'mutasi' ? (
+    filteredTransfers.length > 0 ? (
+      filteredTransfers.map((transfer, index) => (
         <tr
-          key={`${member.nomor_anggota || member.nama}-${index}`}
+          key={transfer.id}
           className="text-xs transition hover:bg-sky-50/50"
         >
           <td className="px-4 py-4 text-slate-400">
-            {index + 1}
+            {(currentPage - 1) * pageSize + index + 1}
           </td>
 
           <td className="px-4 py-4 font-bold text-[#0B2948]">
-            {member.nama || '—'}
+            {transfer.members?.nama || '—'}
           </td>
 
           <td className="px-4 py-4 text-slate-600">
-            {member.nomor_anggota || '—'}
+            {transfer.members?.nomor_anggota || '—'}
           </td>
 
           <td className="px-4 py-4 text-slate-600">
-            {member.jabatan || '—'}
+            {transfer.from_region || '—'} → {transfer.to_region || '—'}
           </td>
 
           <td className="px-4 py-4">
-            <span className="inline-flex rounded-lg bg-sky-50 px-3 py-1.5 text-xs font-bold text-[#008FC5]">
-              {member.kedudukan || 'Perlu Verifikasi'}
+            <span className="inline-flex rounded-lg bg-amber-50 px-3 py-1.5 text-xs font-bold text-amber-700">
+              {transfer.status}
             </span>
           </td>
         </tr>
@@ -887,11 +1044,48 @@ const showAllMembers = params.semua === '1';
     ) : (
       <tr>
         <td colSpan={5} className="px-5 py-10 text-center text-xs text-slate-400">
-          Belum ada data anggota.
+          Belum ada pengajuan mutasi tertunda.
         </td>
       </tr>
-    )}
-  </tbody>
+    )
+  ) : filteredMembers.length > 0 ? (
+    filteredMembers.map((member, index) => (
+      <tr
+        key={`${member.nomor_anggota || member.nama}-${index}`}
+        className="text-xs transition hover:bg-sky-50/50"
+      >
+        <td className="px-4 py-4 text-slate-400">
+          {(currentPage - 1) * pageSize + index + 1}
+        </td>
+
+        <td className="px-4 py-4 font-bold text-[#0B2948]">
+          {member.nama || '—'}
+        </td>
+
+        <td className="px-4 py-4 text-slate-600">
+          {member.nomor_anggota || '—'}
+        </td>
+
+        <td className="px-4 py-4 text-slate-600">
+          {member.jabatan || '—'}
+        </td>
+
+        <td className="px-4 py-4">
+          <span className="inline-flex rounded-lg bg-sky-50 px-3 py-1.5 text-xs font-bold text-[#008FC5]">
+            {member.kedudukan || 'Perlu Verifikasi'}
+          </span>
+        </td>
+      </tr>
+    ))
+  ) : (
+    <tr>
+      <td colSpan={5} className="px-5 py-10 text-center text-xs text-slate-400">
+        Belum ada data anggota.
+      </td>
+    </tr>
+  )}
+</tbody>
+
 </table>
           </div>
         </section>
