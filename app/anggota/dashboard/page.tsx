@@ -130,7 +130,7 @@ const showAllMembers = params.semua === '1';
 
   if (searchTerm) {
     membersPageQuery = membersPageQuery.or(
-      `nama.ilike.%${searchTerm}%,nomor_anggota.ilike.%${searchTerm}%`
+      `nama.ilike.%${searchTerm}%,nomor_anggota.ilike.%${searchTerm}%,jabatan.ilike.%${searchTerm}%,kedudukan.ilike.%${searchTerm}%`
     );
   }
 
@@ -330,7 +330,7 @@ const showAllMembers = params.semua === '1';
     </h2>
 
     <p className="mt-1 text-xs text-slate-500">
-      Cari berdasarkan nama atau nomor anggota.
+      Cari berdasarkan nama, NIPP, jabatan, atau kedudukan DPC.
       {selectedDpc
         ? ` Pencarian dibatasi untuk DPC ${selectedDpc}.`
         : ' Pencarian mencakup seluruh wilayah DPC.'}
@@ -526,21 +526,21 @@ const showAllMembers = params.semua === '1';
   </thead>
 
   <tbody className="divide-y divide-slate-100">
-    {filteredMembers.length > 0 ? (
-      filteredMembers.map((member, index) => (
+   {filteredMembers.length > 0 ? (
+  filteredMembers.map((member, index) => (
         <tr
           key={`${member.nomor_anggota || member.nama}-${index}`}
-          className="transition hover:bg-sky-50/50"
+          className="text-xs transition hover:bg-sky-50/50"
         >
           <td className="px-4 py-4 text-slate-400">
-            {(currentPage - 1) * pageSize + index + 1}
+           {(currentPage - 1) * pageSize + index + 1}
           </td>
 
           <td className="px-4 py-4 font-bold text-[#0B2948]">
             {member.nama || '—'}
           </td>
 
-          <td className="px-4 py-4 font-semibold text-slate-600">
+          <td className="px-4 py-4 text-slate-600">
             {member.nomor_anggota || '—'}
           </td>
 
@@ -557,8 +557,8 @@ const showAllMembers = params.semua === '1';
       ))
     ) : (
       <tr>
-        <td colSpan={5} className="px-5 py-16 text-center text-slate-400">
-          Data anggota tidak ditemukan.
+        <td colSpan={5} className="px-5 py-10 text-center text-xs text-slate-400">
+          Belum ada data anggota.
         </td>
       </tr>
     )}
@@ -757,17 +757,14 @@ const showAllMembers = params.semua === '1';
           </div>
 
           <div className="overflow-x-auto">
-           
-<table className="w-full min-w-[1150px] text-left text-sm">
+<table className="w-full min-w-[850px] text-left text-sm">
   <thead className="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500">
     <tr>
       <th className="px-4 py-4">No.</th>
       <th className="px-4 py-4">Nama Anggota</th>
       <th className="px-4 py-4">NIPP</th>
       <th className="px-4 py-4">Jabatan</th>
-      <th className="px-4 py-4">DPC</th>
-      <th className="px-4 py-4">Unit Kerja</th>
-      <th className="px-4 py-4">Status</th>
+      <th className="px-4 py-4">Kedudukan DPC</th>
     </tr>
   </thead>
 
@@ -783,48 +780,33 @@ const showAllMembers = params.semua === '1';
           </td>
 
           <td className="px-4 py-4 font-bold text-[#0B2948]">
-            {member.nama || "—"}
+            {member.nama || '—'}
           </td>
 
           <td className="px-4 py-4 text-slate-600">
-            {member.nomor_anggota || "—"}
+            {member.nomor_anggota || '—'}
           </td>
 
           <td className="px-4 py-4 text-slate-600">
-            {member.jabatan || "Belum diisi"}
-          </td>
-
-          <td className="px-4 py-4 font-semibold text-[#008FC5]">
-            {member.dpc || "—"}
-          </td>
-
-          <td className="px-4 py-4 text-slate-600">
-            {member.unit_kerja || "—"}
+            {member.jabatan || '—'}
           </td>
 
           <td className="px-4 py-4">
-            <span className={`inline-flex rounded-full px-2.5 py-1 text-[10px] font-bold ${
-              normalize(member.status) === "aktif"
-                ? "bg-emerald-50 text-emerald-600"
-                : normalize(member.status) === "calon"
-                  ? "bg-orange-50 text-orange-600"
-                  : "bg-slate-100 text-slate-500"
-            }`}>
-              {member.status || "Belum ada status"}
+            <span className="inline-flex rounded-lg bg-sky-50 px-3 py-1.5 text-xs font-bold text-[#008FC5]">
+              {member.kedudukan || 'Perlu Verifikasi'}
             </span>
           </td>
         </tr>
       ))
     ) : (
       <tr>
-        <td colSpan={7} className="px-5 py-10 text-center text-xs text-slate-400">
+        <td colSpan={5} className="px-5 py-10 text-center text-xs text-slate-400">
           Belum ada data anggota.
         </td>
       </tr>
     )}
   </tbody>
 </table>
-
           </div>
         </section>
 
