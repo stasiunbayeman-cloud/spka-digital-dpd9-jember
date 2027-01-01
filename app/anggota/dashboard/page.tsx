@@ -514,7 +514,6 @@ const showAllMembers = params.semua === '1';
 
     <div className="overflow-x-auto">
     
-
 <table className="w-full min-w-[850px] text-left text-sm">
   <thead className="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500">
     <tr>
@@ -527,21 +526,21 @@ const showAllMembers = params.semua === '1';
   </thead>
 
   <tbody className="divide-y divide-slate-100">
-    {latestMembers.length > 0 ? (
-      latestMembers.map((member, index) => (
+    {filteredMembers.length > 0 ? (
+      filteredMembers.map((member, index) => (
         <tr
           key={`${member.nomor_anggota || member.nama}-${index}`}
-          className="text-xs transition hover:bg-sky-50/50"
+          className="transition hover:bg-sky-50/50"
         >
           <td className="px-4 py-4 text-slate-400">
-            {index + 1}
+            {(currentPage - 1) * pageSize + index + 1}
           </td>
 
           <td className="px-4 py-4 font-bold text-[#0B2948]">
             {member.nama || '—'}
           </td>
 
-          <td className="px-4 py-4 text-slate-600">
+          <td className="px-4 py-4 font-semibold text-slate-600">
             {member.nomor_anggota || '—'}
           </td>
 
@@ -558,14 +557,13 @@ const showAllMembers = params.semua === '1';
       ))
     ) : (
       <tr>
-        <td colSpan={5} className="px-5 py-10 text-center text-xs text-slate-400">
-          Belum ada data anggota.
+        <td colSpan={5} className="px-5 py-16 text-center text-slate-400">
+          Data anggota tidak ditemukan.
         </td>
       </tr>
     )}
   </tbody>
 </table>
-
      </div>
 
     {/* PAGINATION */}
