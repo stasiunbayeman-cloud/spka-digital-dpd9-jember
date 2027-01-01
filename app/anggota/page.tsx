@@ -491,7 +491,7 @@ const [
                   name="q"
                   defaultValue={q}
                   className="w-full rounded-xl border border-slate-200 bg-white py-3 pl-10 pr-4 text-sm outline-none transition focus:border-[#008FC5] focus:ring-2 focus:ring-sky-100"
-                  placeholder="Cari nama atau NIPP anggota..."
+                  placeholder="Cari nama, NIPP, jabatan, atau kedudukan DPC..."
                 />
               </div>
 
