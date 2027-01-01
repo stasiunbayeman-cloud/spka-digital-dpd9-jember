@@ -23,64 +23,64 @@ const DPCS = [
     name: 'Jember',
     zone: 'ZONA TENGAH',
     icon: MapPin,
-    fill: '#176BC2',
-    iconBg: '#0E559F',
+    fill: '#287BC4',
+    iconBg: '#1764A8',
     accent: '#FFFFFF',
   },
   {
     name: 'Ketapang',
     zone: 'ZONA TIMUR',
     icon: MapPin,
-    fill: '#C93442',
-    iconBg: '#A52232',
+    fill: '#CE4653',
+    iconBg: '#AD3341',
     accent: '#FFFFFF',
   },
   {
     name: 'Kantor Daop',
     zone: 'ZONA TENGAH',
     icon: Building2,
-    fill: '#16834C',
-    iconBg: '#10683C',
+    fill: '#25865A',
+    iconBg: '#176D46',
     accent: '#FFFFFF',
   },
   {
     name: 'Probolinggo',
     zone: 'ZONA BARAT',
     icon: Building2,
-    fill: '#D5A323',
-    iconBg: '#B48618',
+    fill: '#D8AA32',
+    iconBg: '#B98C20',
     accent: '#172033',
   },
   {
     name: 'Kalisat',
     zone: 'ZONA TIMUR',
     icon: MapPin,
-    fill: '#285EAD',
-    iconBg: '#1B478A',
+    fill: '#356BB0',
+    iconBg: '#25568F',
     accent: '#FFFFFF',
   },
   {
     name: 'Kalibaru',
     zone: 'ZONA TIMUR',
     icon: MapPin,
-    fill: '#D56832',
-    iconBg: '#AD4D22',
+    fill: '#D97843',
+    iconBg: '#B95D30',
     accent: '#FFFFFF',
   },
   {
     name: 'Pasuruan',
     zone: 'ZONA BARAT',
     icon: MapPin,
-    fill: '#167D78',
-    iconBg: '#105F5B',
+    fill: '#25827D',
+    iconBg: '#176A65',
     accent: '#FFFFFF',
   },
   {
     name: 'Tanggul',
     zone: 'ZONA BARAT',
     icon: Clock3,
-    fill: '#7049AD',
-    iconBg: '#543583',
+    fill: '#7957B1',
+    iconBg: '#60418F',
     accent: '#FFFFFF',
   },
 ];
@@ -485,7 +485,21 @@ const showAllMembers = params.semua === '1';
           key={dpc.name}
           href={`/anggota/dashboard?dpc=${encodeURIComponent(dpc.name)}#daftar-anggota`}
           className="group relative isolate min-w-0 overflow-hidden rounded-2xl border border-white/80 p-3.5 shadow-[0_5px_20px_rgba(15,45,75,0.045)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_28px_rgba(15,45,75,0.11)] sm:rounded-3xl sm:p-5"
-          style={{ backgroundColor: dpc.fill }}
+          style={{
+  background: `linear-gradient(
+    145deg,
+    ${dpc.fill} 0%,
+    ${dpc.fill} 72%,
+    rgba(255,255,255,0.16) 150%
+  )`,
+  boxShadow: `
+    0 0 0 1px rgba(255,255,255,0.65),
+    0 6px 18px rgba(255,255,255,0.55),
+    inset 0 1px 1px rgba(255,255,255,0.30)
+  `,
+  border: '1px solid rgba(255,255,255,0.35)',
+  borderRadius: '20px',
+}}
         >
           <div
             className="pointer-events-none absolute -right-8 -top-10 h-28 w-28 rounded-full opacity-40 transition-transform duration-500 group-hover:scale-125"
