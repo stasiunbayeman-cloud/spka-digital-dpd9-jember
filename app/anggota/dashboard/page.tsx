@@ -43,14 +43,14 @@ const DPCS = [
     iconBg: '#10683C',
     accent: '#FFFFFF',
   },
-  {
-    name: 'Probolinggo',
-    zone: 'ZONA BARAT',
-    icon: Building2,
-    fill: '#D5A323',
-    iconBg: '#B48618',
-    accent: '#172033',
-  },
+ {
+  name: 'Probolinggo',
+  zone: 'ZONA BARAT',
+  icon: Building2,
+  fill: '#D5A323',
+  iconBg: '#B48618',
+  accent: '#FFFFFF',
+},
   {
     name: 'Kalisat',
     zone: 'ZONA TIMUR',
