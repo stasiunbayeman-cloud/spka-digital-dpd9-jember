@@ -38,19 +38,19 @@ const DPCS = [
   {
     name: 'Kantor Daop',
     zone: 'ZONA TENGAH',
-    icon: Building2,
+    icon: MapPin,
     fill: '#16834C',
     iconBg: '#10683C',
     accent: '#FFFFFF',
   },
- {
-  name: 'Probolinggo',
-  zone: 'ZONA BARAT',
-  icon: Building2,
-  fill: '#D5A323',
-  iconBg: '#B48618',
-  accent: '#FFFFFF',
-},
+  {
+    name: 'Probolinggo',
+    zone: 'ZONA BARAT',
+    icon: MapPin,
+    fill: '#D5A323',
+    iconBg: '#B48618',
+    accent: '#FFFFFF',
+  },
   {
     name: 'Kalisat',
     zone: 'ZONA TIMUR',
@@ -78,7 +78,7 @@ const DPCS = [
   {
     name: 'Tanggul',
     zone: 'ZONA BARAT',
-    icon: Clock3,
+    icon: MapPin,
     fill: '#7049AD',
     iconBg: '#543583',
     accent: '#FFFFFF',
