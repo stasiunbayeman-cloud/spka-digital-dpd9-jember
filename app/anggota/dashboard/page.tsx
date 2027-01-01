@@ -392,96 +392,106 @@ const showAllMembers = params.semua === '1';
   </form>
 </section>
 
-              {/* DPC NETWORK */}
-        <section>
-          <div className="mb-4 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-end">
-            <div>
-              <div className="mb-1 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-[#008FC5]">
-                <Network size={15} />
-                Network Membership
+          
+{/* DPC NETWORK */}
+<section>
+  <div className="mb-5 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-end">
+    <div>
+      <div className="mb-2 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-sky-600 sm:text-xs">
+        <Network size={15} strokeWidth={2} />
+        Network Membership
+      </div>
+
+      <h2 className="text-xl font-extrabold tracking-tight text-slate-800 sm:text-2xl">
+        Sebaran Anggota per DPC
+      </h2>
+
+      <p className="mt-1.5 text-xs leading-relaxed text-slate-500 sm:text-sm">
+        Pilih wilayah untuk melihat daftar anggota.
+      </p>
+    </div>
+
+    <Link
+      href="/anggota/dashboard"
+      className="inline-flex items-center gap-2 rounded-xl border border-sky-100 bg-white px-4 py-2.5 text-xs font-semibold text-sky-700 shadow-sm transition-all duration-300 hover:border-sky-200 hover:bg-sky-50 hover:shadow-md"
+    >
+      Lihat Semua DPC
+      <ArrowUpRight size={15} />
+    </Link>
+  </div>
+
+  <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-4">
+    {dpcStats.map((dpc) => {
+      const Icon = dpc.icon;
+
+      return (
+        <Link
+          key={dpc.name}
+          href={`/anggota/dashboard?dpc=${encodeURIComponent(dpc.name)}#daftar-anggota`}
+          className="group relative isolate min-w-0 overflow-hidden rounded-2xl border border-slate-200/70 bg-white p-3.5 shadow-[0_4px_18px_rgba(15,45,75,0.045)] transition-all duration-300 hover:-translate-y-1 hover:border-sky-200 hover:shadow-[0_12px_30px_rgba(15,75,115,0.10)] sm:rounded-3xl sm:p-5"
+        >
+          {/* Soft decorative background */}
+          <div className="pointer-events-none absolute -right-9 -top-10 h-28 w-28 rounded-full bg-sky-50/80 transition-transform duration-500 group-hover:scale-125" />
+
+          <div className="relative">
+            {/* Icon */}
+            <div className="flex items-center justify-between">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-sky-100/80 bg-gradient-to-br from-sky-50 to-cyan-50 text-sky-600 shadow-sm transition-all duration-300 group-hover:from-sky-100 group-hover:to-cyan-100 sm:h-12 sm:w-12 sm:rounded-2xl">
+                <Icon size={21} strokeWidth={1.8} />
               </div>
 
-              <h2 className="text-lg font-extrabold text-[#0B2948] sm:text-xl">
-                Sebaran Anggota per DPC
-              </h2>
-
-              <p className="mt-1 text-[11px] leading-relaxed text-slate-500 sm:text-xs">
-                Pilih wilayah untuk melihat daftar anggota.
-              </p>
+              <div className="flex h-7 w-7 items-center justify-center rounded-full bg-slate-50 text-slate-300 transition-all duration-300 group-hover:bg-sky-100 group-hover:text-sky-600">
+                <ArrowUpRight size={15} />
+              </div>
             </div>
 
-            <Link
-              href="/anggota/dashboard"
-              className="inline-flex items-center gap-1 text-xs font-bold text-[#008FC5] hover:underline"
-            >
-              Lihat Semua DPC <ArrowUpRight size={15} />
-            </Link>
+            {/* DPC information */}
+            <div className="mt-4 sm:mt-5">
+              <p className="text-[9px] font-bold uppercase tracking-[0.15em] text-slate-400 sm:text-[10px]">
+                {dpc.zone}
+              </p>
+
+              <h3 className="mt-1.5 min-h-[36px] text-sm font-bold leading-snug text-slate-800 transition-colors group-hover:text-sky-700 sm:min-h-0 sm:text-base">
+                DPC {dpc.name}
+              </h3>
+            </div>
+
+            {/* Member count */}
+            <div className="mt-3 flex items-end justify-between gap-1 sm:mt-4">
+              <span className="text-2xl font-extrabold tracking-tight text-sky-700 sm:text-3xl">
+                {dpc.count.toLocaleString('id-ID')}
+              </span>
+
+              <span className="pb-1 text-[9px] font-medium text-slate-400 sm:text-[10px]">
+                Anggota
+              </span>
+            </div>
+
+            {/* Progress */}
+            <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-slate-100 sm:mt-4">
+              <div
+                className="h-full rounded-full bg-gradient-to-r from-sky-500 to-cyan-400 transition-all duration-700"
+                style={{ width: `${dpc.percentage}%` }}
+              />
+            </div>
+
+            {/* Footer */}
+            <div className="mt-2.5 flex items-center justify-between gap-1">
+              <span className="text-[9px] font-medium text-slate-400 sm:text-[10px]">
+                {dpc.percentage.toFixed(1)}% dari total
+              </span>
+
+              <span className="text-[9px] font-bold text-sky-600 transition-all duration-300 group-hover:translate-x-0.5 sm:text-[10px]">
+                Buka →
+              </span>
+            </div>
           </div>
+        </Link>
+      );
+    })}
+  </div>
+</section>
 
-          <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
-            {dpcStats.map((dpc) => {
-              const Icon = dpc.icon;
-
-              return (
-                <Link
-                  key={dpc.name}
-                  href={`/anggota/dashboard?dpc=${encodeURIComponent(dpc.name)}#daftar-anggota`}
-                  className="group relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-3.5 shadow-[0_8px_24px_rgba(11,41,72,0.06)] transition hover:-translate-y-1 hover:shadow-lg sm:p-5"
-                >
-                  <div className="absolute -right-3 -top-5 h-20 w-20 rounded-full bg-sky-50 transition group-hover:bg-sky-100" />
-
-                  <div className="relative">
-                    <div className="mb-3 flex items-start justify-between gap-2 sm:mb-5">
-                      <div className="rounded-xl bg-sky-100 p-2.5 text-[#008FC5] sm:p-3">
-                        <Icon size={21} />
-                      </div>
-
-                      <ArrowUpRight
-                        size={17}
-                        className="text-slate-300 transition group-hover:text-[#008FC5]"
-                      />
-                    </div>
-
-                    <p className="text-[10px] font-bold tracking-wider text-slate-400">
-                      {dpc.zone}
-                    </p>
-
-                    <h3 className="mt-1 text-sm font-extrabold leading-snug text-[#0B2948] sm:text-lg">
-                      DPC {dpc.name}
-                    </h3>
-
-                    <div className="mt-3 flex items-end justify-between">
-                      <span className="text-2xl font-extrabold text-[#008FC5] sm:text-3xl">
-                        {dpc.count}
-                      </span>
-
-                      <span className="pb-1 text-[9px] text-slate-400 sm:text-[10px]">
-                        Anggota
-                      </span>
-                    </div>
-
-                    <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-slate-100 sm:mt-4">
-                      <div
-                        className="h-full rounded-full bg-[#008FC5]"
-                        style={{ width: `${dpc.percentage}%` }}
-                      />
-                    </div>
-
-                    <div className="mt-2 flex items-center justify-between gap-1 text-[9px] sm:text-[10px]">
-                      <span className="text-slate-400">
-                        {dpc.percentage.toFixed(1)}% dari total
-                      </span>
-
-                      <span className="font-bold text-[#008FC5]">
-                        Buka ›
-                      </span>
-                    </div>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
-        </section>
 {/* DAFTAR ANGGOTA PER DPC */}
 {(selectedDpc || searchQuery || showAllMembers) && (
   <section
