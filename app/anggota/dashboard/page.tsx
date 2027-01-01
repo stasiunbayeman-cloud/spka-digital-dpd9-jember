@@ -765,10 +765,10 @@ href={buildFilterHref('semua')}
             {(currentPage - 1) * pageSize + index + 1}
           </td>
           <td className="px-4 py-4 font-bold text-[#0B2948]">
-            {transfer.members?.full_name || '—'}
+            {transfer.members?.[0]?.full_name || '—'}
           </td>
           <td className="px-4 py-4 text-slate-600">
-            {transfer.members?.member_number || '—'}
+            {transfer.members?.[0]?.member_number || '—'}
           </td>
           <td className="px-4 py-4 text-slate-600">
             {transfer.from_region || '—'} → {transfer.to_region || '—'}
