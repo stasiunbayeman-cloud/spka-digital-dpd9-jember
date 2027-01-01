@@ -558,18 +558,20 @@ const selectedFilter = ['aktif', 'calon', 'mutasi'].includes(
       </button>
 
       {searchQuery && (
-        <Link
-          href={
-            selectedDpc
-              ? `/anggota/dashboard?dpc=${encodeURIComponent(selectedDpc)}`
-              : showAllMembers
-                ? '/anggota/dashboard?semua=1'
-                : '/anggota/dashboard'
-          }
-          className="inline-flex items-center justify-center rounded-xl border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-500 hover:bg-slate-50"
-        >
-          Reset
-        </Link>
+       <Link
+  href={
+    `/anggota/dashboard?${new URLSearchParams({
+      ...(selectedDpc ? { dpc: selectedDpc } : {}),
+      ...(showAllMembers ? { semua: '1' } : {}),
+      ...(selectedFilter !== 'semua'
+        ? { filter: selectedFilter }
+        : {}),
+    }).toString()}`
+  }
+  className="inline-flex items-center justify-center rounded-xl border border-slate-200 px-4 py-3 text-sm font-semibold text-slate-500 hover:bg-slate-50"
+>
+  Reset
+</Link>
       )}
     </div>
   </form>
@@ -727,7 +729,7 @@ const selectedFilter = ['aktif', 'calon', 'mutasi'].includes(
         : ' anggota SPKA.'}
 </p>
   <Link
-  href="/anggota/dashboard?semua=1#daftar-anggota"
+href={buildFilterHref('semua')}
   className="flex items-center gap-1 text-xs font-bold text-[#008FC5] hover:underline"
 >
   Lihat Semua <ArrowUpRight size={15} />
