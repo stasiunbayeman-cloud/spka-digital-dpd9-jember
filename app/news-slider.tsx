@@ -6,7 +6,15 @@ import Link from 'next/link';
 import { ChevronLeft, ChevronRight, ArrowRight } from 'lucide-react';
 
 const slides = [
-  
+    {
+    category: 'UCAPAN ORGANISASI',
+    title: 'Selamat Tahun Baru 2027, Keluarga Besar SPKA DPD 9 Jember',
+    date: '1 Januari 2027',
+    description:
+      'DPD 9 Jember mengucapkan Selamat Tahun Baru 2027. Semoga tahun ini membawa kebahagiaan, kesuksesan, dan harapan baru bagi seluruh keluarga besar SPKA.',
+    image: '/ucapan-tahun-baru-2027-spka-dpd9.jpg',
+    href: '#flyer-pengumuman',
+  },
   {
     category: 'KEGIATAN OLAHRAGA',
     title: 'FORFEO SPKA 2027, Ajang Silaturahmi dan Kebersamaan Pekerja Perkeretaapian',
