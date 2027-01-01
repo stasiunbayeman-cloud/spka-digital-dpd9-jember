@@ -54,13 +54,13 @@ export default async function Members({
   'id, nomor_anggota, nama, jabatan, kedudukan, dpc, status, created_at'
 )
     .order('created_at', { ascending: false })
-    .limit(200);
+    .range(0, 999);
 
-  if (safeQ) {
-    query = query.or(
-      `nama.ilike.%${safeQ}%,nomor_anggota.ilike.%${safeQ}%`
-    );
-  }
+if (safeQ) {
+  query = query.or(
+    `nama.ilike.%${safeQ}%,nomor_anggota.ilike.%${safeQ}%,jabatan.ilike.%${safeQ}%,kedudukan.ilike.%${safeQ}%`
+  );
+}
 
   if (DPC_LIST.some((item) => item.nama === dpc)) {
     query = query.ilike('dpc', dpc);
@@ -592,7 +592,9 @@ const [
 
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 px-5 py-4 text-xs text-slate-400">
             <span>SPKA DIGITAL · DPD 9 JEMBER</span>
-            <span>Database Anggota SPKA · 807 Data Terbaru</span>
+          <span>
+  Database Anggota SPKA · {totalAnggota.toLocaleString('id-ID')} Data
+</span>
           </div>
         </section>
 
