@@ -517,11 +517,11 @@ const showAllMembers = params.semua === '1';
             </div>
 
             <div className="mt-4 sm:mt-5">
-              <p className="text-[9px] font-bold tracking-[0.15em] text-slate-500/80 sm:text-[10px]">
+             <p className="text-[9px] font-bold tracking-[0.15em] text-white/90 sm:text-[10px]">
                 {dpc.zone}
               </p>
 
-              <h3 className="mt-1.5 min-h-[36px] text-sm font-bold leading-snug text-slate-800 sm:min-h-0 sm:text-base">
+              <h3 className="mt-1.5 min-h-[36px] text-sm font-bold leading-snug text-white drop-shadow-sm sm:min-h-0 sm:text-base">
                 DPC {dpc.name}
               </h3>
             </div>
@@ -534,7 +534,7 @@ const showAllMembers = params.semua === '1';
                 {dpc.count.toLocaleString('id-ID')}
               </span>
 
-              <span className="pb-1 text-[9px] font-medium text-slate-500/80 sm:text-[10px]">
+              <span className="pb-1 text-[9px] font-medium text-white/90 sm:text-[10px]">
                 Anggota
               </span>
             </div>
@@ -550,7 +550,7 @@ const showAllMembers = params.semua === '1';
             </div>
 
             <div className="mt-2.5 flex items-center justify-between gap-1">
-              <span className="text-[9px] font-medium text-slate-500/80 sm:text-[10px]">
+              <span className="text-[9px] font-medium text-white/90 sm:text-[10px]">
                 {dpc.percentage.toFixed(1)}% dari total
               </span>
 
