@@ -118,7 +118,7 @@ const showAllMembers = params.semua === '1';
  .select('nama, nomor_anggota, jabatan, kedudukan, dpc, status, created_at', {
   count: 'exact',
 })
-    .order('created_at', { ascending: false })
+    .order('nama', { ascending: true })
     .range(
       (currentPage - 1) * pageSize,
       currentPage * pageSize - 1
