@@ -18,16 +18,74 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 
+
 const DPCS = [
-  { name: 'Jember', zone: 'ZONA TENGAH', icon: MapPin },
-  { name: 'Ketapang', zone: 'ZONA TIMUR', icon: MapPin },
-  { name: 'Kantor Daop', zone: 'ZONA TENGAH', icon: Building2 },
-  { name: 'Probolinggo', zone: 'ZONA BARAT', icon: Building2 },
-  { name: 'Kalisat', zone: 'ZONA TIMUR', icon: MapPin },
-  { name: 'Kalibaru', zone: 'ZONA TIMUR', icon: MapPin },
-  { name: 'Pasuruan', zone: 'ZONA BARAT', icon: MapPin },
-  { name: 'Tanggul', zone: 'ZONA BARAT', icon: Clock3 },
+  {
+    name: 'Jember',
+    zone: 'ZONA TENGAH',
+    icon: MapPin,
+    fill: '#EAF5FC',
+    iconBg: '#D5ECF9',
+    accent: '#287DA8',
+  },
+  {
+    name: 'Ketapang',
+    zone: 'ZONA TIMUR',
+    icon: MapPin,
+    fill: '#EEF1FA',
+    iconBg: '#DDE3F5',
+    accent: '#586C9E',
+  },
+  {
+    name: 'Kantor Daop',
+    zone: 'ZONA TENGAH',
+    icon: Building2,
+    fill: '#EAF5F2',
+    iconBg: '#D3EBE2',
+    accent: '#39816D',
+  },
+  {
+    name: 'Probolinggo',
+    zone: 'ZONA BARAT',
+    icon: Building2,
+    fill: '#F0F1FB',
+    iconBg: '#E0E2F6',
+    accent: '#686BA5',
+  },
+  {
+    name: 'Kalisat',
+    zone: 'ZONA TIMUR',
+    icon: MapPin,
+    fill: '#F5F1FA',
+    iconBg: '#EAE0F4',
+    accent: '#8567A0',
+  },
+  {
+    name: 'Kalibaru',
+    zone: 'ZONA TIMUR',
+    icon: MapPin,
+    fill: '#FDF4E9',
+    iconBg: '#F8E7D1',
+    accent: '#A8753D',
+  },
+  {
+    name: 'Pasuruan',
+    zone: 'ZONA BARAT',
+    icon: MapPin,
+    fill: '#EDF5F5',
+    iconBg: '#D8EAEA',
+    accent: '#397B80',
+  },
+  {
+    name: 'Tanggul',
+    zone: 'ZONA BARAT',
+    icon: Clock3,
+    fill: '#F2F4F7',
+    iconBg: '#E2E8EF',
+    accent: '#64748B',
+  },
 ];
+
 
 function normalize(value: string | null | undefined) {
   return (value || '').trim().toLowerCase();
@@ -393,12 +451,13 @@ const showAllMembers = params.semua === '1';
 </section>
 
           
+
 {/* DPC NETWORK */}
 <section>
   <div className="mb-5 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-end">
     <div>
       <div className="mb-2 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-sky-600 sm:text-xs">
-        <Network size={15} strokeWidth={2} />
+        <Network size={15} />
         Network Membership
       </div>
 
@@ -406,21 +465,21 @@ const showAllMembers = params.semua === '1';
         Sebaran Anggota per DPC
       </h2>
 
-      <p className="mt-1.5 text-xs leading-relaxed text-slate-500 sm:text-sm">
+      <p className="mt-1.5 text-xs text-slate-500 sm:text-sm">
         Pilih wilayah untuk melihat daftar anggota.
       </p>
     </div>
 
     <Link
       href="/anggota/dashboard"
-      className="inline-flex items-center gap-2 rounded-xl border border-sky-100 bg-white px-4 py-2.5 text-xs font-semibold text-sky-700 shadow-sm transition-all duration-300 hover:border-sky-200 hover:bg-sky-50 hover:shadow-md"
+      className="inline-flex items-center gap-2 rounded-xl border border-sky-100 bg-white px-4 py-2.5 text-xs font-semibold text-sky-700 shadow-sm transition-all duration-300 hover:bg-sky-50 hover:shadow-md"
     >
       Lihat Semua DPC
       <ArrowUpRight size={15} />
     </Link>
   </div>
 
-  <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-4">
+  <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
     {dpcStats.map((dpc) => {
       const Icon = dpc.icon;
 
@@ -428,60 +487,76 @@ const showAllMembers = params.semua === '1';
         <Link
           key={dpc.name}
           href={`/anggota/dashboard?dpc=${encodeURIComponent(dpc.name)}#daftar-anggota`}
-          className="group relative isolate min-w-0 overflow-hidden rounded-2xl border border-slate-200/70 bg-white p-3.5 shadow-[0_4px_18px_rgba(15,45,75,0.045)] transition-all duration-300 hover:-translate-y-1 hover:border-sky-200 hover:shadow-[0_12px_30px_rgba(15,75,115,0.10)] sm:rounded-3xl sm:p-5"
+          className="group relative isolate min-w-0 overflow-hidden rounded-2xl border border-white/80 p-3.5 shadow-[0_5px_20px_rgba(15,45,75,0.045)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_28px_rgba(15,45,75,0.11)] sm:rounded-3xl sm:p-5"
+          style={{ backgroundColor: dpc.fill }}
         >
-          {/* Soft decorative background */}
-          <div className="pointer-events-none absolute -right-9 -top-10 h-28 w-28 rounded-full bg-sky-50/80 transition-transform duration-500 group-hover:scale-125" />
+          <div
+            className="pointer-events-none absolute -right-8 -top-10 h-28 w-28 rounded-full opacity-40 transition-transform duration-500 group-hover:scale-125"
+            style={{ backgroundColor: dpc.iconBg }}
+          />
 
           <div className="relative">
-            {/* Icon */}
             <div className="flex items-center justify-between">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-sky-100/80 bg-gradient-to-br from-sky-50 to-cyan-50 text-sky-600 shadow-sm transition-all duration-300 group-hover:from-sky-100 group-hover:to-cyan-100 sm:h-12 sm:w-12 sm:rounded-2xl">
+              <div
+                className="flex h-10 w-10 items-center justify-center rounded-xl shadow-sm transition-transform duration-300 group-hover:scale-105 sm:h-12 sm:w-12 sm:rounded-2xl"
+                style={{
+                  backgroundColor: dpc.iconBg,
+                  color: dpc.accent,
+                }}
+              >
                 <Icon size={21} strokeWidth={1.8} />
               </div>
 
-              <div className="flex h-7 w-7 items-center justify-center rounded-full bg-slate-50 text-slate-300 transition-all duration-300 group-hover:bg-sky-100 group-hover:text-sky-600">
+              <div
+                className="flex h-7 w-7 items-center justify-center rounded-full bg-white/50 transition-all duration-300 group-hover:bg-white"
+                style={{ color: dpc.accent }}
+              >
                 <ArrowUpRight size={15} />
               </div>
             </div>
 
-            {/* DPC information */}
             <div className="mt-4 sm:mt-5">
-              <p className="text-[9px] font-bold uppercase tracking-[0.15em] text-slate-400 sm:text-[10px]">
+              <p className="text-[9px] font-bold tracking-[0.15em] text-slate-500/80 sm:text-[10px]">
                 {dpc.zone}
               </p>
 
-              <h3 className="mt-1.5 min-h-[36px] text-sm font-bold leading-snug text-slate-800 transition-colors group-hover:text-sky-700 sm:min-h-0 sm:text-base">
+              <h3 className="mt-1.5 min-h-[36px] text-sm font-bold leading-snug text-slate-800 sm:min-h-0 sm:text-base">
                 DPC {dpc.name}
               </h3>
             </div>
 
-            {/* Member count */}
             <div className="mt-3 flex items-end justify-between gap-1 sm:mt-4">
-              <span className="text-2xl font-extrabold tracking-tight text-sky-700 sm:text-3xl">
+              <span
+                className="text-2xl font-extrabold tracking-tight sm:text-3xl"
+                style={{ color: dpc.accent }}
+              >
                 {dpc.count.toLocaleString('id-ID')}
               </span>
 
-              <span className="pb-1 text-[9px] font-medium text-slate-400 sm:text-[10px]">
+              <span className="pb-1 text-[9px] font-medium text-slate-500/80 sm:text-[10px]">
                 Anggota
               </span>
             </div>
 
-            {/* Progress */}
-            <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-slate-100 sm:mt-4">
+            <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/70 sm:mt-4">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-sky-500 to-cyan-400 transition-all duration-700"
-                style={{ width: `${dpc.percentage}%` }}
+                className="h-full rounded-full transition-all duration-700"
+                style={{
+                  width: `${dpc.percentage}%`,
+                  backgroundColor: dpc.accent,
+                }}
               />
             </div>
 
-            {/* Footer */}
             <div className="mt-2.5 flex items-center justify-between gap-1">
-              <span className="text-[9px] font-medium text-slate-400 sm:text-[10px]">
+              <span className="text-[9px] font-medium text-slate-500/80 sm:text-[10px]">
                 {dpc.percentage.toFixed(1)}% dari total
               </span>
 
-              <span className="text-[9px] font-bold text-sky-600 transition-all duration-300 group-hover:translate-x-0.5 sm:text-[10px]">
+              <span
+                className="text-[9px] font-bold transition-transform duration-300 group-hover:translate-x-1 sm:text-[10px]"
+                style={{ color: dpc.accent }}
+              >
                 Buka →
               </span>
             </div>
