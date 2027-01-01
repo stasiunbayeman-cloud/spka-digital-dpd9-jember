@@ -115,7 +115,7 @@ const showAllMembers = params.semua === '1';
 
   let membersPageQuery = supabase
     .from('members')
-   .select('nama, nomor_anggota, jabatan, dpc, unit_kerja, status, created_at', {
+ .select('nama, nomor_anggota, jabatan, kedudukan, dpc, status, created_at', {
   count: 'exact',
 })
     .order('created_at', { ascending: false })
@@ -141,7 +141,7 @@ const showAllMembers = params.semua === '1';
   ] = await Promise.all([
     supabase
       .from('members')
-     .select('nama, nomor_anggota, jabatan, dpc, unit_kerja, status, created_at')
+   .select('nama, nomor_anggota, jabatan, kedudukan, dpc, status, created_at')
       .order('created_at', { ascending: false }),
 
     supabase
@@ -515,67 +515,51 @@ const showAllMembers = params.semua === '1';
     <div className="overflow-x-auto">
     
 
-<table className="w-full min-w-[1150px] text-left text-sm">
+<table className="w-full min-w-[850px] text-left text-sm">
   <thead className="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500">
     <tr>
       <th className="px-4 py-4">No.</th>
       <th className="px-4 py-4">Nama Anggota</th>
       <th className="px-4 py-4">NIPP</th>
       <th className="px-4 py-4">Jabatan</th>
-      <th className="px-4 py-4">DPC</th>
-      <th className="px-4 py-4">Unit Kerja</th>
-      <th className="px-4 py-4">Status</th>
+      <th className="px-4 py-4">Kedudukan DPC</th>
     </tr>
   </thead>
 
   <tbody className="divide-y divide-slate-100">
-    {filteredMembers.length > 0 ? (
-      filteredMembers.map((member, index) => (
+    {latestMembers.length > 0 ? (
+      latestMembers.map((member, index) => (
         <tr
           key={`${member.nomor_anggota || member.nama}-${index}`}
-          className="transition hover:bg-sky-50/50"
+          className="text-xs transition hover:bg-sky-50/50"
         >
           <td className="px-4 py-4 text-slate-400">
-            {(currentPage - 1) * pageSize + index + 1}
+            {index + 1}
           </td>
 
           <td className="px-4 py-4 font-bold text-[#0B2948]">
-            {member.nama || "—"}
-          </td>
-
-          <td className="px-4 py-4 font-semibold text-slate-600">
-            {member.nomor_anggota || "—"}
+            {member.nama || '—'}
           </td>
 
           <td className="px-4 py-4 text-slate-600">
-            {member.jabatan || "Belum diisi"}
-          </td>
-
-          <td className="px-4 py-4 font-semibold text-[#008FC5]">
-            {member.dpc || "—"}
+            {member.nomor_anggota || '—'}
           </td>
 
           <td className="px-4 py-4 text-slate-600">
-            {member.unit_kerja || "—"}
+            {member.jabatan || '—'}
           </td>
 
           <td className="px-4 py-4">
-            <span className={`inline-flex rounded-full px-3 py-1.5 text-xs font-bold ${
-              normalize(member.status) === "aktif"
-                ? "bg-emerald-50 text-emerald-700"
-                : normalize(member.status) === "calon"
-                  ? "bg-orange-50 text-orange-700"
-                  : "bg-slate-100 text-slate-600"
-            }`}>
-              {member.status || "Belum diisi"}
+            <span className="inline-flex rounded-lg bg-sky-50 px-3 py-1.5 text-xs font-bold text-[#008FC5]">
+              {member.kedudukan || 'Perlu Verifikasi'}
             </span>
           </td>
         </tr>
       ))
     ) : (
       <tr>
-        <td colSpan={7} className="px-5 py-16 text-center text-slate-400">
-          Data anggota tidak ditemukan.
+        <td colSpan={5} className="px-5 py-10 text-center text-xs text-slate-400">
+          Belum ada data anggota.
         </td>
       </tr>
     )}
