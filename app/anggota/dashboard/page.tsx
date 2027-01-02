@@ -210,15 +210,14 @@ const selectedFilter = [
   }
 
 if (selectedFilter === 'aktif') {
-  membersPageQuery = membersPageQuery.neq(
-    'dpc',
-    'Perlu Verifikasi'
+  membersPageQuery = membersPageQuery.or(
+    'kedudukan.neq.Perlu Verifikasi,kedudukan.is.null'
   );
 }
 
 if (selectedFilter === 'verifikasi') {
   membersPageQuery = membersPageQuery.eq(
-    'dpc',
+    'kedudukan',
     'Perlu Verifikasi'
   );
 }
@@ -294,7 +293,7 @@ const total = members.length;
 
 const verification = members.filter(
   (member) =>
-    normalize(member.dpc) === 'perlu verifikasi'
+    normalize(member.kedudukan) === 'perlu verifikasi'
 ).length;
 
 const active = total - verification;
