@@ -302,7 +302,6 @@ const active = total - verification;
 const inactive = members.filter(
   (member) => normalize(member.status) === 'nonaktif'
 ).length;
-
   const dpcStats = DPCS.map((dpc) => {
     const count = members.filter(
       (member) => normalize(member.dpc) === normalize(dpc.name)
@@ -914,24 +913,24 @@ href={buildFilterHref('semua')}
 
               <div className="w-full min-w-0 flex-1 space-y-3 sm:min-w-[150px] sm:space-y-5">
                 {[
-                  {
-                    name: 'Aktif',
-                    value: active,
-                    percent: activePercent,
-                    color: 'bg-[#0097CC]',
-                  },
                 {
+  name: 'Aktif',
+  value: active,
+  percent: activePercent,
+  color: 'bg-[#0097CC]',
+},
+{
   name: 'Perlu Verifikasi',
   value: verification,
   percent: verificationPercent,
   color: 'bg-orange-500',
 },
-                  {
-                    name: 'Nonaktif',
-                    value: inactive,
-                    percent: inactivePercent,
-                    color: 'bg-slate-400',
-                  },
+{
+  name: 'Nonaktif',
+  value: inactive,
+  percent: inactivePercent,
+  color: 'bg-slate-400',
+},
                 ].map((item) => (
                   <div key={item.name}>
                     <div className="flex items-center justify-between gap-3">
