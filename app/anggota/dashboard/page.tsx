@@ -6,7 +6,6 @@ import { Shell } from '@/components/shell';
 import {
   Users,
   UserCheck,
-  UserRoundPlus,
   ArrowLeftRight,
   MapPin,
   Building2,
@@ -171,9 +170,11 @@ const selectedDpc = params.dpc || '';
 const searchQuery = params.q || '';
 const showAllMembers = params.semua === '1';
 
-const selectedFilter = ['aktif', 'calon', 'mutasi'].includes(
-  params.filter || ''
-)
+const selectedFilter = [
+  'aktif',
+  'verifikasi',
+  'mutasi',
+].includes(params.filter || '')
   ? params.filter || ''
   : 'semua';
   const supabase = await createClient();
@@ -208,10 +209,19 @@ const selectedFilter = ['aktif', 'calon', 'mutasi'].includes(
     membersPageQuery = membersPageQuery.ilike('dpc', selectedDpc);
   }
 
-  if (selectedFilter === 'aktif' || selectedFilter === 'calon') {
-    membersPageQuery = membersPageQuery.eq('status', selectedFilter);
-  }
+if (selectedFilter === 'aktif') {
+  membersPageQuery = membersPageQuery.neq(
+    'dpc',
+    'Perlu Verifikasi'
+  );
+}
 
+if (selectedFilter === 'verifikasi') {
+  membersPageQuery = membersPageQuery.eq(
+    'dpc',
+    'Perlu Verifikasi'
+  );
+}
   if (searchTerm) {
     membersPageQuery = membersPageQuery.or(
       `nama.ilike.%${searchTerm}%,nomor_anggota.ilike.%${searchTerm}%,jabatan.ilike.%${searchTerm}%,kedudukan.ilike.%${searchTerm}%`
@@ -280,20 +290,18 @@ const selectedFilter = ['aktif', 'calon', 'mutasi'].includes(
     1,
     Math.ceil(totalFilteredMembers / pageSize)
   );
+const total = members.length;
 
-  const total = members.length;
+const verification = members.filter(
+  (member) =>
+    normalize(member.dpc) === 'perlu verifikasi'
+).length;
 
-  const active = members.filter(
-    (member) => normalize(member.status) === 'aktif'
-  ).length;
+const active = total - verification;
 
-  const candidate = members.filter(
-    (member) => normalize(member.status) === 'calon'
-  ).length;
-
-  const inactive = members.filter(
-    (member) => normalize(member.status) === 'nonaktif'
-  ).length;
+const inactive = members.filter(
+  (member) => normalize(member.status) === 'nonaktif'
+).length;
 
   const dpcStats = DPCS.map((dpc) => {
     const count = members.filter(
@@ -347,13 +355,14 @@ const selectedFilter = ['aktif', 'calon', 'mutasi'].includes(
 
 
   const activePercent = total > 0 ? (active / total) * 100 : 0;
-  const candidatePercent = total > 0 ? (candidate / total) * 100 : 0;
+ const verificationPercent =
+  total > 0 ? (verification / total) * 100 : 0;
   const inactivePercent = total > 0 ? (inactive / total) * 100 : 0;
 
   const donutBackground =
-    total > 0
-      ? `conic-gradient(#0097CC 0% ${activePercent}%, #FF9800 ${activePercent}% ${activePercent + candidatePercent}%, #94A3B8 ${activePercent + candidatePercent}% 100%)`
-      : '#E2E8F0';
+  total > 0
+    ? `conic-gradient(#0097CC 0% ${activePercent}%, #F58634 ${activePercent}% 100%)`
+    : '#E2E8F0';
 
     const welcomeName = getWelcomeName(user.email);  
  
@@ -455,16 +464,16 @@ const selectedFilter = ['aktif', 'calon', 'mutasi'].includes(
     active={selectedFilter === 'aktif'}
   />
 
-  <StatCard
-    title="Calon Anggota"
-    value={candidate}
-    description="Dalam proses keanggotaan"
-    icon={UserRoundPlus}
-    color="text-orange-500"
-    background="bg-orange-50"
-    href={buildFilterHref('calon')}
-    active={selectedFilter === 'calon'}
-  />
+<StatCard
+  title="Perlu Verifikasi"
+  value={verification}
+  description="Data anggota perlu pemeriksaan"
+  icon={ShieldCheck}
+  color="text-orange-500"
+  background="bg-orange-50"
+  href={buildFilterHref('verifikasi')}
+  active={selectedFilter === 'verifikasi'}
+/>
 
   <StatCard
     title="Mutasi Tertunda"
@@ -493,7 +502,7 @@ const selectedFilter = ['aktif', 'calon', 'mutasi'].includes(
     </h2>
 
     <p className="mt-1 text-xs text-slate-500">
-      Cari berdasarkan nama, NIPP, jabatan, atau kedudukan DPC.
+      Cari berdasarkan Nama, Nipp, Jabatan, atau Kedudukan DPC.
       {selectedDpc
         ? ` Pencarian dibatasi untuk DPC ${selectedDpc}.`
         : ' Pencarian mencakup seluruh wilayah DPC.'}
@@ -697,27 +706,27 @@ const selectedFilter = ['aktif', 'calon', 'mutasi'].includes(
     className="scroll-mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
   >
     <div className="border-b border-slate-100 p-4 sm:p-5">
-           <h2 className="font-extrabold text-[#0B2948]">
+         <h2 className="font-extrabold text-[#0B2948]">
   {selectedFilter === 'mutasi'
     ? 'Daftar Mutasi Tertunda'
     : selectedFilter === 'aktif'
       ? 'Daftar Anggota Aktif'
-      : selectedFilter === 'calon'
-        ? 'Daftar Calon Anggota'
+      : selectedFilter === 'verifikasi'
+        ? 'Daftar Anggota Perlu Verifikasi'
         : selectedDpc
           ? `Daftar Anggota DPC ${selectedDpc}`
           : searchQuery
             ? 'Hasil Pencarian Seluruh Anggota'
             : 'Seluruh Anggota SPKA'}
 </h2>
-                  <p className="mt-1 text-[11px] text-slate-400">
+                <p className="mt-1 text-[11px] text-slate-400">
   Menampilkan {totalFilteredMembers.toLocaleString('id-ID')} data
   {selectedFilter === 'mutasi'
     ? ' pengajuan mutasi tertunda.'
     : selectedFilter === 'aktif'
       ? ' anggota aktif.'
-      : selectedFilter === 'calon'
-        ? ' calon anggota.'
+      : selectedFilter === 'verifikasi'
+        ? ' anggota yang perlu verifikasi.'
         : ' anggota SPKA.'}
 </p>
   <Link
@@ -911,12 +920,12 @@ href={buildFilterHref('semua')}
                     percent: activePercent,
                     color: 'bg-[#0097CC]',
                   },
-                  {
-                    name: 'Calon',
-                    value: candidate,
-                    percent: candidatePercent,
-                    color: 'bg-orange-500',
-                  },
+                {
+  name: 'Perlu Verifikasi',
+  value: verification,
+  percent: verificationPercent,
+  color: 'bg-orange-500',
+},
                   {
                     name: 'Nonaktif',
                     value: inactive,
